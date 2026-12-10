@@ -228,7 +228,7 @@
     document.getElementById("church-name").textContent = APP_CONFIG.churchName;
     document.getElementById("church-tagline").textContent = APP_CONFIG.tagline;
     if (APP_CONFIG.logoUrl) {
-      document.getElementById("logo-box").innerHTML = `<img src="${APP_CONFIG.logoUrl}" alt="Church Logo" />`;
+      document.getElementById("logo-box").innerHTML = '<img src="' + APP_CONFIG.logoUrl + '" alt="Church Logo" />';
     }
     document.getElementById("btn-prayer").href = APP_CONFIG.prayerFormUrl;
     document.getElementById("btn-visitor").href = APP_CONFIG.visitorFormUrl;
