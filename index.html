@@ -219,12 +219,12 @@
       volunteerFormUrl: "#"
     };
 
-    const SHEET_ID = "2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K";
+    const BASE_SHEET = "https://google.com";
     const SHEET_URLS = {
-      announcements: "https://google.com" + SHEET_ID + "/pub?gid=0&single=true&output=csv",
-      schedule: "https://google.com" + SHEET_ID + "/pub?gid=1345719079&single=true&output=csv",
-      ministries: "https://google.com" + SHEET_ID + "/pub?gid=1329215102&single=true&output=csv",
-      giving: "https://google.com" + SHEET_ID + "/pub?gid=1822510377&single=true&output=csv"
+      announcements: BASE_SHEET + "0",
+      schedule: BASE_SHEET + "1345719079",
+      ministries: BASE_SHEET + "1329215102",
+      giving: BASE_SHEET + "1822510377"
     };
 
     document.getElementById("church-name").textContent = APP_CONFIG.churchName;
@@ -257,10 +257,13 @@
     }
 
     function parseCSV(text) {
-      const rows = [];
-      let row = [], cell = '', inQuotes = false;
+      const rows = new Array();
+      let row = new Array();
+      let cell = '';
+      let inQuotes = false;
       for (let i = 0; i < text.length; i++) {
-        const ch = text[i], next = text[i + 1];
+        const ch = text[i];
+        const next = text[i + 1];
         if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
         else if (ch === '"') { inQuotes = !inQuotes; }
         else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
@@ -268,7 +271,12 @@
           if (ch === '\r' && next === '\n') i++;
           row.push(cell.trim());
           if (row.some(c => c !== '')) rows.push(row);
-          row = []; cell = '';
+          row = new Array();
+          cell = '';
         } else { cell += ch; }
       }
       if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+      const headers = rows.shift() || new Array();
+      return rows.map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] || ''])));
+    }
+
