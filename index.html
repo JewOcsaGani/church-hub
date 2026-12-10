@@ -1,261 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="theme-color" content="#7f1d1d" />
-  <title>Jesus Saves Baptist Church</title>
-  <style>
-    :root {
-      --primary: #7f1d1d;
-      --accent: #b45309;
-      --bg: #fafaf9;
-      --card: #ffffff;
-      --text: #1c1917;
-      --muted: #57534e;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-    #install-banner {
-      background: #fef3c7;
-      color: #78350f;
-      padding: 10px 14px;
-      font-size: 0.82rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid #fde68a;
-    }
-    #install-banner button {
-      background: none;
-      border: none;
-      font-weight: bold;
-      color: #78350f;
-      font-size: 1rem;
-      cursor: pointer;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary), #450a0a);
-      color: white;
-      padding: 26px 16px 22px;
-      text-align: center;
-      box-shadow: 0 3px 12px rgba(0,0,0,0.12);
-    }
-    .logo-wrap {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: rgba(255,255,255,0.12);
-      border: 2px solid rgba(255,255,255,0.35);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      font-size: 1.8rem;
-    }
-    .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
-    header h1 { font-size: 1.35rem; letter-spacing: 0.2px; margin-bottom: 4px; }
-    header p { font-size: 0.85rem; opacity: 0.9; }
-    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
-    .section { display: none; }
-    .section.active { display: block; }
-    .section-title {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-weight: 700;
-    }
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
-      border-left: 4px solid var(--accent);
-    }
-    .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--primary); }
-    .card .meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
-    .card p { font-size: 0.92rem; line-height: 1.5; }
-    .card .notes { margin-top: 4px; font-size: 0.85rem; }
-    .action-btn {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--primary);
-      color: white;
-      padding: 12px 16px;
-      border-radius: 10px;
-      font-weight: 600;
-      font-size: 0.92rem;
-      margin-top: 10px;
-    }
-    .action-btn.secondary { background: var(--accent); }
-    .copy-btn {
-      margin-top: 10px;
-      background: #fef3c7;
-      color: #92400e;
-      border: 1px solid #fcd34d;
-      padding: 7px 14px;
-      border-radius: 8px;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .loading { text-align: center; color: var(--muted); padding: 30px 0; font-size: 0.9rem; }
-    nav {
-      position: fixed;
-      bottom: 0; left: 0; right: 0;
-      background: white;
-      display: flex;
-      border-top: 1px solid #e7e5e4;
-      box-shadow: 0 -2px 10px rgba(0,0,0,0.06);
-      z-index: 100;
-    }
-    nav button {
-      flex: 1;
-      padding: 10px 2px;
-      border: none;
-      background: none;
-      font-size: 0.72rem;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-    }
-    nav button span.icon { font-size: 1.15rem; }
-    nav button.active { color: var(--primary); border-top: 3px solid var(--primary); }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Jesus Saves Baptist Church</title>
+<style>
+:root{--p:#7f1d1d;--a:#b45309;--bg:#fafaf9;--c:#fff;--t:#1c1917;--m:#57534e}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--t);padding-bottom:80px}
+#bar{background:#fef3c7;color:#78350f;padding:10px 14px;font-size:.82rem;display:flex;justify-content:space-between;align-items:center}
+#bar button{background:none;border:none;font-weight:700;color:#78350f;font-size:1rem;cursor:pointer}
+header{background:linear-gradient(135deg,var(--p),#450a0a);color:#fff;padding:24px 16px;text-align:center}
+.logo{width:60px;height:60px;margin:0 auto 8px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+header h1{font-size:1.3rem;margin-bottom:4px}
+header p{font-size:.85rem;opacity:.9}
+.wrap{max-width:600px;margin:0 auto;padding:16px}
+.sec{display:none}.sec.on{display:block}
+.stitle{font-size:.78rem;text-transform:uppercase;letter-spacing:.8px;color:var(--m);margin-bottom:12px;font-weight:700}
+.card{background:var(--c);border-radius:12px;padding:16px;margin-bottom:12px;box-shadow:0 2px 6px rgba(0,0,0,.05);border-left:4px solid var(--a)}
+.card h3{font-size:1.05rem;margin-bottom:6px;color:var(--p)}
+.meta{font-size:.8rem;color:var(--m);font-weight:600;margin-bottom:6px}
+.card p{font-size:.92rem;line-height:1.45}
+.btn{display:block;width:100%;text-align:center;text-decoration:none;background:var(--p);color:#fff;padding:12px;border-radius:10px;font-weight:600;font-size:.9rem;margin-top:10px}
+.btn.gold{background:var(--a)}
+.copy{margin-top:10px;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;padding:6px 12px;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;border-top:1px solid #e7e5e4;z-index:99}
+nav button{flex:1;padding:10px 2px;border:none;background:none;font-size:.72rem;font-weight:600;color:var(--m);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button.on{color:var(--p);border-top:3px solid var(--p)}
+</style>
 </head>
 <body>
-  <div id="install-banner">
-    <span id="install-text">📲 <b>Save this app:</b> Tap your browser menu and select <b>"Add to Home Screen"</b>.</span>
-    <button onclick="document.getElementById('install-banner').style.display='none'">✕</button>
+<div id="bar"><span>📲 <b>Save App:</b> Open browser menu & tap <b>"Add to Home Screen"</b>.</span><button onclick="this.parentElement.remove()">✕</button></div>
+<header><div class="logo">✝️</div><h1>Jesus Saves Baptist Church</h1><p>Updates, Schedules, Ministries & Giving</p></header>
+<div class="wrap">
+  <div id="t1" class="sec on"><div class="stitle">Latest Announcements</div><div id="l1">Loading...</div></div>
+  <div id="t2" class="sec"><div class="stitle">Weekly Schedule</div><div id="l2">Loading...</div></div>
+  <div id="t3" class="sec"><div class="stitle">Our Ministries</div><div id="l3">Loading...</div></div>
+  <div id="t4" class="sec"><div class="stitle">Get Connected</div>
+    <div class="card"><h3>🙏 Prayer Request</h3><p>Share your prayer needs with our pastors and prayer team.</p><a href="#" target="_blank" class="btn">Send Prayer Request</a></div>
+    <div class="card"><h3>👋 First-Time Visitor Card</h3><p>New here? Let us welcome you properly.</p><a href="#" target="_blank" class="btn gold">Fill Out Visitor Card</a></div>
+    <div class="card"><h3>🤝 Volunteer Sign-Up</h3><p>Serve in music, youth, outreach, or media.</p><a href="#" target="_blank" class="btn">Join a Ministry</a></div>
   </div>
-  <header>
-    <div class="logo-wrap" id="logo-box">✝️</div>
-    <h1 id="church-name">Jesus Saves Baptist Church</h1>
-    <p id="church-tagline">Updates, Schedules, Ministries & Giving</p>
-  </header>
-  <div class="container">
-    <div id="announcements" class="section active">
-      <div class="section-title">Latest Announcements</div>
-      <div id="announcements-list"><div class="loading">Loading announcements...</div></div>
-    </div>
-    <div id="schedule" class="section">
-      <div class="section-title">Weekly & Upcoming Services</div>
-      <div id="schedule-list"><div class="loading">Loading schedule...</div></div>
-    </div>
-    <div id="ministries" class="section">
-      <div class="section-title">Our Church Ministries</div>
-      <div id="ministries-list"><div class="loading">Loading ministries...</div></div>
-    </div>
-    <div id="connect" class="section">
-      <div class="section-title">Get Connected</div>
-      <div class="card">
-        <h3>🙏 Submit a Prayer Request</h3>
-        <p>Have a burden, thanksgiving, or healing request? Our pastors and prayer team would love to pray with you.</p>
-        <a id="btn-prayer" href="#" target="_blank" class="action-btn">Send Prayer Request</a>
-      </div>
-      <div class="card">
-        <h3>👋 First-Time Visitor Card</h3>
-        <p>New to Jesus Saves Baptist Church? Let us welcome you properly and help you get settled.</p>
-        <a id="btn-visitor" href="#" target="_blank" class="action-btn secondary">Fill Out Visitor Card</a>
-      </div>
-      <div class="card">
-        <h3>🤝 Volunteer & Ministry Sign-Up</h3>
-        <p>Use your God-given talents to serve in music, youth, outreach, hospitality, or media.</p>
-        <a id="btn-volunteer" href="#" target="_blank" class="action-btn">Join a Ministry</a>
-      </div>
-    </div>
-    <div id="giving" class="section">
-      <div class="section-title">Tithes & Offerings</div>
-      <div id="giving-list"><div class="loading">Loading giving details...</div></div>
-    </div>
-  </div>
-  <nav>
-    <button class="active" onclick="showTab('announcements', this)"><span class="icon">📢</span>News</button>
-    <button onclick="showTab('schedule', this)"><span class="icon">📅</span>Schedule</button>
-    <button onclick="showTab('ministries', this)"><span class="icon">⛪</span>Ministries</button>
-    <button onclick="showTab('connect', this)"><span class="icon">🙏</span>Connect</button>
-    <button onclick="showTab('giving', this)"><span class="icon">💛</span>Giving</button>
-  </nav>
-  <script>
-    const APP_CONFIG = {
-      churchName: "Jesus Saves Baptist Church",
-      tagline: "Updates, Schedules, Ministries & Giving",
-      logoUrl: "",
-      prayerFormUrl: "#",
-      visitorFormUrl: "#",
-      volunteerFormUrl: "#"
-    };
-
-    const ID_A = "2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1v";
-    const ID_B = "NSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K";
-    const HOST = ["https://", "docs", ".", "google", ".", "com"].join("");
-    const PATH = "/spreadsheets/d/e/" + ID_A + ID_B + "/pub?single=true&output=csv&gid=";
-
-    document.getElementById("church-name").textContent = APP_CONFIG.churchName;
-    document.getElementById("church-tagline").textContent = APP_CONFIG.tagline;
-    if (APP_CONFIG.logoUrl) {
-      const img = document.createElement("img");
-      img.src = APP_CONFIG.logoUrl;
-      img.alt = "Church Logo";
-      const box = document.getElementById("logo-box");
-      box.textContent = "";
-      box.appendChild(img);
-    }
-    document.getElementById("btn-prayer").href = APP_CONFIG.prayerFormUrl;
-    document.getElementById("btn-visitor").href = APP_CONFIG.visitorFormUrl;
-    document.getElementById("btn-volunteer").href = APP_CONFIG.volunteerFormUrl;
-
-    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone;
-    if (isStandalone) {
-      document.getElementById('install-banner').style.display = 'none';
-    } else if (isIOS) {
-      document.getElementById('install-text').innerHTML = '📲 <b>Save App on iPhone:</b> Tap <b>Share</b> below, then <b>"Add to Home Screen"</b>.';
-    }
-
-    function showTab(tabId, btn) {
-      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
-      document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-      document.getElementById(tabId).classList.add('active');
-      btn.classList.add('active');
-    }
-
-    function parseCSV(text) {
-      const rows = new Array();
-      let row = new Array();
-      let cell = '';
-      let inQuotes = false;
-      for (let i = 0; i < text.length; i++) {
-        const ch = text[i];
-        const next = text[i + 1];
-        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-        else if (ch === '"') { inQuotes = !inQuotes; }
-        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
-        else if ((ch === '\r' || ch === '\n') && !inQuotes) {
-          if (ch === '\r' && next === '\n') i++;
-          row.push(cell.trim());
-          if (row.some(c => c !== '')) rows.push(row);
-          row = new Array();
-          cell = '';
-        } else { cell += ch; }
-      }
-      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
-      const headers = rows.shift() || new Array();
-      return rows.map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] || ''])));
-    }
-
-    function makeEl(tag, className, text) {
-      const el = document.createElement(tag);
-      if (className) el.className = className;
+  <div id="t5" class="sec"><div class="stitle">Tithes & Offerings</div><div id="l5">Loading...</div></div>
+</div>
+<nav>
+  <button class="on" onclick="tab('t1',this)"><span>📢</span>News</button>
+  <button onclick="tab('t2',this)"><span>📅</span>Schedule</button>
+  <button onclick="tab('t3',this)"><span>⛪</span>Ministries</button>
+  <button onclick="tab('t4',this)"><span>🙏</span>Connect</button>
+  <button onclick="tab('t5',this)"><span>💛</span>Giving</button>
+</nav>
+<script>
+const BASE = "https://google.com";
+function tab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');b.classList.add('on')}
+function csv(t){const r=[];let w=[],c='',q=0;for(let i=0;i<t.length;i++){const a=t[i],n=t[i+1];if(a=='"'&&q&&n=='"'){c+='"';i++}else if(a=='"')q=!q;else if(a==','&&!q){w.push(c.trim());c=''}else if((a=='\r'||a=='\n')&&!q){if(a=='\r'&&n=='\n')i++;w.push(c.trim());if(w.some(x=>x))r.push(w);w=[];c=''}else c+=a}if(c||w.length){w.push(c.trim());r.push(w)}const h=r.shift()||[];return r.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]||''])))}
+function el(t,c,s){const e=document.createElement(t);if(c)e.className=c;if(s!==undefined)e.textContent=s;return e}
+async function run(gid,id,fn){const b=document.getElementById(id);try{const res=await fetch(BASE+gid);const d=csv(await res.text());b.textContent='';if(!d.length){const c=el('div','card');c.appendChild(el('p','','No entries yet.'));b.appendChild(c);return}d.forEach(x=>b.appendChild(fn(x)))}catch(e){b.textContent='Error loading data.'}}
+run('0','l1',r=>{const c=el('div','card');c.appendChild(el('div','meta',r.Date));c.appendChild(el('h3','',r.Title));c.appendChild(el('p','',r.Details));return c});
+run('1345719079','l2',r=>{const c=el('div','card');c.appendChild(el('div','meta',[r.Day,r.Time].filter(Boolean).join(' • ')));c.appendChild(el('h3','',r.Event));c.appendChild(el('p','','📍 '+r.Location));return c});
+run('1329215102','l3',r=>{const c=el('div','card');c.appendChild(el('h3','',r.Ministry));c.appendChild(el('p','',r.Description));c.appendChild(el('div','meta','Leader: '+r.Leader+(r.Contact?' • '+r.Contact:'')));return c});
+run('1822510377','l5',r=>{const c=el('div','card');c.appendChild(el('h3','',r.Method));c.appendChild(el('div','meta',r.Account_Name));const p=el('p');p.appendChild(el('strong','',r.Account_Number));c.appendChild(p);c.appendChild(el('p','',r.Notes));if(r.Account_Number){const b=el('button','copy','Copy Number');b.onclick=()=>{navigator.clipboard.writeText(r.Account_Number);b.textContent='Copied!';setTimeout(()=>b.textContent='Copy Number',1500)};c.appendChild(b)}return c});
+</script>
+</body>
+</html>
