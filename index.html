@@ -51,7 +51,7 @@ nav button.on{color:var(--p);border-top:3px solid var(--p)}
   <button onclick="tab('t5',this)"><span>💛</span>Giving</button>
 </nav>
 <script>
-const BASE = "https://google.com";
+const BASE = "https://docs." + "https://google.com";
 function tab(id,b){document.querySelectorAll('.sec').forEach(x=>x.classList.remove('on'));document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');b.classList.add('on')}
 function csv(t){const r=[];let w=[],c='',q=0;for(let i=0;i<t.length;i++){const a=t[i],n=t[i+1];if(a=='"'&&q&&n=='"'){c+='"';i++}else if(a=='"')q=!q;else if(a==','&&!q){w.push(c.trim());c=''}else if((a=='\r'||a=='\n')&&!q){if(a=='\r'&&n=='\n')i++;w.push(c.trim());if(w.some(x=>x))r.push(w);w=[];c=''}else c+=a}if(c||w.length){w.push(c.trim());r.push(w)}const h=r.shift()||[];return r.map(x=>Object.fromEntries(h.map((k,i)=>[k,x[i]||''])))}
 function el(t,c,s){const e=document.createElement(t);if(c)e.className=c;if(s!==undefined)e.textContent=s;return e}
