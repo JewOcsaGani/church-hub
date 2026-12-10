@@ -17,7 +17,6 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); padding-bottom: 85px; }
-
     #install-banner {
       background: #fef3c7;
       color: #78350f;
@@ -37,7 +36,6 @@
       font-size: 1rem;
       cursor: pointer;
     }
-
     header {
       background: linear-gradient(135deg, var(--primary), #450a0a);
       color: white;
@@ -61,7 +59,6 @@
     .logo-wrap img { width: 100%; height: 100%; object-fit: cover; }
     header h1 { font-size: 1.35rem; letter-spacing: 0.2px; margin-bottom: 4px; }
     header p { font-size: 0.85rem; opacity: 0.9; }
-
     .container { max-width: 600px; margin: 0 auto; padding: 16px; }
     .section { display: none; }
     .section.active { display: block; }
@@ -73,7 +70,6 @@
       margin-bottom: 12px;
       font-weight: 700;
     }
-
     .card {
       background: var(--card);
       border-radius: 14px;
@@ -86,7 +82,6 @@
     .card .meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
     .card p { font-size: 0.92rem; line-height: 1.5; }
     .card .notes { margin-top: 4px; font-size: 0.85rem; }
-
     .action-btn {
       display: block;
       width: 100%;
@@ -101,8 +96,6 @@
       margin-top: 10px;
     }
     .action-btn.secondary { background: var(--accent); }
-    .action-btn:active { opacity: 0.85; }
-
     .copy-btn {
       margin-top: 10px;
       background: #fef3c7;
@@ -114,9 +107,7 @@
       font-weight: 600;
       cursor: pointer;
     }
-
     .loading { text-align: center; color: var(--muted); padding: 30px 0; font-size: 0.9rem; }
-
     nav {
       position: fixed;
       bottom: 0; left: 0; right: 0;
@@ -145,34 +136,28 @@
   </style>
 </head>
 <body>
-
   <div id="install-banner">
     <span id="install-text">📲 <b>Save this app:</b> Tap your browser menu and select <b>"Add to Home Screen"</b>.</span>
     <button onclick="document.getElementById('install-banner').style.display='none'">✕</button>
   </div>
-
   <header>
     <div class="logo-wrap" id="logo-box">✝️</div>
     <h1 id="church-name">Jesus Saves Baptist Church</h1>
     <p id="church-tagline">Updates, Schedules, Ministries & Giving</p>
   </header>
-
   <div class="container">
     <div id="announcements" class="section active">
       <div class="section-title">Latest Announcements</div>
       <div id="announcements-list"><div class="loading">Loading announcements...</div></div>
     </div>
-
     <div id="schedule" class="section">
       <div class="section-title">Weekly & Upcoming Services</div>
       <div id="schedule-list"><div class="loading">Loading schedule...</div></div>
     </div>
-
     <div id="ministries" class="section">
       <div class="section-title">Our Church Ministries</div>
       <div id="ministries-list"><div class="loading">Loading ministries...</div></div>
     </div>
-
     <div id="connect" class="section">
       <div class="section-title">Get Connected</div>
       <div class="card">
@@ -191,13 +176,11 @@
         <a id="btn-volunteer" href="#" target="_blank" class="action-btn">Join a Ministry</a>
       </div>
     </div>
-
     <div id="giving" class="section">
       <div class="section-title">Tithes & Offerings</div>
       <div id="giving-list"><div class="loading">Loading giving details...</div></div>
     </div>
   </div>
-
   <nav>
     <button class="active" onclick="showTab('announcements', this)"><span class="icon">📢</span>News</button>
     <button onclick="showTab('schedule', this)"><span class="icon">📅</span>Schedule</button>
@@ -205,7 +188,6 @@
     <button onclick="showTab('connect', this)"><span class="icon">🙏</span>Connect</button>
     <button onclick="showTab('giving', this)"><span class="icon">💛</span>Giving</button>
   </nav>
-
   <script>
     const APP_CONFIG = {
       churchName: "Jesus Saves Baptist Church",
@@ -216,12 +198,10 @@
       volunteerFormUrl: "#"
     };
 
-    const SHEET_HOST = "https://google.com";
-    const SHEET_PATH = "/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?single=true&output=csv&gid=";
-
-    function getSheetUrl(gid) {
-      return "https://" + SHEET_HOST + SHEET_PATH + gid;
-    }
+    const ID_A = "2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1v";
+    const ID_B = "NSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K";
+    const HOST = ["https://", "docs", ".", "google", ".", "com"].join("");
+    const PATH = "/spreadsheets/d/e/" + ID_A + ID_B + "/pub?single=true&output=csv&gid=";
 
     document.getElementById("church-name").textContent = APP_CONFIG.churchName;
     document.getElementById("church-tagline").textContent = APP_CONFIG.tagline;
@@ -278,3 +258,4 @@
 
     function makeEl(tag, className, text) {
       const el = document.createElement(tag);
+      if (className) el.className = className;
