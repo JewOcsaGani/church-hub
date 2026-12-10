@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Church Hub</title>
-  <script src="https://cloudflare.com"></script>
+  <title>Jesus Saves Baptist Church</title>
   <style>
     :root {
       --primary: #1e3a8a;
@@ -76,7 +75,7 @@
 <body>
 
   <header>
-    <h1 id="church-name">Welcome to Our Church</h1>
+    <h1 id="church-name">Jesus Saves Baptist Church</h1>
     <p>Updates, Schedules & Ministries</p>
   </header>
 
@@ -95,19 +94,13 @@
   </nav>
 
   <script>
-    // ==========================================
-    // 1. CHANGE YOUR CHURCH NAME BELOW
-    // ==========================================
-    document.getElementById("church-name").textContent = "Our Church Hub";
+    document.getElementById("church-name").textContent = "Jesus Saves Baptist Church";
 
-    // ==========================================
-    // 2. PASTE YOUR 4 GOOGLE SHEET CSV LINKS HERE
-    // ==========================================
     const SHEET_URLS = {
-      announcements: "",
-      schedule: "",
-      ministries: "",
-      giving: ""
+      announcements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=0&single=true&output=csv",
+      schedule: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1345719079&single=true&output=csv",
+      ministries: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1329215102&single=true&output=csv",
+      giving: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1822510377&single=true&output=csv"
     };
 
     function showTab(tabId, btn) {
@@ -124,27 +117,44 @@
       setTimeout(() => btn.textContent = old, 1500);
     }
 
-    function loadSheet(url, containerId, renderRow) {
+    function parseCSV(text) {
+      const rows = [];
+      let row = [], cell = '', inQuotes = false;
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i], next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+        else if (ch === '"') { inQuotes = !inQuotes; }
+        else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
+        else if ((ch === '\r' || ch === '\n') && !inQuotes) {
+          if (ch === '\r' && next === '\n') i++;
+          row.push(cell.trim());
+          if (row.some(c => c !== '')) rows.push(row);
+          row = []; cell = '';
+        } else { cell += ch; }
+      }
+      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
+      const headers = rows.shift() || [];
+      return rows.map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] || ''])));
+    }
+
+    async function loadSheet(url, containerId, renderRow) {
       const box = document.getElementById(containerId);
       if (!url) {
         box.innerHTML = `<div class="card"><p>No sheet link added yet for <b>${containerId}</b>.</p></div>`;
         return;
       }
-      Papa.parse(url, {
-        download: true,
-        header: true,
-        skipEmptyLines: true,
-        complete: function(results) {
-          if (!results.data.length) {
-            box.innerHTML = `<div class="card"><p>No entries yet.</p></div>`;
-            return;
-          }
-          box.innerHTML = results.data.map(renderRow).join('');
-        },
-        error: function() {
-          box.innerHTML = `<div class="card"><p>Could not load data. Make sure the tab is published as CSV.</p></div>`;
+      try {
+        const res = await fetch(url);
+        const text = await res.text();
+        const data = parseCSV(text);
+        if (!data.length) {
+          box.innerHTML = `<div class="card"><p>No entries yet.</p></div>`;
+          return;
         }
-      });
+        box.innerHTML = data.map(renderRow).join('');
+      } catch (e) {
+        box.innerHTML = `<div class="card"><p>Could not load data. Make sure the tab is published as CSV.</p></div>`;
+      }
     }
 
     loadSheet(SHEET_URLS.announcements, 'announcements', row => `
