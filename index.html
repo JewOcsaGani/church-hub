@@ -175,19 +175,16 @@
 
     <div id="connect" class="section">
       <div class="section-title">Get Connected</div>
-
       <div class="card">
         <h3>🙏 Submit a Prayer Request</h3>
         <p>Have a burden, thanksgiving, or healing request? Our pastors and prayer team would love to pray with you.</p>
         <a id="btn-prayer" href="#" target="_blank" class="action-btn">Send Prayer Request</a>
       </div>
-
       <div class="card">
         <h3>👋 First-Time Visitor Card</h3>
         <p>New to Jesus Saves Baptist Church? Let us welcome you properly and help you get settled.</p>
         <a id="btn-visitor" href="#" target="_blank" class="action-btn secondary">Fill Out Visitor Card</a>
       </div>
-
       <div class="card">
         <h3>🤝 Volunteer & Ministry Sign-Up</h3>
         <p>Use your God-given talents to serve in music, youth, outreach, hospitality, or media.</p>
@@ -219,13 +216,12 @@
       volunteerFormUrl: "#"
     };
 
-    const BASE_SHEET = "https://google.com";
-    const SHEET_URLS = {
-      announcements: BASE_SHEET + "0",
-      schedule: BASE_SHEET + "1345719079",
-      ministries: BASE_SHEET + "1329215102",
-      giving: BASE_SHEET + "1822510377"
-    };
+    const SHEET_HOST = "https://google.com";
+    const SHEET_PATH = "/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?single=true&output=csv&gid=";
+
+    function getSheetUrl(gid) {
+      return "https://" + SHEET_HOST + SHEET_PATH + gid;
+    }
 
     document.getElementById("church-name").textContent = APP_CONFIG.churchName;
     document.getElementById("church-tagline").textContent = APP_CONFIG.tagline;
@@ -280,3 +276,5 @@
       return rows.map(r => Object.fromEntries(headers.map((h, i) => [h, r[i] || ''])));
     }
 
+    function makeEl(tag, className, text) {
+      const el = document.createElement(tag);
