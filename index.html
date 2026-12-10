@@ -85,6 +85,7 @@
     .card h3 { font-size: 1.05rem; margin-bottom: 6px; color: var(--primary); }
     .card .meta { font-size: 0.8rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
     .card p { font-size: 0.92rem; line-height: 1.5; }
+    .card .notes { margin-top: 4px; font-size: 0.85rem; }
 
     .action-btn {
       display: block;
@@ -218,17 +219,23 @@
       volunteerFormUrl: "#"
     };
 
+    const SHEET_ID = "2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K";
     const SHEET_URLS = {
-      announcements: "https://google.com",
-      schedule: "https://google.com",
-      ministries: "https://google.com",
-      giving: "https://google.com"
+      announcements: "https://google.com" + SHEET_ID + "/pub?gid=0&single=true&output=csv",
+      schedule: "https://google.com" + SHEET_ID + "/pub?gid=1345719079&single=true&output=csv",
+      ministries: "https://google.com" + SHEET_ID + "/pub?gid=1329215102&single=true&output=csv",
+      giving: "https://google.com" + SHEET_ID + "/pub?gid=1822510377&single=true&output=csv"
     };
 
     document.getElementById("church-name").textContent = APP_CONFIG.churchName;
     document.getElementById("church-tagline").textContent = APP_CONFIG.tagline;
     if (APP_CONFIG.logoUrl) {
-      document.getElementById("logo-box").innerHTML = '<img src="' + APP_CONFIG.logoUrl + '" alt="Church Logo" />';
+      const img = document.createElement("img");
+      img.src = APP_CONFIG.logoUrl;
+      img.alt = "Church Logo";
+      const box = document.getElementById("logo-box");
+      box.textContent = "";
+      box.appendChild(img);
     }
     document.getElementById("btn-prayer").href = APP_CONFIG.prayerFormUrl;
     document.getElementById("btn-visitor").href = APP_CONFIG.visitorFormUrl;
@@ -249,13 +256,6 @@
       btn.classList.add('active');
     }
 
-    function copyText(text, btn) {
-      navigator.clipboard.writeText(text);
-      const old = btn.textContent;
-      btn.textContent = "Copied!";
-      setTimeout(() => btn.textContent = old, 1500);
-    }
-
     function parseCSV(text) {
       const rows = [];
       let row = [], cell = '', inQuotes = false;
@@ -267,3 +267,8 @@
         else if ((ch === '\r' || ch === '\n') && !inQuotes) {
           if (ch === '\r' && next === '\n') i++;
           row.push(cell.trim());
+          if (row.some(c => c !== '')) rows.push(row);
+          row = []; cell = '';
+        } else { cell += ch; }
+      }
+      if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
