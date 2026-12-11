@@ -10,8 +10,8 @@
   <style>
     :root { --navy: #0f294a; --sky: #0284c7; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 76px; -webkit-tap-highlight-color: transparent; }
-    header { background: var(--navy); color: #fff; padding: 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
+    body { background: var(--bg); color: var(--text); padding-bottom: 78px; -webkit-tap-highlight-color: transparent; }
+    header { background: var(--navy); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
     header img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sky); background: #fff; }
     header h1 { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
     header p { font-size: 0.78rem; color: #bae6fd; }
@@ -27,15 +27,15 @@
     .card p { font-size: 0.88rem; line-height: 1.45; color: var(--text); }
     .meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; display: block; }
     .btn { background: var(--sky); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; margin-top: 8px; }
-    .btn.navy { background: var(--navy); width: 100%; justify-content: center; padding: 12px; font-size: 0.95rem; }
-    .btn.sm { padding: 5px 10px; font-size: 0.78rem; margin-top: 6px; }
-    .section-title { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
+    .btn.navy { background: var(--navy); width: 100%; justify-content: center; padding: 12px; font-size: 0.92rem; }
+    .btn.sm { padding: 6px 12px; font-size: 0.78rem; margin-top: 8px; }
+    .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
     /* Calendar */
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .cal-header button { background: var(--navy); color: #fff; border: none; width: 32px; height: 32px; border-radius: 8px; font-weight: bold; cursor: pointer; }
     .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
     .cal-day-name { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
-    .cal-cell { padding: 8px 2px; border-radius: 8px; font-size: 0.85rem; background: #f8fafc; position: relative; cursor: pointer; }
+    .cal-cell { padding: 8px 2px; border-radius: 8px; font-size: 0.85rem; background: #f8fafc; position: relative; cursor: pointer; user-select: none; }
     .cal-cell.empty { background: transparent; cursor: default; }
     .cal-cell.today { border: 1.5px solid var(--sky); font-weight: 700; }
     .cal-cell.has-event { background: #e0f2fe; color: var(--navy); font-weight: 700; }
@@ -43,19 +43,19 @@
     .cal-cell.selected { background: var(--navy); color: #fff; }
     /* Word & Song Sub-tabs */
     .sub-nav { display: flex; gap: 8px; margin-bottom: 12px; }
-    .sub-nav button { flex: 1; padding: 8px; border-radius: 8px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
+    .sub-nav button { flex: 1; padding: 9px; border-radius: 8px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
     .sub-nav button.active { background: var(--navy); color: #fff; }
     .controls { display: flex; gap: 8px; margin-bottom: 10px; }
     select, input[type="search"] { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem; background: #fff; }
     .verse-line { margin-bottom: 8px; font-size: 0.92rem; line-height: 1.55; }
     .verse-num { font-weight: 700; color: var(--sky); font-size: 0.78rem; margin-right: 4px; }
-    .lyrics { white-space: pre-line; font-size: 0.9rem; line-height: 1.5; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0; display: none; }
+    .lyrics { white-space: pre-line; font-size: 0.9rem; line-height: 1.55; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0; display: none; }
     /* Bottom Nav */
     nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; border-top: 1px solid #e2e8f0; z-index: 30; padding-bottom: env(safe-area-inset-bottom); }
     nav button { flex: 1; background: none; border: none; padding: 8px 2px; color: var(--muted); font-size: 0.68rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
     nav button svg { width: 20px; height: 20px; fill: currentColor; }
     nav button.active { color: var(--sky); }
-    #toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 50; }
+    #toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 50; }
   </style>
 </head>
 <body>
@@ -76,14 +76,14 @@
 <main>
   <!-- 1. NEWS TAB -->
   <section id="tab-news" class="tab-pane active">
-    <div class="card navy-border" id="votdCard">
+    <div class="card navy-border">
       <span class="meta">VERSE OF THE DAY</span>
-      <p id="votdText" style="font-style:italic; font-weight:500;">"For by grace are ye saved through faith; and that not of yourselves: it is the gift of God:"</p>
-      <span class="meta" id="votdRef" style="margin-top:6px; color:var(--navy);">Ephesians 2:8 (KJV)</span>
-      <button class="btn sm" onclick="copyText(document.getElementById('votdText').innerText + ' - ' + document.getElementById('votdRef').innerText)">Copy Verse</button>
+      <p id="votdText" style="font-style:italic; font-weight:500;"></p>
+      <span class="meta" id="votdRef" style="margin-top:6px; color:var(--navy);"></span>
+      <button class="btn sm" onclick="copyText(document.getElementById('votdText').innerText + ' — ' + document.getElementById('votdRef').innerText)">Copy Verse</button>
     </div>
     <div class="section-title">Church Announcements</div>
-    <div id="announcementsList"><div class="card"><p>Loading updates...</p></div></div>
+    <div id="announcementsList"><div class="card"><p>Loading announcements...</p></div></div>
   </section>
 
   <!-- 2. SCHEDULE TAB -->
@@ -109,7 +109,7 @@
     <div class="card">
       <div class="cal-header">
         <button onclick="changeMonth(-1)">&lt;</button>
-        <strong id="calMonthLabel" style="color:var(--navy);">Month Year</strong>
+        <strong id="calMonthLabel" style="color:var(--navy);"></strong>
         <button onclick="changeMonth(1)">&gt;</button>
       </div>
       <div class="cal-grid" id="calGrid"></div>
@@ -124,16 +124,14 @@
       <button id="btnSubSong" onclick="switchSubTab('song')">Hymns &amp; Songs</button>
     </div>
 
-    <!-- Bible Reader -->
     <div id="sub-bible">
       <div class="controls">
         <select id="bibleBook" onchange="updateChapters()"></select>
         <select id="bibleChapter" style="max-width:95px;" onchange="loadChapter()"></select>
       </div>
-      <div class="card" id="bibleContent"><p>Select a book and chapter to read.</p></div>
+      <div class="card" id="bibleContent"><p>Loading Scripture...</p></div>
     </div>
 
-    <!-- Hymns & Songs -->
     <div id="sub-song" style="display:none;">
       <div class="controls">
         <input type="search" id="songSearch" placeholder="Search hymn title or lyrics..." oninput="renderSongs()" />
@@ -152,10 +150,16 @@
   <section id="tab-connect" class="tab-pane">
     <div class="section-title">Connect With Us</div>
     <div class="card navy-border">
-      <p style="margin-bottom:8px;">We would love to pray for you, welcome you, or help you serve.</p>
-      <a id="linkPrayer" href="https://forms.gle" target="_blank" rel="noopener" class="btn navy">Submit a Prayer Request</a>
-      <a id="linkVisitor" href="https://forms.gle" target="_blank" rel="noopener" class="btn navy" style="background:var(--sky);">First-Time Visitor Card</a>
-      <a id="linkVolunteer" href="https://forms.gle" target="_blank" rel="noopener" class="btn navy">Volunteer Sign-Up</a>
+      <p style="margin-bottom:6px;">We would love to pray for you, welcome you, or help you discover your spiritual gifts.</p>
+      <a href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank" rel="noopener" class="btn navy">Submit a Prayer Request</a>
+      <a href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank" rel="noopener" class="btn navy" style="background:var(--sky);">First-Time Visitor Card</a>
+      <a href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank" rel="noopener" class="btn navy">Ministries &amp; Spiritual Gifts Profile</a>
     </div>
 
     <div class="section-title">Tithes &amp; Offerings</div>
+    <div id="givingList"><div class="card"><p>Loading giving options...</p></div></div>
+  </section>
+</main>
+
+<nav>
+  <button class="active" onclick="switchTab('news', this)">
