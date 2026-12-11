@@ -4,25 +4,51 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jesus Saves Baptist Church</title>
 <link rel="manifest" href="manifest.json">
-<script src="https://tailwindcss.com"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:#f1f5f9;color:#1e293b;padding-bottom:72px}
+header{background:#0f294a;color:#fff;padding:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+.wrap{max-width:480px;margin:0 auto}
+.hdr{display:flex;align-items:center;gap:12px}
+.logo{width:46px;height:46px;border-radius:50%;border:2px solid #0284c7;object-fit:cover;flex-shrink:0}
+h1{font-size:16px;line-height:1.2}
+.sub{font-size:11px;color:#7dd3fc;margin-top:2px}
+.badge{display:inline-block;margin-top:4px;font-size:10px;background:#0284c7;padding:2px 8px;border-radius:99px;font-weight:600}
+main{padding:14px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.navy{background:#0f294a;color:#fff}
+.sky{background:#f0f9ff;border:1px solid #bae6fd}
+.b-left{border-left:4px solid #0284c7}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.btn{background:#0284c7;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
+.btn-dark{display:block;background:#0f294a;color:#fff;text-align:center;padding:11px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600}
+.pill{background:#fff;color:#475569;border:1px solid #cbd5e1;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
+.pill.on{background:#0f294a;color:#fff;border-color:#0f294a}
+nav{position:fixed;bottom:0;inset-x:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:10px 0}
+nav button{background:none;border:none;font-size:11px;font-weight:700;color:#64748b;cursor:pointer}
+nav button.on{color:#0284c7}
+input{width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px}
+h2{font-size:14px;color:#0f294a;margin-top:4px}
+.xs{font-size:11px;color:#64748b}.sm{font-size:13px}.bold{font-weight:700}.accent{color:#0284c7}
+</style>
 </head>
-<body class="bg-slate-100 text-slate-800 pb-20 font-sans">
+<body>
 
-<header class="bg-[#0f294a] text-white p-4 sticky top-0 z-10 shadow">
-  <div class="flex items-center gap-3 max-w-md mx-auto">
-    <img src="logo.png.jpg" alt="JSBC" class="w-11 h-11 rounded-full border-2 border-[#0284c7] object-cover" onerror="this.style.display='none'">
+<header>
+  <div class="wrap hdr">
+    <img src="logo.png.jpg" alt="JSBC" class="logo" onerror="this.style.display='none'">
     <div>
-      <h1 class="font-bold text-base leading-tight">Jesus Saves Baptist Church</h1>
-      <p class="text-[11px] text-sky-300">Spirit-led • Bible-based • Christ-centered</p>
-      <span class="inline-block mt-1 text-[10px] bg-[#0284c7] px-2 py-0.5 rounded-full">Theme: Christ Our Hope</span>
+      <h1>Jesus Saves Baptist Church</h1>
+      <div class="sub">Spirit-led • Bible-based • Christ-centered</div>
+      <span class="badge">Theme: Christ Our Hope</span>
     </div>
   </div>
 </header>
 
-<main id="app" class="max-w-md mx-auto p-4 space-y-4"></main>
+<main id="app" class="wrap"></main>
 
-<nav class="fixed bottom-0 inset-x-0 bg-white border-t flex justify-around py-2 text-[11px] font-semibold text-slate-500 max-w-md mx-auto">
-  <button onclick="tab('home')" id="n-home" class="text-[#0284c7]">Home</button>
+<nav class="wrap">
+  <button onclick="tab('home')" id="n-home" class="on">Home</button>
   <button onclick="tab('sched')" id="n-sched">Schedule</button>
   <button onclick="tab('min')" id="n-min">Ministries</button>
   <button onclick="tab('word')" id="n-word">Word & Song</button>
@@ -62,8 +88,8 @@ async function sync() {
 
 function tab(t) {
   curTab = t;
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('text-[#0284c7]'));
-  document.getElementById('n-'+t).classList.add('text-[#0284c7]');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  document.getElementById('n-'+t).classList.add('on');
   render();
 }
 
@@ -72,27 +98,27 @@ function render() {
   if (curTab === 'home') {
     const votdRow = DB.ann.find(r => r[1]?.toUpperCase().includes('VOTD'));
     const votd = votdRow ? votdRow[2] : '"Now the God of hope fill you with all joy and peace in believing..." — Romans 15:13 (KJV)';
-    const news = DB.ann.filter(r => !r[1]?.toUpperCase().includes('VOTD')).map(r => `<div class="bg-white p-3 rounded-lg shadow-sm border-l-4 border-[#0284c7]"><div class="text-xs text-slate-400">${r[0]||''}</div><div class="font-bold">${r[1]||''}</div><p class="text-sm mt-1">${r[2]||''}</p></div>`).join('');
-    el.innerHTML = `<div class="bg-[#0f294a] text-white p-4 rounded-xl shadow"><div class="flex justify-between items-center mb-1"><span class="text-xs uppercase tracking-wider text-sky-300 font-bold">Verse of the Day</span><button onclick="navigator.clipboard.writeText(this.dataset.v)" data-v="${votd.replace(/"/g,'&quot;')}" class="text-xs bg-[#0284c7] px-2 py-1 rounded">Copy</button></div><p class="text-sm italic">${votd}</p></div><h2 class="font-bold text-[#0f294a]">Announcements</h2>${news}`;
+    const news = DB.ann.filter(r => !r[1]?.toUpperCase().includes('VOTD')).map(r => `<div class="card b-left"><div class="xs">${r[0]||''}</div><div class="bold sm" style="margin:2px 0">${r[1]||''}</div><p class="sm">${r[2]||''}</p></div>`).join('');
+    el.innerHTML = `<div class="card navy"><div class="row" style="margin-bottom:6px"><span class="xs bold" style="color:#7dd3fc;letter-spacing:.5px">VERSE OF THE DAY</span><button onclick="navigator.clipboard.writeText(this.dataset.v)" data-v="${votd.replace(/"/g,'&quot;')}" class="btn">Copy</button></div><p class="sm" style="font-style:italic">${votd}</p></div><h2>Announcements</h2>${news}`;
   }
   if (curTab === 'sched') {
-    const pin = `<div class="bg-sky-50 border border-sky-200 p-3 rounded-xl text-sm space-y-1"><div class="font-bold text-[#0f294a]">Weekly Services</div><div>• Sunday Worship: 9:30 AM – 11:30 AM</div><div>• Kids' Sunday School: 10:00 AM – 11:00 AM</div><div>• Wednesday Prayer: 7:30 PM – 8:30 PM</div></div>`;
-    const ev = DB.sch.map(r => `<div class="bg-white p-3 rounded-lg shadow-sm flex justify-between items-center"><div><div class="font-bold text-sm">${r[2]||''}</div><div class="text-xs text-slate-500">${r[3]||''}</div></div><div class="text-right text-xs font-semibold text-[#0284c7]"><div>${r[0]||''}</div><div>${r[1]||''}</div></div></div>`).join('');
-    el.innerHTML = `${pin}<h2 class="font-bold text-[#0f294a]">Upcoming Events</h2>${ev}`;
+    const pin = `<div class="card sky sm" style="line-height:1.6"><div class="bold" style="color:#0f294a;margin-bottom:4px">Weekly Services</div><div>• Sunday Worship: 9:30 AM – 11:30 AM</div><div>• Kids' Sunday School: 10:00 AM – 11:00 AM</div><div>• Wednesday Prayer: 7:30 PM – 8:30 PM</div></div>`;
+    const ev = DB.sch.map(r => `<div class="card row"><div><div class="bold sm">${r[2]||''}</div><div class="xs">${r[3]||''}</div></div><div class="xs bold accent" style="text-align:right"><div>${r[0]||''}</div><div>${r[1]||''}</div></div></div>`).join('');
+    el.innerHTML = `${pin}<h2>Upcoming Events</h2>${ev}`;
   }
   if (curTab === 'min') {
-    const btns = ['ALL','ESTABLISHING','ENTRUSTING','EXPANDING'].map(m => `<button onclick="minFilter='${m}';render()" class="px-2 py-1 rounded text-[11px] font-bold ${minFilter===m?'bg-[#0f294a] text-white':'bg-white text-slate-600'}">${m}</button>`).join('');
-    const list = DB.min.filter(r => minFilter==='ALL' || (r[4]||'').toUpperCase().includes(minFilter)).map(r => `<div class="bg-white p-3 rounded-lg shadow-sm"><div class="flex justify-between items-center"><div class="font-bold text-[#0f294a]">${r[0]||''}</div><span class="text-[10px] uppercase bg-sky-100 text-[#0f294a] px-2 py-0.5 rounded font-bold">${r[4]||''}</span></div><p class="text-xs text-slate-600 my-1">${r[1]||''}</p><div class="text-xs font-semibold text-[#0284c7]">Leader: ${r[2]||''} • ${r[3]||''}</div></div>`).join('');
-    el.innerHTML = `<div class="bg-[#0f294a] text-white p-3 rounded-xl text-center text-xs font-bold tracking-wide">ESTABLISHING • ENTRUSTING • EXPANDING</div><div class="flex gap-1 overflow-x-auto">${btns}</div>${list}`;
+    const btns = ['ALL','ESTABLISHING','ENTRUSTING','EXPANDING'].map(m => `<button onclick="minFilter='${m}';render()" class="pill ${minFilter===m?'on':''}">${m}</button>`).join('');
+    const list = DB.min.filter(r => minFilter==='ALL' || (r[4]||'').toUpperCase().includes(minFilter)).map(r => `<div class="card"><div class="row"><div class="bold sm" style="color:#0f294a">${r[0]||''}</div><span class="xs bold" style="background:#e0f2fe;color:#0f294a;padding:2px 6px;border-radius:4px">${r[4]||''}</span></div><p class="xs" style="margin:6px 0">${r[1]||''}</p><div class="xs bold accent">Leader: ${r[2]||''} • ${r[3]||''}</div></div>`).join('');
+    el.innerHTML = `<div class="card navy xs bold" style="text-align:center;letter-spacing:.5px">ESTABLISHING • ENTRUSTING • EXPANDING</div><div style="display:flex;gap:6px;overflow-x:auto">${btns}</div>${list}`;
   }
   if (curTab === 'word') {
-    el.innerHTML = `<div class="bg-white p-3 rounded-xl shadow-sm space-y-2"><div class="font-bold text-[#0f294a]">Parallel Bible (Tagalog + English)</div><div class="flex gap-2"><input id="bRef" value="ROM 8" class="border rounded px-2 py-1 text-sm w-full" placeholder="e.g. JHN 3 or PSA 23"><button onclick="loadBible()" class="bg-[#0284c7] text-white px-3 py-1 rounded text-sm font-bold">Read</button></div><a href="https://bible.com" target="_blank" class="block text-center text-xs text-[#0284c7] underline">Open in Ang Salita ng Diyos / YouVersion App</a><div id="bOut" class="space-y-3 pt-2 text-sm"></div></div>`;
+    el.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="bold sm" style="color:#0f294a">Parallel Bible (Tagalog + English)</div><div class="row"><input id="bRef" value="ROM 8" placeholder="e.g. JHN 3 or PSA 23"><button onclick="loadBible()" class="btn">Read</button></div><a href="https://bible.com" target="_blank" class="xs accent" style="text-align:center">Open in Ang Salita ng Diyos / YouVersion App</a><div id="bOut" class="sm" style="display:flex;flex-direction:column;gap:8px;padding-top:6px"></div></div>`;
     loadBible();
   }
   if (curTab === 'give') {
-    const giv = DB.giv.map(r => `<div class="bg-white p-3 rounded-lg shadow-sm flex justify-between items-center"><div><div class="font-bold text-sm">${r[0]||''}</div><div class="text-xs text-slate-500">${r[1]||''} (${r[3]||''})</div><div class="font-mono text-sm font-bold text-[#0f294a]">${r[2]||''}</div></div><button onclick="navigator.clipboard.writeText('${r[2]||''}')" class="bg-[#0284c7] text-white text-xs px-3 py-1.5 rounded font-bold">Copy</button></div>`).join('');
-    const frm = CFG.forms.map(f => `<a href="${f[1]}" target="_blank" class="block bg-[#0f294a] text-white text-center py-2.5 rounded-lg font-semibold text-sm">${f[0]}</a>`).join('');
-    el.innerHTML = `<h2 class="font-bold text-[#0f294a]">Tithes & Offerings</h2>${giv}<h2 class="font-bold text-[#0f294a] pt-2">Connect With Us</h2><div class="space-y-2">${frm}</div>`;
+    const giv = DB.giv.map(r => `<div class="card row"><div><div class="bold sm">${r[0]||''}</div><div class="xs">${r[1]||''} (${r[3]||''})</div><div class="bold sm" style="font-family:monospace;color:#0f294a;margin-top:2px">${r[2]||''}</div></div><button onclick="navigator.clipboard.writeText('${r[2]||''}')" class="btn">Copy</button></div>`).join('');
+    const frm = CFG.forms.map(f => `<a href="${f[1]}" target="_blank" class="btn-dark">${f[0]}</a>`).join('');
+    el.innerHTML = `<h2>Tithes & Offerings</h2>${giv}<h2>Connect With Us</h2>${frm}`;
   }
 }
 
@@ -108,16 +134,3 @@ async function loadBible() {
         fetch(`https://helloao.org{bk}/${ch}.json`).then(r=>r.json())
       ]);
       const vTl = tl.chapter.content.filter(x=>x.type==='verse');
-      const vEn = en.chapter.content.filter(x=>x.type==='verse');
-      html = vTl.map((v,i) => `<div class="border-b pb-2"><div class="font-semibold text-[#0f294a]">${v.number}. ${v.content.join(' ')}</div><div class="text-slate-600 text-xs mt-1">${vEn[i]?.content.join(' ')||''}</div></div>`).join('');
-      localStorage.setItem(key, html);
-    } catch(e) { html = 'Offline or invalid book code (use 3-letter codes like JHN, ROM, PSA).'; }
-  }
-  out.innerHTML = html;
-}
-
-render(); sync();
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script>
-</body>
-</html>
