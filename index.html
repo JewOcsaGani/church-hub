@@ -14,7 +14,7 @@
     header { background: var(--navy); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
     header img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sky); background: #fff; }
     header h1 { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
-    header p { font-size: 0.78rem; color: #bae6fd; }
+    header p { font-size: 0.76rem; color: #bae6fd; font-weight: 600; letter-spacing: 0.2px; }
     #installBanner { display: none; background: var(--sky); color: #fff; padding: 10px 16px; font-size: 0.85rem; justify-content: space-between; align-items: center; }
     #installBanner button { background: #fff; color: var(--navy); border: none; padding: 5px 12px; border-radius: 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
     main { padding: 14px; max-width: 600px; margin: 0 auto; }
@@ -26,10 +26,16 @@
     .card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
     .card p { font-size: 0.88rem; line-height: 1.45; color: var(--text); }
     .meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; display: block; }
+    .badge { display: inline-block; background: #e0f2fe; color: var(--navy); font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.5px; margin-bottom: 6px; text-transform: uppercase; }
     .btn { background: var(--sky); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; margin-top: 8px; }
     .btn.navy { background: var(--navy); width: 100%; justify-content: center; padding: 12px; font-size: 0.92rem; }
     .btn.sm { padding: 6px 12px; font-size: 0.78rem; margin-top: 8px; }
     .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
+    /* 3-Movement Filter Pills */
+    .pillars-banner { background: var(--navy); color: #fff; border-radius: 10px; padding: 10px 12px; text-align: center; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 10px; }
+    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
+    .filter-btn { flex: 1; padding: 7px 6px; border-radius: 8px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; cursor: pointer; white-space: nowrap; }
+    .filter-btn.active { background: var(--navy); color: #fff; }
     /* Calendar */
     .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .cal-header button { background: var(--navy); color: #fff; border: none; width: 32px; height: 32px; border-radius: 8px; font-weight: bold; cursor: pointer; }
@@ -69,7 +75,7 @@
   <img src="logo.png.jpg" alt="JSBC Logo" onerror="this.style.display='none'" />
   <div>
     <h1>Jesus Saves Baptist Church</h1>
-    <p>Faith • Community • Truth</p>
+    <p>Spirit-led • Bible-based • Christ-centered</p>
   </div>
 </header>
 
@@ -82,7 +88,7 @@
       <span class="meta" id="votdRef" style="margin-top:6px; color:var(--navy);"></span>
       <button class="btn sm" onclick="copyText(document.getElementById('votdText').innerText + ' — ' + document.getElementById('votdRef').innerText)">Copy Verse</button>
     </div>
-    <div class="section-title">Church Announcements</div>
+    <div class="section-title">Announcements</div>
     <div id="announcementsList"><div class="card"><p>Loading announcements...</p></div></div>
   </section>
 
@@ -105,7 +111,7 @@
       <p>Main Sanctuary / Fellowship Hall</p>
     </div>
 
-    <div class="section-title">Monthly Events Calendar</div>
+    <div class="section-title">Monthly Calendar</div>
     <div class="card">
       <div class="cal-header">
         <button onclick="changeMonth(-1)">&lt;</button>
@@ -134,7 +140,7 @@
 
     <div id="sub-song" style="display:none;">
       <div class="controls">
-        <input type="search" id="songSearch" placeholder="Search hymn title or lyrics..." oninput="renderSongs()" />
+        <input type="search" id="songSearch" placeholder="Search title or lyrics..." oninput="renderSongs()" />
       </div>
       <div id="songsList"></div>
     </div>
@@ -142,24 +148,6 @@
 
   <!-- 4. MINISTRIES TAB -->
   <section id="tab-ministries" class="tab-pane">
-    <div class="section-title">Our Ministries</div>
-    <div id="ministriesList"><div class="card"><p>Loading ministries...</p></div></div>
-  </section>
-
-  <!-- 5. CONNECT & GIVE TAB -->
-  <section id="tab-connect" class="tab-pane">
-    <div class="section-title">Connect With Us</div>
-    <div class="card navy-border">
-      <p style="margin-bottom:6px;">We would love to pray for you, welcome you, or help you discover your spiritual gifts.</p>
-      <a href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank" rel="noopener" class="btn navy">Submit a Prayer Request</a>
-      <a href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank" rel="noopener" class="btn navy" style="background:var(--sky);">First-Time Visitor Card</a>
-      <a href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank" rel="noopener" class="btn navy">Ministries &amp; Spiritual Gifts Profile</a>
-    </div>
-
-    <div class="section-title">Tithes &amp; Offerings</div>
-    <div id="givingList"><div class="card"><p>Loading giving options...</p></div></div>
-  </section>
-</main>
-
-<nav>
-  <button class="active" onclick="switchTab('news', this)">
+    <div class="pillars-banner">ESTABLISHING • ENTRUSTING • EXPANDING</div>
+    <div class="filter-row">
+      <button class="filter-btn active" onclick="filterMinistries('ALL', this)">ALL</button>
