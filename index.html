@@ -60,7 +60,7 @@ nav button.active{color:#fff;background:rgba(2,132,199,.25)}
   <img src="logo.png.jpg" alt="JSBC Logo" class="logo-badge" onerror="this.style.display='none'">
   <h1>Jesus Saves Baptist Church</h1>
   <p>Spirit-led &bull; Bible-based &bull; Christ-centered</p>
-  <div class="theme-pill">Theme: Christ Our Hope</div>
+  <div class="theme-pill">Going Back to the Way of Christ and the 1st Century Church</div>
 </header>
 
 <main>
@@ -320,7 +320,6 @@ function copyAcct(txt, btn) {
   });
 }
 
-// Word & Song
 function setWordMode(mode) {
   document.getElementById("btn-mode-bible").classList.toggle("active", mode === "bible");
   document.getElementById("btn-mode-hymns").classList.toggle("active", mode === "hymns");
@@ -417,7 +416,6 @@ function onBibleSearch() {
 
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
-    // Check for reference pattern like "John 3:16", "1 Cor 13", "Psalm 23:1"
     const m = raw.match(/^([1-3]?\s*[a-zA-Z]+(?:\s+[a-zA-Z]+)?)\s+(\d+)(?::(\d+))?$/);
     if (m) {
       const bookQuery = m[1].replace(/\s+/g, " ").toLowerCase();
