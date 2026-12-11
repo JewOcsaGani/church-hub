@@ -21,6 +21,8 @@ main{max-width:600px;margin:0 auto;padding:14px}
 .card p{font-size:.88rem;line-height:1.45;color:#334155}
 .btn{display:block;width:100%;text-align:center;background:#0284c7;color:#fff;text-decoration:none;padding:11px;border-radius:8px;font-weight:600;font-size:.9rem;margin-top:8px;border:none;cursor:pointer}
 .btn-navy{background:#0f294a}
+.copy-row{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 10px;border-radius:8px;margin:6px 0}
+.copy-btn{background:#0f294a;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
 .chip{padding:6px 12px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;color:#0f294a;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.active{background:#0f294a;color:#fff;border-color:#0f294a}
@@ -54,13 +56,13 @@ nav span{font-size:1.1rem}
 </nav>
 <script>
 const CFG = {
-  annCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=0&single=true&output=csv",
-  schCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1345719079&single=true&output=csv",
-  minCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1329215102&single=true&output=csv",
-  givCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1822510377&single=true&output=csv",
-  formPrayer: "https://forms.gle/5mdyiv6ifUaVgC2PA",
-  formVisitor: "https://forms.gle/j7JHgwm3pb3TuDAu9",
-  formMinistry: "https://forms.gle/rAZqGvnL2b7CFiQW9",
+  annCSV: "https://google.com",
+  schCSV: "https://google.com",
+  minCSV: "https://google.com",
+  givCSV: "https://google.com",
+  formPrayer: "https://forms.gle",
+  formVisitor: "https://forms.gle",
+  formMinistry: "https://forms.gle",
   tlId: "tgl_ulb",
   enId: "BSB"
 };
@@ -106,6 +108,10 @@ const BOOKS = [
 
 let state = {tab:"home", move:"ALL", wsMode:"bible", book:"ROM", ch:8};
 
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+}
+
 function parseCSV(txt) {
   const rows = [];
   let row = [], cur = "", inQ = false;
@@ -123,7 +129,11 @@ function parseCSV(txt) {
   }
   if (cur || row.length) { row.push(cur.trim()); rows.push(row); }
   const hdr = rows.shift() || [];
-  return rows.map(r => Object.fromEntries(hdr.map((h,i) => [h, r[i]||""])));
+  return rows.map(r => {
+    const obj = {};
+    hdr.forEach((h, i) => { obj[h] = r[i] || ""; });
+    return obj;
+  });
 }
 
 async function getData(url, key, fallback) {
@@ -133,6 +143,13 @@ async function getData(url, key, fallback) {
     if (data.length) { localStorage.setItem(key, JSON.stringify(data)); return data; }
   } catch (e) {}
   return JSON.parse(localStorage.getItem(key) || "null") || fallback;
+}
+
+function copyAcc(txt, btn) {
+  navigator.clipboard.writeText(txt).then(() => {
+    btn.textContent = "Copied!";
+    setTimeout(() => { btn.textContent = "Copy"; }, 1500);
+  });
 }
 
 function go(tab, el) {
@@ -146,13 +163,5 @@ async function render() {
   const app = document.getElementById("app");
   if (state.tab === "home") {
     const list = await getData(CFG.annCSV, "jsbc_ann", DEMO.ann);
-    app.innerHTML = `<h2 style="color:#0f294a;font-size:1.05rem;margin-bottom:10px">Announcements</h2>` +
-      list.map(a => `<div class="card">${a.Date ? `<div class="meta">${a.Date}</div>` : ""}<h3>${a.Title}</h3><p>${a.Details}</p></div>`).join("");
-  } else if (state.tab === "sched") {
-    const list = await getData(CFG.schCSV, "jsbc_sch", DEMO.sch);
-    app.innerHTML = `<h2 style="color:#0f294a;font-size:1.05rem;margin-bottom:10px">Schedule</h2>` +
-      list.map(s => `<div class="card"><div class="meta">${s.Date} • ${s.Time}</div><h3>${s.Event}</h3><p>📍 ${s.Location}</p></div>`).join("");
-  } else if (state.tab === "min") {
-    const list = await getData(CFG.minCSV, "jsbc_min", DEMO.min);
-    const moves = ["ALL","Establishing","Entrusting","Expanding"];
-    const filtered = state.move === "ALL" ? list : list.filter(m => (m.Movement||"").toLowerCase() === state.move.toLowerCase());
+    app.innerHTML = '<h2 style="color:#0f294a;font-size:1.05rem;margin-bottom:10px">Announcements</h2>' +
+      list.map(a => '<div class="card">' + (a.Date ? '<div class="meta">' + esc(a.Date) + '</div>' : '') + '<h3>' + esc(a.Title) + '</h3><p>' + esc(a.Details) + '</p></div>').join("");
