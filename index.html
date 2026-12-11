@@ -3,151 +3,367 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Jesus Saves Baptist Church | JSBC Hub</title>
   <meta name="theme-color" content="#0f294a" />
-  <title>Jesus Saves Baptist Church</title>
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="JSBC Hub" />
   <link rel="manifest" href="manifest.json" />
   <link rel="apple-touch-icon" href="logo.png.jpg" />
+  <link rel="icon" type="image/jpeg" href="logo.png.jpg" />
+
   <style>
-    :root { --navy: #0f294a; --sky: #0284c7; --bg: #f1f5f9; --card: #ffffff; --text: #1e293b; --muted: #64748b; }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 78px; -webkit-tap-highlight-color: transparent; }
-    header { background: var(--navy); color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px; position: sticky; top: 0; z-index: 20; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
-    header img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 2px solid var(--sky); background: #fff; }
-    header h1 { font-size: 1.05rem; font-weight: 700; line-height: 1.2; }
-    header p { font-size: 0.76rem; color: #bae6fd; font-weight: 600; letter-spacing: 0.2px; }
-    #installBanner { display: none; background: var(--sky); color: #fff; padding: 10px 16px; font-size: 0.85rem; justify-content: space-between; align-items: center; }
-    #installBanner button { background: #fff; color: var(--navy); border: none; padding: 5px 12px; border-radius: 14px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
-    main { padding: 14px; max-width: 600px; margin: 0 auto; }
-    .tab-pane { display: none; animation: fadeIn 0.2s ease; }
-    .tab-pane.active { display: block; }
+    :root {
+      --navy: #0f294a;
+      --navy-dark: #091a30;
+      --sky: #0284c7;
+      --sky-light: #e0f2fe;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #15803d;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 84px;
+      line-height: 1.5;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy) 65%, var(--sky) 100%);
+      color: #fff;
+      padding: 16px 16px 18px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 3px 12px rgba(15, 41, 74, 0.25);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .logo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid rgba(255,255,255,0.85);
+      background: #fff;
+      flex-shrink: 0;
+    }
+    .header-titles h1 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+    .tagline {
+      margin: 3px 0 0;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: #bae6fd;
+      letter-spacing: 0.3px;
+    }
+    .theme-pill {
+      display: inline-block;
+      margin-top: 6px;
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Install Banner */
+    #installBanner {
+      display: none;
+      background: var(--sky-light);
+      border-bottom: 1px solid #bae6fd;
+      padding: 10px 16px;
+      font-size: 0.84rem;
+      color: var(--navy);
+    }
+    .install-inner {
+      max-width: 720px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    /* Main Container */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.18s ease; }
+    .tab-panel.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .card { background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 12px; box-shadow: 0 1px 4px rgba(0,0,0,0.06); border-left: 4px solid var(--sky); }
-    .card.navy-border { border-left-color: var(--navy); }
-    .card h3 { font-size: 1rem; color: var(--navy); margin-bottom: 4px; }
-    .card p { font-size: 0.88rem; line-height: 1.45; color: var(--text); }
-    .meta { font-size: 0.76rem; color: var(--muted); font-weight: 600; margin-bottom: 6px; display: block; }
-    .badge { display: inline-block; background: #e0f2fe; color: var(--navy); font-size: 0.68rem; font-weight: 800; padding: 3px 8px; border-radius: 6px; letter-spacing: 0.5px; margin-bottom: 6px; text-transform: uppercase; }
-    .btn { background: var(--sky); color: #fff; border: none; padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; text-decoration: none; margin-top: 8px; }
-    .btn.navy { background: var(--navy); width: 100%; justify-content: center; padding: 12px; font-size: 0.92rem; }
-    .btn.sm { padding: 6px 12px; font-size: 0.78rem; margin-top: 8px; }
-    .section-title { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--muted); font-weight: 700; margin: 14px 0 8px; }
-    /* 3-Movement Filter Pills */
-    .pillars-banner { background: var(--navy); color: #fff; border-radius: 10px; padding: 10px 12px; text-align: center; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.8px; margin-bottom: 10px; }
-    .filter-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 8px; }
-    .filter-btn { flex: 1; padding: 7px 6px; border-radius: 8px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.4px; cursor: pointer; white-space: nowrap; }
-    .filter-btn.active { background: var(--navy); color: #fff; }
-    /* Calendar */
-    .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-    .cal-header button { background: var(--navy); color: #fff; border: none; width: 32px; height: 32px; border-radius: 8px; font-weight: bold; cursor: pointer; }
-    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
-    .cal-day-name { font-size: 0.72rem; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
-    .cal-cell { padding: 8px 2px; border-radius: 8px; font-size: 0.85rem; background: #f8fafc; position: relative; cursor: pointer; user-select: none; }
-    .cal-cell.empty { background: transparent; cursor: default; }
-    .cal-cell.today { border: 1.5px solid var(--sky); font-weight: 700; }
-    .cal-cell.has-event { background: #e0f2fe; color: var(--navy); font-weight: 700; }
-    .cal-cell.has-event::after { content: ''; width: 5px; height: 5px; background: var(--sky); border-radius: 50%; position: absolute; bottom: 3px; left: 50%; transform: translateX(-50%); }
-    .cal-cell.selected { background: var(--navy); color: #fff; }
-    /* Word & Song Sub-tabs */
-    .sub-nav { display: flex; gap: 8px; margin-bottom: 12px; }
-    .sub-nav button { flex: 1; padding: 9px; border-radius: 8px; border: 1.5px solid var(--navy); background: #fff; color: var(--navy); font-weight: 700; font-size: 0.85rem; cursor: pointer; }
-    .sub-nav button.active { background: var(--navy); color: #fff; }
-    .controls { display: flex; gap: 8px; margin-bottom: 10px; }
-    select, input[type="search"] { width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 0.9rem; background: #fff; }
-    .verse-line { margin-bottom: 8px; font-size: 0.92rem; line-height: 1.55; }
-    .verse-num { font-weight: 700; color: var(--sky); font-size: 0.78rem; margin-right: 4px; }
-    .lyrics { white-space: pre-line; font-size: 0.9rem; line-height: 1.55; margin-top: 8px; padding-top: 8px; border-top: 1px solid #e2e8f0; display: none; }
-    /* Bottom Nav */
-    nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; display: flex; border-top: 1px solid #e2e8f0; z-index: 30; padding-bottom: env(safe-area-inset-bottom); }
-    nav button { flex: 1; background: none; border: none; padding: 8px 2px; color: var(--muted); font-size: 0.68rem; font-weight: 600; display: flex; flex-direction: column; align-items: center; gap: 3px; cursor: pointer; }
-    nav button svg { width: 20px; height: 20px; fill: currentColor; }
-    nav button.active { color: var(--sky); }
-    #toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 8px 16px; border-radius: 20px; font-size: 0.82rem; opacity: 0; pointer-events: none; transition: opacity 0.25s; z-index: 50; }
-  </style>
-</head>
-<body>
 
-<div id="installBanner">
-  <span>Install JSBC App on your home screen</span>
-  <button id="installBtn">Install</button>
-</div>
+    /* Cards & Typography */
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+      border: 1px solid var(--border);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.04);
+    }
+    .section-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--navy);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-<header>
-  <img src="logo.png.jpg" alt="JSBC Logo" onerror="this.style.display='none'" />
-  <div>
-    <h1>Jesus Saves Baptist Church</h1>
-    <p>Spirit-led • Bible-based • Christ-centered</p>
-  </div>
-</header>
+    /* VOTD Card */
+    .votd-card {
+      background: linear-gradient(145deg, var(--navy) 0%, #163d6e 100%);
+      color: #fff;
+      border: none;
+    }
+    .votd-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: #7dd3fc;
+      font-weight: 700;
+    }
+    .votd-text {
+      font-size: 0.98rem;
+      font-style: italic;
+      margin: 8px 0;
+      line-height: 1.55;
+    }
+    .votd-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .votd-ref { font-weight: 700; font-size: 0.85rem; color: #e0f2fe; }
 
-<main>
-  <!-- 1. NEWS TAB -->
-  <section id="tab-news" class="tab-pane active">
-    <div class="card navy-border">
-      <span class="meta">VERSE OF THE DAY</span>
-      <p id="votdText" style="font-style:italic; font-weight:500;"></p>
-      <span class="meta" id="votdRef" style="margin-top:6px; color:var(--navy);"></span>
-      <button class="btn sm" onclick="copyText(document.getElementById('votdText').innerText + ' — ' + document.getElementById('votdRef').innerText)">Copy Verse</button>
-    </div>
-    <div class="section-title">Announcements</div>
-    <div id="announcementsList"><div class="card"><p>Loading announcements...</p></div></div>
-  </section>
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--sky); color: #fff; }
+    .btn-navy { background: var(--navy); color: #fff; }
+    .btn-light { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-outline { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+    .btn-sm { padding: 6px 10px; font-size: 0.76rem; }
+    .btn-block { width: 100%; padding: 12px; font-size: 0.9rem; }
 
-  <!-- 2. SCHEDULE TAB -->
-  <section id="tab-schedule" class="tab-pane">
-    <div class="section-title">Regular Weekly Services</div>
-    <div class="card navy-border">
-      <h3>Sunday Worship Service</h3>
-      <span class="meta">Every Sunday • 9:30 AM – 11:30 AM</span>
-      <p>Main Sanctuary</p>
-    </div>
-    <div class="card navy-border">
-      <h3>Kids' Sunday School</h3>
-      <span class="meta">Every Sunday • 10:00 AM – 11:00 AM</span>
-      <p>Children's Hall</p>
-    </div>
-    <div class="card navy-border">
-      <h3>Wednesday Prayer Meeting</h3>
-      <span class="meta">Every Wednesday • 7:30 PM – 8:30 PM</span>
-      <p>Main Sanctuary / Fellowship Hall</p>
-    </div>
+    /* Badges */
+    .badge {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+    }
+    .badge-sky { background: var(--sky-light); color: var(--sky); }
+    .badge-navy { background: #e2e8f0; color: var(--navy); }
+    .badge-establishing { background: #dcfce7; color: #166534; }
+    .badge-entrusting { background: #e0f2fe; color: #075985; }
+    .badge-expanding { background: #fef3c7; color: #92400e; }
 
-    <div class="section-title">Monthly Calendar</div>
-    <div class="card">
-      <div class="cal-header">
-        <button onclick="changeMonth(-1)">&lt;</button>
-        <strong id="calMonthLabel" style="color:var(--navy);"></strong>
-        <button onclick="changeMonth(1)">&gt;</button>
-      </div>
-      <div class="cal-grid" id="calGrid"></div>
-    </div>
-    <div id="selectedDateEvents"></div>
-  </section>
+    /* Schedule Pinned & Calendar */
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.86rem;
+    }
+    .service-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      text-align: center;
+    }
+    .cal-dow {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--muted);
+      padding-bottom: 4px;
+    }
+    .cal-day {
+      aspect-ratio: 1;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      position: relative;
+    }
+    .cal-day.empty { cursor: default; }
+    .cal-day.today { border-color: var(--sky); color: var(--sky); font-weight: 800; }
+    .cal-day.has-event { background: var(--sky-light); color: var(--navy); font-weight: 800; }
+    .cal-day.selected { background: var(--navy) !important; color: #fff !important; }
+    .event-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--sky);
+      margin-top: 2px;
+    }
+    .cal-day.selected .event-dot { background: #fff; }
 
-  <!-- 3. WORD & SONG TAB -->
-  <section id="tab-word" class="tab-pane">
-    <div class="sub-nav">
-      <button id="btnSubBible" class="active" onclick="switchSubTab('bible')">Holy Bible (KJV)</button>
-      <button id="btnSubSong" onclick="switchSubTab('song')">Hymns &amp; Songs</button>
-    </div>
+    /* Ministries Movement Banner & Pills */
+    .movement-banner {
+      background: linear-gradient(135deg, var(--navy) 0%, var(--sky) 100%);
+      color: #fff;
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .movement-banner h3 { margin: 0 0 4px; font-size: 0.92rem; letter-spacing: 0.6px; }
+    .movement-banner p { margin: 0; font-size: 0.76rem; color: #e0f2fe; }
+    .filter-bar {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+    }
+    .filter-pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--navy);
+      font-size: 0.74rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .filter-pill.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
 
-    <div id="sub-bible">
-      <div class="controls">
-        <select id="bibleBook" onchange="updateChapters()"></select>
-        <select id="bibleChapter" style="max-width:95px;" onchange="loadChapter()"></select>
-      </div>
-      <div class="card" id="bibleContent"><p>Loading Scripture...</p></div>
-    </div>
-
-    <div id="sub-song" style="display:none;">
-      <div class="controls">
-        <input type="search" id="songSearch" placeholder="Search title or lyrics..." oninput="renderSongs()" />
-      </div>
-      <div id="songsList"></div>
-    </div>
-  </section>
-
-  <!-- 4. MINISTRIES TAB -->
-  <section id="tab-ministries" class="tab-pane">
-    <div class="pillars-banner">ESTABLISHING • ENTRUSTING • EXPANDING</div>
-    <div class="filter-row">
-      <button class="filter-btn active" onclick="filterMinistries('ALL', this)">ALL</button>
+    /* Word & Song Subtabs + Parallel Bible */
+    .subtab-bar {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .subtab-btn {
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 800;
+      font-size: 0.84rem;
+      color: var(--navy);
+      cursor: pointer;
+    }
+    .subtab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+    .bible-controls {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    select, input[type="search"] {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.88rem;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+    }
+    .bible-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+    .verse-block {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .verse-block:last-child { border-bottom: none; }
+    .verse-num {
+      display: inline-block;
+      background: var(--sky-light);
+      color: var(--navy);
+      font-weight: 800;
+      font-size: 0.74rem;
+      padding: 1px 7px;
+      border-radius: 6px;
+      margin-right: 6px;
+    }
+    .verse-tl {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 5px;
+      line-height: 1.55;
+    }
+    .verse-en {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+      padding-left: 4px;
+      border-left: 2px solid #cbd5e1;
+    }
+    .chapter-nav {
