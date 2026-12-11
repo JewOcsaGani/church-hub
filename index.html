@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="logo.png.jpg">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
-body{background:#f1f5f9;color:#1e294a;padding-bottom:76px}
+body{background:#f1f5f9;color:#1e293b;padding-bottom:76px}
 header{background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff;text-align:center;padding:18px 16px 20px;box-shadow:0 2px 8px rgba(0,0,0,.15)}
 .logo-badge{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid #38bdf8;background:#fff;margin:0 auto 10px;display:block;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 header h1{font-size:1.25rem;font-weight:700;letter-spacing:.3px}
@@ -105,17 +105,17 @@ nav button.active{color:#fff;background:rgba(2,132,199,.25)}
     <div class="card navy">
       <h3>&#128591; Prayer Request</h3>
       <p>Share your prayer needs with our pastors, elders, or prayer team.</p>
-      <a class="btn" href="https://forms.gle" target="_blank" rel="noopener">Submit Prayer Request</a>
+      <a class="btn" href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank" rel="noopener">Submit Prayer Request</a>
     </div>
     <div class="card navy">
       <h3>&#129309; Visitor Connect Card</h3>
       <p>First time visiting JSBC? Let us welcome you and know how we can serve you.</p>
-      <a class="btn" href="https://forms.gle" target="_blank" rel="noopener">Fill Out Connect Card</a>
+      <a class="btn" href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank" rel="noopener">Fill Out Connect Card</a>
     </div>
     <div class="card navy">
       <h3>&#127775; Ministries &amp; Spiritual Gifts</h3>
       <p>Discover where your God-given gifts and skills fit in serving the church and community.</p>
-      <a class="btn navy" href="https://forms.gle" target="_blank" rel="noopener">Complete Spiritual Gifts Profile</a>
+      <a class="btn navy" href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank" rel="noopener">Complete Spiritual Gifts Profile</a>
     </div>
   </section>
 </main>
@@ -130,7 +130,7 @@ nav button.active{color:#fff;background:rgba(2,132,199,.25)}
 
 <script>
 const SHEET_ID = "2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K";
-const SHEET_BASE = "https://google.com" + SHEET_ID + "/pub?single=true&output=csv&gid=";
+const SHEET_BASE = "https://docs.google.com/spreadsheets/d/e/" + SHEET_ID + "/pub?single=true&output=csv&gid=";
 const URLS = {
   ann: SHEET_BASE + "0",
   sched: SHEET_BASE + "1345719079",
@@ -138,8 +138,236 @@ const URLS = {
   give: SHEET_BASE + "1822510377"
 };
 
-const BOOKS_RAW = "GEN:Genesis:50,EXO:Exodus:40,LEV:Leviticus:27,NUM:Numbers:36,DEU:Deuteronomy:34,JOS:Joshua:24,JDG:Judges:21,RUT:Ruth:4,1SA:1 Samuel:31,2SA:2 Samuel:24,1KI:1 Kings:22,2KI:2 Kings:25,1CH:1 Chronicles:29,2CH:2 Chronicles:36,EZR:Ezra:10,NEH:Nehemiah:13,EST:Esther:10,JOB:Job:42,PSA:Psalms:150,PRO:Proverbs:31,ECC:Ecclesiastes:12,SNG:Song of Solomon:8,ISA:Isaiah:66,JER:Jeremiah:52,LAM:Lamentations:5,EZK:Ezekiel:48,DAN:Daniel:12,HOS:Hosea:14,JOL:Joel:3,AMO:Amos:9,OBA:Obadiah:1,JON:Jonah:4,MIC:Micah:7,NAM:Nahum:3,HAB:Habakkuk:3,ZEP:Zephaniah:3,HAG:Haggai:2,ZEC:Zechariah:14,MAL:Malachi:4,MAT:Matthew:28,MRK:Mark:16,LUK:Luke:24,JHN:John:21,ACT:Acts:28,ROM:Romans:16,1CO:1 Corinthians:16,2CO:2 Corinthians:13,GAL:Galatians:6,EPH:Ephesians:6,PHP:Philippians:4,COL:Colossians:4,1TH:1 Thessalonians:5,2TH:2 Thessalonians:3,1TI:1 Timothy:6,2TI:2 Timothy:4,TIT:Titus:3,PHM:Philemon:1,HEB:Hebrews:13,JAS:James:5,1PE:1 Peter:5,2PE:2 Peter:3,1JN:1 John:5,2JN:2 John:1,3JN:3 John:1,JUD:Jude:1,REV:Revelation:22";
-const BOOKS = BOOKS_RAW.split(",").map(x => x.split(":"));
+const BOOKS = [
+  ["GEN","Genesis",50],["EXO","Exodus",40],["LEV","Leviticus",27],["NUM","Numbers",36],["DEU","Deuteronomy",34],
+  ["JOS","Joshua",24],["JDG","Judges",21],["RUT","Ruth",4],["1SA","1 Samuel",31],["2SA","2 Samuel",24],
+  ["1KI","1 Kings",22],["2KI","2 Kings",25],["1CH","1 Chronicles",29],["2CH","2 Chronicles",36],["EZR","Ezra",10],
+  ["NEH","Nehemiah",13],["EST","Esther",10],["JOB","Job",42],["PSA","Psalms",150],["PRO","Proverbs",31],
+  ["ECC","Ecclesiastes",12],["SNG","Song of Solomon",8],["ISA","Isaiah",66],["JER","Jeremiah",52],["LAM","Lamentations",5],
+  ["EZK","Ezekiel",48],["DAN","Daniel",12],["HOS","Hosea",14],["JOL","Joel",3],["AMO","Amos",9],
+  ["OBA","Obadiah",1],["JON","Jonah",4],["MIC","Micah",7],["NAM","Nahum",3],["HAB","Habakkuk",3],
+  ["ZEP","Zephaniah",3],["HAG","Haggai",2],["ZEC","Zechariah",14],["MAL","Malachi",4],
+  ["MAT","Matthew",28],["MRK","Mark",16],["LUK","Luke",24],["JHN","John",21],["ACT","Acts",28],
+  ["ROM","Romans",16],["1CO","1 Corinthians",16],["2CO","2 Corinthians",13],["GAL","Galatians",6],["EPH","Ephesians",6],
+  ["PHP","Philippians",4],["COL","Colossians",4],["1TH","1 Thessalonians",5],["2TH","2 Thessalonians",3],["1TI","1 Timothy",6],
+  ["2TI","2 Timothy",4],["TIT","Titus",3],["PHM","Philemon",1],["HEB","Hebrews",13],["JAS","James",5],
+  ["1PE","1 Peter",5],["2PE","2 Peter",3],["1JN","1 John",5],["2JN","2 John",1],["3JN","3 John",1],
+  ["JUD","Jude",1],["REV","Revelation",22]
+];
 
-const HYMNS = Array.of(
+const HYMNS = [
   {title:"My Hope Is Built on Nothing Less",lang:"English",lyrics:"My hope is built on nothing less\nThan Jesus' blood and righteousness;\nI dare not trust the sweetest frame,\nBut wholly lean on Jesus' name.\n\nChorus:\nOn Christ, the solid Rock, I stand;\nAll other ground is sinking sand,\nAll other ground is sinking sand."},
+  {title:"Great Is Thy Faithfulness",lang:"English",lyrics:"Great is Thy faithfulness, O God my Father,\nThere is no shadow of turning with Thee;\nThou changest not, Thy compassions, they fail not;\nAs Thou hast been Thou forever wilt be.\n\nChorus:\nGreat is Thy faithfulness! Great is Thy faithfulness!\nMorning by morning new mercies I see;\nAll I have needed Thy hand hath provided—\nGreat is Thy faithfulness, Lord, unto me!"},
+  {title:"Dakilang Katapatan",lang:"Tagalog",lyrics:"Sadyang kay buti ng ating Panginoon\nMagtatapat sa habang panahon\nMaging sa kabila ng ating pagkukulang\nBiyaya Niya'y patuloy na laan.\n\nKoro:\nDakila Ka, O Diyos, tapat Ka ngang tunay\nMagmula pa sa ugat ng aming lahi\nMundo'y magunaw man, maaasahan Kang lagi\nMaging hanggang wakas nitong buhay."},
+  {title:"Kay Buti-Buti Mo, Panginoon",lang:"Tagalog",lyrics:"Kay buti-buti Mo, Panginoon\nSa lahat ng oras, sa bawat araw\nIka'y laging tapat kung magmahal\nAng Iyong kaawaan ay magpawalang-hanggan.\n\nKoro:\nPinupuri, sinasamba Kita\nDakilang Diyos at Panginoon\nTunay ngang Ika'y walang katulad\nTunay ngang Ika'y di nagbabago."}
+];
+
+let allMinistries = [];
+let currentFilter = "ALL";
+
+function openTab(id, btn) {
+  document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], cur = "", inQ = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i], nx = text[i + 1];
+    if (inQ) {
+      if (ch === '"' && nx === '"') { cur += '"'; i++; }
+      else if (ch === '"') { inQ = false; }
+      else { cur += ch; }
+    } else {
+      if (ch === '"') { inQ = true; }
+      else if (ch === ',') { row.push(cur.trim()); cur = ""; }
+      else if (ch === '\n' || (ch === '\r' && nx === '\n')) {
+        if (ch === '\r') i++;
+        row.push(cur.trim());
+        if (row.some(c => c !== "")) rows.push(row);
+        row = []; cur = "";
+      } else { cur += ch; }
+    }
+  }
+  if (cur.length > 0 || row.length > 0) {
+    row.push(cur.trim());
+    if (row.some(c => c !== "")) rows.push(row);
+  }
+  return rows;
+}
+
+function esc(s) {
+  return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+async function fetchSheet(key, url) {
+  try {
+    const res = await fetch(url + "&t=" + Date.now());
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const txt = await res.text();
+    localStorage.setItem("jsbc_csv_" + key, txt);
+    return parseCSV(txt);
+  } catch (e) {
+    const cached = localStorage.getItem("jsbc_csv_" + key);
+    return cached ? parseCSV(cached) : null;
+  }
+}
+
+async function loadAllSheets() {
+  const [ann, sched, min, give] = await Promise.all([
+    fetchSheet("ann", URLS.ann),
+    fetchSheet("sched", URLS.sched),
+    fetchSheet("min", URLS.min),
+    fetchSheet("give", URLS.give)
+  ]);
+
+  const votdBox = document.getElementById("votd-box");
+  const annList = document.getElementById("ann-list");
+  if (ann && ann.length > 1) {
+    let votdHtml = "", itemsHtml = "";
+    ann.slice(1).forEach(r => {
+      const [date, title, details] = r;
+      if ((title || "").toLowerCase().includes("verse of the day")) {
+        votdHtml = `<div class="card navy"><div class="meta">&#128214; ${esc(title)}</div><p><strong>${esc(details)}</strong></p></div>`;
+      } else {
+        itemsHtml += `<div class="card">${date ? `<div class="meta">${esc(date)}</div>` : ""}<h3>${esc(title)}</h3><p>${esc(details)}</p></div>`;
+      }
+    });
+    votdBox.innerHTML = votdHtml;
+    annList.innerHTML = itemsHtml || '<div class="status">No announcements yet.</div>';
+  } else {
+    annList.innerHTML = '<div class="status">Unable to load announcements offline.</div>';
+  }
+
+  const schedList = document.getElementById("sched-list");
+  if (sched && sched.length > 1) {
+    schedList.innerHTML = sched.slice(1).map(r => {
+      const [date, time, ev, loc] = r;
+      return `<div class="card"><div class="meta">${esc(date)} ${time ? "&bull; " + esc(time) : ""}</div><h3>${esc(ev)}</h3>${loc ? `<p>&#128205; ${esc(loc)}</p>` : ""}</div>`;
+    }).join("");
+  } else {
+    schedList.innerHTML = '<div class="status">No scheduled events found.</div>';
+  }
+
+  if (min && min.length > 1) {
+    allMinistries = min.slice(1);
+    renderMinistries();
+  } else {
+    document.getElementById("min-list").innerHTML = '<div class="status">Unable to load ministries.</div>';
+  }
+
+  const giveList = document.getElementById("give-list");
+  if (give && give.length > 1) {
+    giveList.innerHTML = give.slice(1).map((r, idx) => {
+      const [method, name, num, notes] = r;
+      return `<div class="card"><h3>${esc(method)}</h3><div class="meta">${esc(name)}</div><div class="acct-row"><span class="acct-num" id="acct-${idx}">${esc(num)}</span><button class="btn sm" onclick="copyAcct('${esc(num)}',this)">Copy</button></div>${notes ? `<p>${esc(notes)}</p>` : ""}</div>`;
+    }).join("");
+  } else {
+    giveList.innerHTML = '<div class="status">Unable to load giving details.</div>';
+  }
+}
+
+function renderMinistries() {
+  const list = document.getElementById("min-list");
+  const filtered = currentFilter === "ALL" ? allMinistries : allMinistries.filter(r => (r[4] || "").toLowerCase() === currentFilter.toLowerCase());
+  if (!filtered.length) {
+    list.innerHTML = '<div class="status">No ministries in this category.</div>';
+    return;
+  }
+  list.innerHTML = filtered.map(r => {
+    const [name, desc, leader, contact, move] = r;
+    return `<div class="card"><h3>${esc(name)}</h3><p>${esc(desc)}</p>${leader ? `<div class="meta" style="margin-top:6px">Leader: ${esc(leader)} ${contact ? "(" + esc(contact) + ")" : ""}</div>` : ""}${move ? `<span class="badge">${esc(move)}</span>` : ""}</div>`;
+  }).join("");
+}
+
+document.getElementById("min-filters").addEventListener("click", e => {
+  if (!e.target.classList.contains("filter-btn")) return;
+  document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+  e.target.classList.add("active");
+  currentFilter = e.target.dataset.f;
+  renderMinistries();
+});
+
+function copyAcct(txt, btn) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = orig, 1500);
+  });
+}
+
+function setWordMode(mode) {
+  document.getElementById("btn-mode-bible").classList.toggle("active", mode === "bible");
+  document.getElementById("btn-mode-hymns").classList.toggle("active", mode === "hymns");
+  document.getElementById("pane-bible").style.display = mode === "bible" ? "block" : "none";
+  document.getElementById("pane-hymns").style.display = mode === "hymns" ? "block" : "none";
+}
+
+function initBible() {
+  const selBook = document.getElementById("sel-book");
+  selBook.innerHTML = BOOKS.map((b, i) => `<option value="${i}">${b[1]}</option>`).join("");
+  selBook.value = 42;
+  onBookChange();
+  document.getElementById("hymn-list").innerHTML = HYMNS.map(h => `<div class="card"><div class="meta">${esc(h.lang)}</div><h3>${esc(h.title)}</h3><p style="margin-top:6px">${esc(h.lyrics)}</p></div>`).join("");
+}
+
+function onBookChange() {
+  const idx = parseInt(document.getElementById("sel-book").value, 10);
+  const count = BOOKS[idx][2];
+  const selChap = document.getElementById("sel-chap");
+  selChap.innerHTML = Array.from({length: count}, (_, i) => `<option value="${i+1}">Ch ${i+1}</option>`).join("");
+  if (idx === 42) selChap.value = 3;
+  loadChapter();
+}
+
+function extractText(contentArr) {
+  if (!Array.isArray(contentArr)) return "";
+  return contentArr.map(item => typeof item === "string" ? item : (item.text || "")).join(" ").replace(/\s+/g, " ").trim();
+}
+
+async function fetchBibleChapter(trans, book, chap) {
+  const cacheKey = `jsbc_bible_${trans}_${book}_${chap}`;
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) return JSON.parse(cached);
+  const url = `https://bible.helloao.org/api/${trans}/${book}/${chap}.json`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error("API error");
+  const data = await res.json();
+  const verses = {};
+  (data.chapter?.content || []).forEach(c => {
+    if (c.type === "verse") verses[c.number] = extractText(c.content);
+  });
+  localStorage.setItem(cacheKey, JSON.stringify(verses));
+  return verses;
+}
+
+async function loadChapter() {
+  const idx = parseInt(document.getElementById("sel-book").value, 10);
+  const bookCode = BOOKS[idx][0];
+  const chap = document.getElementById("sel-chap").value;
+  const box = document.getElementById("bible-verses");
+  box.innerHTML = '<div class="status">Loading Scripture...</div>';
+  try {
+    const [enV, tlV] = await Promise.all([
+      fetchBibleChapter("BSB", bookCode, chap),
+      fetchBibleChapter("tgl_ulb", bookCode, chap).catch(() => ({}))
+    ]);
+    const nums = Object.keys(enV).map(Number).sort((a, b) => a - b);
+    if (!nums.length) throw new Error("Empty chapter");
+    box.innerHTML = nums.map(n => `<div class="verse-box"><div class="v-en"><span class="v-num">${n}</span> ${esc(enV[n])}</div>${tlV[n] ? `<div class="v-tl"><span class="v-num">${n}</span> ${esc(tlV[n])}</div>` : ""}</div>`).join("");
+  } catch (e) {
+    box.innerHTML = '<div class="status">Could not load chapter. Please check your internet connection for first-time download.</div>';
+  }
+}
+
+initBible();
+loadAllSheets();
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.getRegistrations().then(regs => regs.forEach(r => r.unregister()));
+}
+</script>
+</body>
+</html>
