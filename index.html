@@ -15,14 +15,16 @@ header h1{font-size:1.2rem;letter-spacing:.3px}
 header p{font-size:.8rem;color:#bae6fd;margin-top:3px}
 .theme-pill{display:inline-block;background:rgba(2,132,199,.35);border:1px solid #38bdf8;padding:3px 10px;border-radius:99px;font-size:.75rem;margin-top:8px}
 main{max-width:600px;margin:0 auto;padding:14px}
+.sec-title{color:#0f294a;font-size:1.05rem;margin-bottom:10px;font-weight:700}
 .card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(15,41,74,.08);border-left:4px solid #0284c7}
 .card h3{color:#0f294a;font-size:1rem;margin-bottom:4px}
 .meta{font-size:.78rem;color:#0284c7;font-weight:600;margin-bottom:6px}
 .card p{font-size:.88rem;line-height:1.45;color:#334155}
+.sub-meta{margin-top:6px;font-size:.8rem;color:#0f294a;font-weight:600}
 .btn{display:block;width:100%;text-align:center;background:#0284c7;color:#fff;text-decoration:none;padding:11px;border-radius:8px;font-weight:600;font-size:.9rem;margin-top:8px;border:none;cursor:pointer}
 .btn-navy{background:#0f294a}
-.copy-row{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 10px;border-radius:8px;margin:6px 0}
-.copy-btn{background:#0f294a;color:#fff;border:none;padding:5px 10px;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer}
+.copy-row{display:flex;align-items:center;justify-content:space-between;background:#f8fafc;border:1px solid #e2e8f0;padding:8px 10px;border-radius:8px;margin:8px 0;font-size:.88rem}
+.copy-btn{background:#0f294a;color:#fff;border:none;padding:5px 12px;border-radius:6px;font-size:.78rem;font-weight:600;cursor:pointer}
 .chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
 .chip{padding:6px 12px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;color:#0f294a;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
 .chip.active{background:#0f294a;color:#fff;border-color:#0f294a}
@@ -30,9 +32,10 @@ main{max-width:600px;margin:0 auto;padding:14px}
 .bible-bar select,.bible-bar input{padding:8px;border-radius:8px;border:1px solid #cbd5e1;font-size:.88rem;background:#fff}
 .bible-bar select{flex:2}.bible-bar input{width:70px;text-align:center}
 .verse{padding:10px 0;border-bottom:1px solid #e2e8f0}
-.v-num{font-weight:700;color:#0284c7;font-size:.8rem;margin-right:4px}
+.v-num{font-weight:700;color:#0284c7;font-size:.8rem;margin-right:5px}
 .v-tl{font-size:.92rem;color:#0f294a;margin-bottom:3px;line-height:1.45}
 .v-en{font-size:.85rem;color:#475569;font-style:italic;line-height:1.4}
+.hymn-lyrics{white-space:pre-line;margin-top:6px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0f294a;display:flex;border-top:2px solid #0284c7;z-index:99}
 nav button{flex:1;background:none;border:none;color:#94a3b8;padding:10px 4px;font-size:.72rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
 nav button.active{color:#fff;background:rgba(2,132,199,.25)}
@@ -47,22 +50,24 @@ nav span{font-size:1.1rem}
   <div class="theme-pill">Theme: Christ Our Hope</div>
 </header>
 <main id="app"></main>
-<nav>
-  <button class="active" onclick="go('home',this)"><span>🏠</span>Home</button>
-  <button onclick="go('sched',this)"><span>📅</span>Schedule</button>
-  <button onclick="go('min',this)"><span>🤝</span>Ministries</button>
-  <button onclick="go('word',this)"><span>📖</span>Word &amp; Song</button>
-  <button onclick="go('give',this)"><span>💝</span>Give &amp; Connect</button>
+<nav id="nav">
+  <button class="active" data-tab="home"><span>🏠</span>Home</button>
+  <button data-tab="sched"><span>📅</span>Schedule</button>
+  <button data-tab="min"><span>🤝</span>Ministries</button>
+  <button data-tab="word"><span>📖</span>Word &amp; Song</button>
+  <button data-tab="give"><span>💝</span>Give &amp; Connect</button>
 </nav>
 <script>
+const SHEET_BASE = "https://google.com";
 const CFG = {
-  annCSV: "https://google.com",
-  schCSV: "https://google.com",
-  minCSV: "https://google.com",
-  givCSV: "https://google.com",
+  annCSV: SHEET_BASE + "?gid=0&single=true&output=csv",
+  schCSV: SHEET_BASE + "?gid=1345719079&single=true&output=csv",
+  minCSV: SHEET_BASE + "?gid=1329215102&single=true&output=csv",
+  givCSV: SHEET_BASE + "?gid=1822510377&single=true&output=csv",
   formPrayer: "https://forms.gle",
   formVisitor: "https://forms.gle",
   formMinistry: "https://forms.gle",
+  bibleApi: "https://helloao.org",
   tlId: "tgl_ulb",
   enId: "BSB"
 };
@@ -106,17 +111,20 @@ const BOOKS = [
   ["2PE","2 Peter"],["1JN","1 John"],["2JN","2 John"],["3JN","3 John"],["JUD","Jude"],["REV","Revelation"]
 ];
 
-let state = {tab:"home", move:"ALL", wsMode:"bible", book:"ROM", ch:8};
+const state = {tab:"home", move:"ALL", wsMode:"bible", book:"ROM", ch:8};
 
-function esc(s) {
-  return String(s || "").replace(/[&<>"']/g, m => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+function el(tag, cls, text) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (text !== undefined && text !== null) node.textContent = text;
+  return node;
 }
 
 function parseCSV(txt) {
   const rows = [];
   let row = [], cur = "", inQ = false;
   for (let i = 0; i < txt.length; i++) {
-    const c = txt[i], n = txt[i+1];
+    const c = txt.charAt(i), n = txt.charAt(i + 1);
     if (c === '"' && inQ && n === '"') { cur += '"'; i++; }
     else if (c === '"') { inQ = !inQ; }
     else if (c === ',' && !inQ) { row.push(cur.trim()); cur = ""; }
@@ -139,29 +147,37 @@ function parseCSV(txt) {
 async function getData(url, key, fallback) {
   try {
     const res = await fetch(url);
-    const data = parseCSV(await res.text());
-    if (data.length) { localStorage.setItem(key, JSON.stringify(data)); return data; }
+    if (res.ok) {
+      const data = parseCSV(await res.text());
+      if (data.length) {
+        localStorage.setItem(key, JSON.stringify(data));
+        return data;
+      }
+    }
   } catch (e) {}
-  return JSON.parse(localStorage.getItem(key) || "null") || fallback;
+  try {
+    const cached = JSON.parse(localStorage.getItem(key) || "null");
+    if (cached && cached.length) return cached;
+  } catch (e) {}
+  return fallback;
 }
 
-function copyAcc(txt, btn) {
-  navigator.clipboard.writeText(txt).then(() => {
-    btn.textContent = "Copied!";
-    setTimeout(() => { btn.textContent = "Copy"; }, 1500);
-  });
-}
-
-function go(tab, el) {
-  state.tab = tab;
-  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
-  if (el) el.classList.add("active");
+document.getElementById("nav").addEventListener("click", e => {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  state.tab = btn.dataset.tab;
+  document.querySelectorAll("#nav button").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
   render();
-}
+});
 
 async function render() {
   const app = document.getElementById("app");
+  app.innerHTML = "";
+
   if (state.tab === "home") {
+    app.appendChild(el("div", "sec-title", "Announcements"));
     const list = await getData(CFG.annCSV, "jsbc_ann", DEMO.ann);
-    app.innerHTML = '<h2 style="color:#0f294a;font-size:1.05rem;margin-bottom:10px">Announcements</h2>' +
-      list.map(a => '<div class="card">' + (a.Date ? '<div class="meta">' + esc(a.Date) + '</div>' : '') + '<h3>' + esc(a.Title) + '</h3><p>' + esc(a.Details) + '</p></div>').join("");
+    list.forEach(a => {
+      const card = el("div", "card");
+      if (a.Date) card.appendChild(el("div", "meta", a.Date));
