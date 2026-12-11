@@ -37,12 +37,17 @@ main{max-width:640px;margin:0 auto;padding:14px}
 .sub-toggle{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .sub-btn{padding:9px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;color:#0f294a;font-weight:700;font-size:.85rem;cursor:pointer}
 .sub-btn.active{background:#0f294a;color:#fff;border-color:#0f294a}
+.search-wrap{position:relative;margin-bottom:10px}
+.search-input{width:100%;padding:10px 36px 10px 12px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:.9rem;color:#0f294a;outline:none}
+.search-input:focus{border-color:#0284c7;box-shadow:0 0 0 2px rgba(2,132,199,.15)}
+.search-clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:none;color:#64748b;font-size:1rem;cursor:pointer;padding:4px 6px;display:none}
 .bible-controls{display:grid;grid-template-columns:2fr 1fr;gap:8px;margin-bottom:12px}
 select{width:100%;padding:10px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-size:.9rem;color:#0f294a;font-weight:600}
 .verse-box{background:#fff;border-radius:10px;padding:12px;margin-bottom:8px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
 .v-num{font-weight:800;color:#0284c7;font-size:.82rem;margin-right:4px}
 .v-en{font-size:.92rem;color:#0f294a;line-height:1.45;margin-bottom:6px}
 .v-tl{font-size:.88rem;color:#475569;line-height:1.45;border-top:1px dashed #e2e8f0;padding-top:6px;font-style:italic}
+mark{background:#bae6fd;color:#0f294a;padding:0 2px;border-radius:3px}
 nav{position:fixed;bottom:0;left:0;right:0;background:#0f294a;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid #0284c7;z-index:100;height:66px}
 nav button{background:none;border:none;color:#94a3b8;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:.68rem;font-weight:600;gap:3px;cursor:pointer;padding:4px 2px}
 nav button span.ico{font-size:1.2rem;line-height:1}
@@ -91,9 +96,17 @@ nav button.active{color:#fff;background:rgba(2,132,199,.25)}
         <select id="sel-book" onchange="onBookChange()"></select>
         <select id="sel-chap" onchange="loadChapter()"></select>
       </div>
+      <div class="search-wrap">
+        <input type="text" id="bible-search" class="search-input" placeholder="Search verses or jump (e.g. John 3:16, hope)..." oninput="onBibleSearch()">
+        <button class="search-clear" id="bible-clear" onclick="clearBibleSearch()">&#10005;</button>
+      </div>
       <div id="bible-verses"><div class="status">Select a book and chapter...</div></div>
     </div>
     <div id="pane-hymns" style="display:none">
+      <div class="search-wrap">
+        <input type="text" id="hymn-search" class="search-input" placeholder="Search hymn title or lyrics..." oninput="renderHymns()">
+        <button class="search-clear" id="hymn-clear" onclick="clearHymnSearch()">&#10005;</button>
+      </div>
       <div id="hymn-list"></div>
     </div>
   </section>
@@ -164,6 +177,7 @@ const HYMNS = [
 
 let allMinistries = [];
 let currentFilter = "ALL";
+let currentChapterData = { nums: [], enV: {}, tlV: {} };
 
 function openTab(id, btn) {
   document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
@@ -201,6 +215,13 @@ function parseCSV(text) {
 
 function esc(s) {
   return String(s || "").replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+function highlight(text, q) {
+  const safe = esc(text);
+  if (!q) return safe;
+  const escapedQ = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark>$1</mark>');
 }
 
 async function fetchSheet(key, url) {
@@ -299,6 +320,7 @@ function copyAcct(txt, btn) {
   });
 }
 
+// Word & Song
 function setWordMode(mode) {
   document.getElementById("btn-mode-bible").classList.toggle("active", mode === "bible");
   document.getElementById("btn-mode-hymns").classList.toggle("active", mode === "hymns");
@@ -306,21 +328,45 @@ function setWordMode(mode) {
   document.getElementById("pane-hymns").style.display = mode === "hymns" ? "block" : "none";
 }
 
+function renderHymns() {
+  const input = document.getElementById("hymn-search");
+  const clearBtn = document.getElementById("hymn-clear");
+  const q = (input.value || "").trim();
+  clearBtn.style.display = q ? "block" : "none";
+  const ql = q.toLowerCase();
+  const matches = q ? HYMNS.filter(h => h.title.toLowerCase().includes(ql) || h.lyrics.toLowerCase().includes(ql) || h.lang.toLowerCase().includes(ql)) : HYMNS;
+  const box = document.getElementById("hymn-list");
+  if (!matches.length) {
+    box.innerHTML = '<div class="status">No matching hymns found.</div>';
+    return;
+  }
+  box.innerHTML = matches.map(h => `<div class="card"><div class="meta">${esc(h.lang)}</div><h3>${highlight(h.title, q)}</h3><p style="margin-top:6px">${highlight(h.lyrics, q)}</p></div>`).join("");
+}
+
+function clearHymnSearch() {
+  document.getElementById("hymn-search").value = "";
+  renderHymns();
+}
+
 function initBible() {
   const selBook = document.getElementById("sel-book");
   selBook.innerHTML = BOOKS.map((b, i) => `<option value="${i}">${b[1]}</option>`).join("");
   selBook.value = 42;
   onBookChange();
-  document.getElementById("hymn-list").innerHTML = HYMNS.map(h => `<div class="card"><div class="meta">${esc(h.lang)}</div><h3>${esc(h.title)}</h3><p style="margin-top:6px">${esc(h.lyrics)}</p></div>`).join("");
+  renderHymns();
 }
 
-function onBookChange() {
+function onBookChange(targetChap, targetVerse) {
   const idx = parseInt(document.getElementById("sel-book").value, 10);
   const count = BOOKS[idx][2];
   const selChap = document.getElementById("sel-chap");
   selChap.innerHTML = Array.from({length: count}, (_, i) => `<option value="${i+1}">Ch ${i+1}</option>`).join("");
-  if (idx === 42) selChap.value = 3;
-  loadChapter();
+  if (targetChap && targetChap >= 1 && targetChap <= count) {
+    selChap.value = targetChap;
+  } else if (idx === 42 && !targetChap) {
+    selChap.value = 3;
+  }
+  loadChapter(targetVerse);
 }
 
 function extractText(contentArr) {
@@ -344,7 +390,64 @@ async function fetchBibleChapter(trans, book, chap) {
   return verses;
 }
 
-async function loadChapter() {
+function renderBibleVerses(filterText, scrollVerse) {
+  const box = document.getElementById("bible-verses");
+  const { nums, enV, tlV } = currentChapterData;
+  if (!nums.length) return;
+  const q = (filterText || "").trim();
+  const ql = q.toLowerCase();
+  const filtered = q ? nums.filter(n => String(n) === q || (enV[n] || "").toLowerCase().includes(ql) || (tlV[n] || "").toLowerCase().includes(ql)) : nums;
+  if (!filtered.length) {
+    box.innerHTML = '<div class="status">No verses match that search in this chapter.</div>';
+    return;
+  }
+  box.innerHTML = filtered.map(n => `<div class="verse-box" id="v-${n}"><div class="v-en"><span class="v-num">${n}</span> ${highlight(enV[n], q)}</div>${tlV[n] ? `<div class="v-tl"><span class="v-num">${n}</span> ${highlight(tlV[n], q)}</div>` : ""}</div>`).join("");
+  if (scrollVerse) {
+    const el = document.getElementById("v-" + scrollVerse);
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+  }
+}
+
+let searchTimer = null;
+function onBibleSearch() {
+  const input = document.getElementById("bible-search");
+  const clearBtn = document.getElementById("bible-clear");
+  const raw = (input.value || "").trim();
+  clearBtn.style.display = raw ? "block" : "none";
+
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => {
+    // Check for reference pattern like "John 3:16", "1 Cor 13", "Psalm 23:1"
+    const m = raw.match(/^([1-3]?\s*[a-zA-Z]+(?:\s+[a-zA-Z]+)?)\s+(\d+)(?::(\d+))?$/);
+    if (m) {
+      const bookQuery = m[1].replace(/\s+/g, " ").toLowerCase();
+      const chNum = parseInt(m[2], 10);
+      const vNum = m[3] ? parseInt(m[3], 10) : null;
+      const bIdx = BOOKS.findIndex(b => b[1].toLowerCase().startsWith(bookQuery) || b[0].toLowerCase() === bookQuery);
+      if (bIdx !== -1 && chNum >= 1 && chNum <= BOOKS[bIdx][2]) {
+        const selBook = document.getElementById("sel-book");
+        const selChap = document.getElementById("sel-chap");
+        if (parseInt(selBook.value, 10) !== bIdx || parseInt(selChap.value, 10) !== chNum) {
+          selBook.value = bIdx;
+          onBookChange(chNum, vNum);
+          return;
+        } else if (vNum) {
+          renderBibleVerses("", vNum);
+          return;
+        }
+      }
+    }
+    renderBibleVerses(raw);
+  }, 200);
+}
+
+function clearBibleSearch() {
+  document.getElementById("bible-search").value = "";
+  document.getElementById("bible-clear").style.display = "none";
+  renderBibleVerses("");
+}
+
+async function loadChapter(scrollVerse) {
   const idx = parseInt(document.getElementById("sel-book").value, 10);
   const bookCode = BOOKS[idx][0];
   const chap = document.getElementById("sel-chap").value;
@@ -357,7 +460,10 @@ async function loadChapter() {
     ]);
     const nums = Object.keys(enV).map(Number).sort((a, b) => a - b);
     if (!nums.length) throw new Error("Empty chapter");
-    box.innerHTML = nums.map(n => `<div class="verse-box"><div class="v-en"><span class="v-num">${n}</span> ${esc(enV[n])}</div>${tlV[n] ? `<div class="v-tl"><span class="v-num">${n}</span> ${esc(tlV[n])}</div>` : ""}</div>`).join("");
+    currentChapterData = { nums, enV, tlV };
+    const q = document.getElementById("bible-search").value.trim();
+    const isRef = /^([1-3]?\s*[a-zA-Z]+(?:\s+[a-zA-Z]+)?)\s+(\d+)(?::(\d+))?$/.test(q);
+    renderBibleVerses(isRef ? "" : q, scrollVerse);
   } catch (e) {
     box.innerHTML = '<div class="status">Could not load chapter. Please check your internet connection for first-time download.</div>';
   }
