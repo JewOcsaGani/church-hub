@@ -1,136 +1,158 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jesus Saves Baptist Church</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0f294a">
 <link rel="manifest" href="manifest.json">
+<title>Jesus Saves Baptist Church</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
-body{background:#f1f5f9;color:#1e293b;padding-bottom:72px}
-header{background:#0f294a;color:#fff;padding:14px;position:sticky;top:0;z-index:10;box-shadow:0 2px 6px rgba(0,0,0,.15)}
-.wrap{max-width:480px;margin:0 auto}
-.hdr{display:flex;align-items:center;gap:12px}
-.logo{width:46px;height:46px;border-radius:50%;border:2px solid #0284c7;object-fit:cover;flex-shrink:0}
-h1{font-size:16px;line-height:1.2}
-.sub{font-size:11px;color:#7dd3fc;margin-top:2px}
-.badge{display:inline-block;margin-top:4px;font-size:10px;background:#0284c7;padding:2px 8px;border-radius:99px;font-weight:600}
-main{padding:14px;display:flex;flex-direction:column;gap:12px}
-.card{background:#fff;padding:12px;border-radius:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
-.navy{background:#0f294a;color:#fff}
-.sky{background:#f0f9ff;border:1px solid #bae6fd}
-.b-left{border-left:4px solid #0284c7}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.btn{background:#0284c7;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer}
-.btn-dark{display:block;background:#0f294a;color:#fff;text-align:center;padding:11px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600}
-.pill{background:#fff;color:#475569;border:1px solid #cbd5e1;padding:5px 8px;border-radius:6px;font-size:11px;font-weight:700;cursor:pointer}
-.pill.on{background:#0f294a;color:#fff;border-color:#0f294a}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #e2e8f0;display:flex;justify-content:space-around;padding:12px 0;z-index:10}
-nav button{background:none;border:none;font-size:11px;font-weight:700;color:#64748b;cursor:pointer}
-nav button.on{color:#0284c7}
-input{width:100%;padding:7px 10px;border:1px solid #cbd5e1;border-radius:6px;font-size:13px}
-h2{font-size:14px;color:#0f294a;margin-top:4px}
-.xs{font-size:11px;color:#64748b}.sm{font-size:13px}.bold{font-weight:700}.accent{color:#0284c7}
+body{background:#f1f5f9;color:#1e293b;padding-bottom:76px}
+header{background:linear-gradient(135deg,#0f294a,#1e3a8a);color:#fff;padding:18px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.logo{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid #38bdf8;background:#fff;margin-bottom:8px}
+header h1{font-size:1.2rem;letter-spacing:.3px}
+header p{font-size:.8rem;color:#bae6fd;margin-top:3px}
+.theme-pill{display:inline-block;background:rgba(2,132,199,.35);border:1px solid #38bdf8;padding:3px 10px;border-radius:99px;font-size:.75rem;margin-top:8px}
+main{max-width:600px;margin:0 auto;padding:14px}
+.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;box-shadow:0 1px 4px rgba(15,41,74,.08);border-left:4px solid #0284c7}
+.card h3{color:#0f294a;font-size:1rem;margin-bottom:4px}
+.meta{font-size:.78rem;color:#0284c7;font-weight:600;margin-bottom:6px}
+.card p{font-size:.88rem;line-height:1.45;color:#334155}
+.btn{display:block;width:100%;text-align:center;background:#0284c7;color:#fff;text-decoration:none;padding:11px;border-radius:8px;font-weight:600;font-size:.9rem;margin-top:8px;border:none;cursor:pointer}
+.btn-navy{background:#0f294a}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{padding:6px 12px;border-radius:99px;border:1px solid #cbd5e1;background:#fff;color:#0f294a;font-size:.8rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip.active{background:#0f294a;color:#fff;border-color:#0f294a}
+.bible-bar{display:flex;gap:6px;margin-bottom:10px}
+.bible-bar select,.bible-bar input{padding:8px;border-radius:8px;border:1px solid #cbd5e1;font-size:.88rem;background:#fff}
+.bible-bar select{flex:2}.bible-bar input{width:70px;text-align:center}
+.verse{padding:10px 0;border-bottom:1px solid #e2e8f0}
+.v-num{font-weight:700;color:#0284c7;font-size:.8rem;margin-right:4px}
+.v-tl{font-size:.92rem;color:#0f294a;margin-bottom:3px;line-height:1.45}
+.v-en{font-size:.85rem;color:#475569;font-style:italic;line-height:1.4}
+nav{position:fixed;bottom:0;left:0;right:0;background:#0f294a;display:flex;border-top:2px solid #0284c7;z-index:99}
+nav button{flex:1;background:none;border:none;color:#94a3b8;padding:10px 4px;font-size:.72rem;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px}
+nav button.active{color:#fff;background:rgba(2,132,199,.25)}
+nav span{font-size:1.1rem}
 </style>
 </head>
 <body>
-
 <header>
-  <div class="wrap hdr">
-    <img src="logo.png.jpg" alt="JSBC" class="logo" onerror="this.style.display='none'">
-    <div>
-      <h1>Jesus Saves Baptist Church</h1>
-      <div class="sub">Spirit-led • Bible-based • Christ-centered</div>
-      <span class="badge">Theme: Christ Our Hope</span>
-    </div>
-  </div>
+  <img class="logo" src="logo.png.jpg" alt="JSBC" onerror="this.style.display='none'">
+  <h1>Jesus Saves Baptist Church</h1>
+  <p>Spirit-led • Bible-based • Christ-centered</p>
+  <div class="theme-pill">Theme: Christ Our Hope</div>
 </header>
-
-<main id="app" class="wrap"></main>
-
-<nav class="wrap">
-  <button onclick="tab('home')" id="n-home" class="on">Home</button>
-  <button onclick="tab('sched')" id="n-sched">Schedule</button>
-  <button onclick="tab('min')" id="n-min">Ministries</button>
-  <button onclick="tab('word')" id="n-word">Word & Song</button>
-  <button onclick="tab('give')" id="n-give">Give & Connect</button>
+<main id="app"></main>
+<nav>
+  <button class="active" onclick="go('home',this)"><span>🏠</span>Home</button>
+  <button onclick="go('sched',this)"><span>📅</span>Schedule</button>
+  <button onclick="go('min',this)"><span>🤝</span>Ministries</button>
+  <button onclick="go('word',this)"><span>📖</span>Word &amp; Song</button>
+  <button onclick="go('give',this)"><span>💝</span>Give &amp; Connect</button>
 </nav>
-
 <script>
 const CFG = {
-  ann: 'https://google.com',
-  sch: 'https://google.com',
-  min: 'https://google.com',
-  giv: 'https://google.com',
-  forms: [
-    ['JSBC Prayer Request', 'https://forms.gle'],
-    ['JSBC Visitor Connect Card', 'https://forms.gle'],
-    ['Ministries & Spiritual Gifts Profile', 'https://forms.gle']
+  annCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=0&single=true&output=csv",
+  schCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1345719079&single=true&output=csv",
+  minCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1329215102&single=true&output=csv",
+  givCSV: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1822510377&single=true&output=csv",
+  formPrayer: "https://forms.gle/5mdyiv6ifUaVgC2PA",
+  formVisitor: "https://forms.gle/j7JHgwm3pb3TuDAu9",
+  formMinistry: "https://forms.gle/rAZqGvnL2b7CFiQW9",
+  tlId: "tgl_ulb",
+  enId: "BSB"
+};
+
+const DEMO = {
+  ann: [
+    {Date:"12-1-2026",Title:"Monthly Theme: Christ Our Hope",Details:"Join us all month as we study..."},
+    {Date:"12-11-2026",Title:"Christmas Cantata Practice",Details:"Choir practice every Saturday at 3:00 PM."},
+    {Date:"",Title:"Verse of the Day (VOTD)",Details:"\"For we are saved by hope...\" — Romans 8:24 (KJV)"}
+  ],
+  sch: [{Date:"12-20-2026",Time:"5:00 PM",Event:"Youth Fellowship Night",Location:"Main Hall"}],
+  min: [
+    {Ministry:"Music & Worship",Description:"Singers, musicians, and sound/media volunteers.",Leader:"Bro. Mark",Contact:"0917-123-4567",Movement:"Establishing"},
+    {Ministry:"Youth & Young Adults",Description:"Weekly Bible study and outreach for students and young professionals.",Leader:"Sis. Anna",Contact:"0918-987-6543",Movement:"Entrusting"},
+    {Ministry:"Jail Ministry",Description:"BJMP Calamba",Leader:"Sis. Shemmy",Contact:"9654485710",Movement:"Expanding"}
+  ],
+  giv: [
+    {Method:"GCash",Account_Name:"Juan Dela Cruz (Church Treasurer)",Account_Number:"0917-000-0000",Notes:"Please put \"Tithes\" or \"Offering\" in the message."},
+    {Method:"BPI Bank Transfer",Account_Name:"Grace Community Church",Account_Number:"1234-5678-90",Notes:"Send receipt screenshot to our church page if needed."}
+  ],
+  hymns: [
+    {t:"Kay Buti Mo (Great Is Thy Faithfulness)",l:"Kay buti Mo, O Diyos na aming Ama\nSa bawat araw ay tapat Ka nga\nHindi nagbabago ang Iyong habag\nMagpakailanman ay pupurihin Ka."},
+    {t:"Amazing Grace",l:"Amazing grace! How sweet the sound\nThat saved a wretch like me!\nI once was lost, but now am found;\nWas blind, but now I see."},
+    {t:"Christ Our Hope in Life and Death",l:"What is our hope in life and death?\nChrist alone, Christ alone.\nWhat is our only confidence?\nThat our souls to Him belong."}
   ]
 };
 
-let DB = JSON.parse(localStorage.getItem('jsbc_db') || JSON.stringify({
-  ann: [['12-1-2026','Monthly Theme: Christ Our Hope','Join us all month as we study...'],['12-11-2026','Christmas Cantata Practice','Choir practice every Saturday at 3:00 PM.'],['','Verse of the Day (VOTD)','"For we are saved by hope..." — Romans 8:24 (KJV)']],
-  sch: [['12-20-2026','5:00 PM','Youth Fellowship Night','Main Hall']],
-  min: [['Music & Worship','Singers, musicians, and sound/media volunteers.','Bro. Mark','0917-123-4567','Establishing'],['Youth & Young Adults','Weekly Bible study and outreach for students and young professionals.','Sis. Anna','0918-987-6543','Entrusting'],['Jail Ministry','BJMP Calamba','Sis. Shemmy','9654485710','Expanding']],
-  giv: [['GCash','Juan Dela Cruz (Church Treasurer)','0917-000-0000','Please put "Tithes" or "Offering" in the message.'],['BPI Bank Transfer','Grace Community Church','1234-5678-90','Send receipt screenshot to our church page if needed.']]
-}));
-let minFilter = 'ALL', curTab = 'home';
+const BOOKS = [
+  ["GEN","Genesis"],["EXO","Exodus"],["LEV","Leviticus"],["NUM","Numbers"],["DEU","Deuteronomy"],
+  ["JOS","Joshua"],["JDG","Judges"],["RUT","Ruth"],["1SA","1 Samuel"],["2SA","2 Samuel"],
+  ["1KI","1 Kings"],["2KI","2 Kings"],["1CH","1 Chronicles"],["2CH","2 Chronicles"],["EZR","Ezra"],
+  ["NEH","Nehemiah"],["EST","Esther"],["JOB","Job"],["PSA","Psalms"],["PRO","Proverbs"],
+  ["ECC","Ecclesiastes"],["SNG","Song of Solomon"],["ISA","Isaiah"],["JER","Jeremiah"],["LAM","Lamentations"],
+  ["EZK","Ezekiel"],["DAN","Daniel"],["HOS","Hosea"],["JOL","Joel"],["AMO","Amos"],
+  ["OBA","Obadiah"],["JON","Jonah"],["MIC","Micah"],["NAM","Nahum"],["HAB","Habakkuk"],
+  ["ZEP","Zephaniah"],["HAG","Haggai"],["ZEC","Zechariah"],["MAL","Malachi"],["MAT","Matthew"],
+  ["MRK","Mark"],["LUK","Luke"],["JHN","John"],["ACT","Acts"],["ROM","Romans"],
+  ["1CO","1 Corinthians"],["2CO","2 Corinthians"],["GAL","Galatians"],["EPH","Ephesians"],["PHP","Philippians"],
+  ["COL","Colossians"],["1TH","1 Thessalonians"],["2TH","2 Thessalonians"],["1TI","1 Timothy"],["2TI","2 Timothy"],
+  ["TIT","Titus"],["PHM","Philemon"],["HEB","Hebrews"],["JAS","James"],["1PE","1 Peter"],
+  ["2PE","2 Peter"],["1JN","1 John"],["2JN","2 John"],["3JN","3 John"],["JUD","Jude"],["REV","Revelation"]
+];
 
-const parseCSV = t => t.trim().split('\n').slice(1).map(r => r.split(/,(?=(?:(?:[^"]*"){2})*[^"]*$)/).map(c => c.replace(/^"|"$/g,'').replace(/""/g,'"').trim()));
+let state = {tab:"home", move:"ALL", wsMode:"bible", book:"ROM", ch:8};
 
-async function sync() {
-  for (let k of ['ann','sch','min','giv']) {
-    try { const res = await fetch(CFG[k]); if(res.ok) DB[k] = parseCSV(await res.text()); } catch(e){}
+function parseCSV(txt) {
+  const rows = [];
+  let row = [], cur = "", inQ = false;
+  for (let i = 0; i < txt.length; i++) {
+    const c = txt[i], n = txt[i+1];
+    if (c === '"' && inQ && n === '"') { cur += '"'; i++; }
+    else if (c === '"') { inQ = !inQ; }
+    else if (c === ',' && !inQ) { row.push(cur.trim()); cur = ""; }
+    else if ((c === '\n' || c === '\r') && !inQ) {
+      if (c === '\r' && n === '\n') i++;
+      row.push(cur.trim());
+      if (row.some(x => x)) rows.push(row);
+      row = []; cur = "";
+    } else { cur += c; }
   }
-  localStorage.setItem('jsbc_db', JSON.stringify(DB));
+  if (cur || row.length) { row.push(cur.trim()); rows.push(row); }
+  const hdr = rows.shift() || [];
+  return rows.map(r => Object.fromEntries(hdr.map((h,i) => [h, r[i]||""])));
+}
+
+async function getData(url, key, fallback) {
+  try {
+    const res = await fetch(url);
+    const data = parseCSV(await res.text());
+    if (data.length) { localStorage.setItem(key, JSON.stringify(data)); return data; }
+  } catch (e) {}
+  return JSON.parse(localStorage.getItem(key) || "null") || fallback;
+}
+
+function go(tab, el) {
+  state.tab = tab;
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  if (el) el.classList.add("active");
   render();
 }
 
-function tab(t) {
-  curTab = t;
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
-  document.getElementById('n-'+t).classList.add('on');
-  render();
-}
-
-function render() {
-  const el = document.getElementById('app');
-  if (curTab === 'home') {
-    const votdRow = DB.ann.find(r => r[1]?.toUpperCase().includes('VOTD'));
-    const votd = votdRow ? votdRow[2] : '"Now the God of hope fill you with all joy and peace in believing..." — Romans 15:13 (KJV)';
-    const news = DB.ann.filter(r => !r[1]?.toUpperCase().includes('VOTD')).map(r => `<div class="card b-left"><div class="xs">${r[0]||''}</div><div class="bold sm" style="margin:2px 0">${r[1]||''}</div><p class="sm">${r[2]||''}</p></div>`).join('');
-    el.innerHTML = `<div class="card navy"><div class="row" style="margin-bottom:6px"><span class="xs bold" style="color:#7dd3fc;letter-spacing:.5px">VERSE OF THE DAY</span><button onclick="navigator.clipboard.writeText(this.dataset.v)" data-v="${votd.replace(/"/g,'&quot;')}" class="btn">Copy</button></div><p class="sm" style="font-style:italic">${votd}</p></div><h2>Announcements</h2>${news}`;
-  }
-  if (curTab === 'sched') {
-    const pin = `<div class="card sky sm" style="line-height:1.6"><div class="bold" style="color:#0f294a;margin-bottom:4px">Weekly Services</div><div>• Sunday Worship: 9:30 AM – 11:30 AM</div><div>• Kids' Sunday School: 10:00 AM – 11:00 AM</div><div>• Wednesday Prayer: 7:30 PM – 8:30 PM</div></div>`;
-    const ev = DB.sch.map(r => `<div class="card row"><div><div class="bold sm">${r[2]||''}</div><div class="xs">${r[3]||''}</div></div><div class="xs bold accent" style="text-align:right"><div>${r[0]||''}</div><div>${r[1]||''}</div></div></div>`).join('');
-    el.innerHTML = `${pin}<h2>Upcoming Events</h2>${ev}`;
-  }
-  if (curTab === 'min') {
-    const btns = ['ALL','ESTABLISHING','ENTRUSTING','EXPANDING'].map(m => `<button onclick="minFilter='${m}';render()" class="pill ${minFilter===m?'on':''}">${m}</button>`).join('');
-    const list = DB.min.filter(r => minFilter==='ALL' || (r[4]||'').toUpperCase().includes(minFilter)).map(r => `<div class="card"><div class="row"><div class="bold sm" style="color:#0f294a">${r[0]||''}</div><span class="xs bold" style="background:#e0f2fe;color:#0f294a;padding:2px 6px;border-radius:4px">${r[4]||''}</span></div><p class="xs" style="margin:6px 0">${r[1]||''}</p><div class="xs bold accent">Leader: ${r[2]||''} • ${r[3]||''}</div></div>`).join('');
-    el.innerHTML = `<div class="card navy xs bold" style="text-align:center;letter-spacing:.5px">ESTABLISHING • ENTRUSTING • EXPANDING</div><div style="display:flex;gap:6px;overflow-x:auto">${btns}</div>${list}`;
-  }
-  if (curTab === 'word') {
-    el.innerHTML = `<div class="card" style="display:flex;flex-direction:column;gap:8px"><div class="bold sm" style="color:#0f294a">Parallel Bible (Tagalog + English)</div><div class="row"><input id="bRef" value="ROM 8" placeholder="e.g. JHN 3 or PSA 23"><button onclick="loadBible()" class="btn">Read</button></div><a href="https://bible.com" target="_blank" class="xs accent" style="text-align:center">Open in Ang Salita ng Diyos / YouVersion App</a><div id="bOut" class="sm" style="display:flex;flex-direction:column;gap:8px;padding-top:6px"></div></div>`;
-    loadBible();
-  }
-  if (curTab === 'give') {
-    const giv = DB.giv.map(r => `<div class="card row"><div><div class="bold sm">${r[0]||''}</div><div class="xs">${r[1]||''} (${r[3]||''})</div><div class="bold sm" style="font-family:monospace;color:#0f294a;margin-top:2px">${r[2]||''}</div></div><button onclick="navigator.clipboard.writeText('${r[2]||''}')" class="btn">Copy</button></div>`).join('');
-    const frm = CFG.forms.map(f => `<a href="${f[1]}" target="_blank" class="btn-dark">${f[0]}</a>`).join('');
-    el.innerHTML = `<h2>Tithes & Offerings</h2>${giv}<h2>Connect With Us</h2>${frm}`;
-  }
-}
-
-async function loadBible() {
-  const [bk, ch] = (document.getElementById('bRef')?.value || 'ROM 8').trim().toUpperCase().split(' ');
-  const key = `b_${bk}_${ch}`, out = document.getElementById('bOut');
-  let html = localStorage.getItem(key);
-  if (!html) {
-    out.innerHTML = 'Loading...';
-    try {
-      const [tl, en] = await Promise.all([
-        fetch(`https://helloao.org{bk}/${ch}.json`).then(r=>r.json()),
-        fetch(`https://helloao.org{bk}/${ch}.json`).then(r=>r.json())
-      ]);
-      const vTl = tl.chapter.content.filter(x=>x.type==='verse');
+async function render() {
+  const app = document.getElementById("app");
+  if (state.tab === "home") {
+    const list = await getData(CFG.annCSV, "jsbc_ann", DEMO.ann);
+    app.innerHTML = `<h2 style="color:#0f294a;font-size:1.05rem;margin-bottom:10px">Announcements</h2>` +
+      list.map(a => `<div class="card">${a.Date ? `<div class="meta">${a.Date}</div>` : ""}<h3>${a.Title}</h3><p>${a.Details}</p></div>`).join("");
+  } else if (state.tab === "sched") {
+    const list = await getData(CFG.schCSV, "jsbc_sch", DEMO.sch);
+    app.innerHTML = `<h2 style="color:#0f294a;font-size:1.05rem;margin-bottom:10px">Schedule</h2>` +
+      list.map(s => `<div class="card"><div class="meta">${s.Date} • ${s.Time}</div><h3>${s.Event}</h3><p>📍 ${s.Location}</p></div>`).join("");
+  } else if (state.tab === "min") {
+    const list = await getData(CFG.minCSV, "jsbc_min", DEMO.min);
+    const moves = ["ALL","Establishing","Entrusting","Expanding"];
+    const filtered = state.move === "ALL" ? list : list.filter(m => (m.Movement||"").toLowerCase() === state.move.toLowerCase());
