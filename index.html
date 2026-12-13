@@ -1,759 +1,500 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#0f294a" />
-  <title>Jesus Saves Baptist Church</title>
-  <style>
-    :root {
-      --navy: #0f294a;
-      --navy-dark: #091b33;
-      --sky: #0284c7;
-      --sky-light: #e0f2fe;
-      --bg: #eef4f9;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #dbeafe;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      padding-bottom: 86px;
-      line-height: 1.45;
-    }
-    header {
-      background: linear-gradient(180deg, var(--navy-dark) 0%, var(--navy) 100%);
-      color: #fff;
-      text-align: center;
-      padding: 20px 16px 22px;
-      border-bottom: 3px solid var(--sky);
-    }
-    .logo-wrap {
-      width: 78px;
-      height: 78px;
-      margin: 0 auto 10px;
-      border-radius: 50%;
-      background: #fff;
-      padding: 3px;
-      border: 3px solid var(--sky);
-      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
-      overflow: hidden;
-    }
-    .logo-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      border-radius: 50%;
-      display: block;
-    }
-    header h1 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 4px; }
-    .tagline { font-size: 0.78rem; color: #cbd5e1; margin-bottom: 10px; }
-    .motto-pill {
-      display: inline-block;
-      background: rgba(2, 132, 199, 0.25);
-      border: 1px solid #38bdf8;
-      color: #fff;
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 999px;
-      max-width: 95%;
-    }
-    main { max-width: 600px; margin: 0 auto; padding: 16px 14px; }
-    .tab-section { display: none; }
-    .tab-section.active { display: block; animation: fadeIn 0.18s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .sec-title {
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--navy);
-      margin: 14px 0 10px;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .sec-title:first-child { margin-top: 2px; }
-    .card {
-      background: var(--card);
-      border-radius: 14px;
-      padding: 14px 16px;
-      margin-bottom: 12px;
-      box-shadow: 0 2px 8px rgba(15, 41, 74, 0.06);
-      border-left: 4px solid var(--sky);
-    }
-    .card.pinned { border-left-color: var(--navy); background: #f8fbff; }
-    .card-meta { font-size: 0.78rem; font-weight: 700; color: var(--sky); margin-bottom: 4px; }
-    .card h3 { font-size: 1.02rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
-    .card p { font-size: 0.9rem; color: var(--muted); white-space: pre-line; }
-    .badge {
-      display: inline-block;
-      margin-top: 8px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: var(--sky-light);
-      color: var(--sky);
-      font-size: 0.74rem;
-      font-weight: 700;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#0f294a">
+<title>Jesus Saves Baptist Church</title>
+<style>
+  :root {
+    --navy: #0f294a;
+    --navy-light: #1a3c68;
+    --sky: #0284c7;
+    --sky-light: #e0f2fe;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 76px; -webkit-tap-highlight-color: transparent; }
 
-    /* Interactive Monthly Calendar */
-    .cal-box {
-      background: #fff;
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 2px 10px rgba(15, 41, 74, 0.07);
-      margin-bottom: 14px;
-      border: 1px solid var(--border);
-    }
-    .cal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-    .cal-header h2 { font-size: 1.05rem; font-weight: 800; color: var(--navy); }
-    .cal-nav {
-      background: var(--sky-light);
-      color: var(--navy);
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 0.82rem;
-      cursor: pointer;
-    }
-    .cal-weekdays, .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(7, 1fr);
-      gap: 4px;
-      text-align: center;
-    }
-    .cal-weekdays div {
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--muted);
-      padding-bottom: 6px;
-    }
-    .cal-day {
-      aspect-ratio: 1 / 1;
-      border-radius: 10px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1.5px solid transparent;
-      background: #f8fafc;
-      color: var(--text);
-    }
-    .cal-day.empty { background: transparent; cursor: default; }
-    .cal-day.today { border-color: var(--sky); font-weight: 800; color: var(--sky); }
-    .cal-day.has-event { background: #eff6ff; font-weight: 800; }
-    .cal-day.selected { background: var(--navy); color: #fff; font-weight: 800; border-color: var(--navy); }
-    .cal-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--sky);
-      margin-top: 2px;
-    }
-    .cal-day.selected .cal-dot { background: #38bdf8; }
-    .cal-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px solid #e2e8f0;
-      font-size: 0.76rem;
-      color: var(--muted);
-    }
-    .btn-small {
-      background: var(--sky);
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: #fff; padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  }
+  header img {
+    width: 44px; height: 44px; border-radius: 50%; object-fit: cover;
+    border: 2px solid #38bdf8; background: #fff; flex-shrink: 0;
+  }
+  header h1 { font-size: 16px; font-weight: 700; line-height: 1.2; }
+  header p { font-size: 11px; color: #bae6fd; margin-top: 2px; }
 
-    /* Filter Pills */
-    .pill-row { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; }
-    .pill {
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      color: var(--text);
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-    .pill.active { background: var(--sky); color: #fff; border-color: var(--sky); }
+  main { padding: 14px; max-width: 600px; margin: 0 auto; }
+  .tab-pane { display: none; animation: fadeIn 0.2s ease; }
+  .tab-pane.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Word & Song */
-    .sub-toggle { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
-    .sub-btn {
-      padding: 10px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-weight: 800;
-      font-size: 0.88rem;
-      color: var(--navy);
-      cursor: pointer;
-    }
-    .sub-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .bible-controls { display: grid; grid-template-columns: 2fr 1fr auto; gap: 8px; margin-bottom: 10px; }
-    select, input[type="text"] {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e1;
-      background: #fff;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .search-wrap { position: relative; margin-bottom: 12px; }
-    .search-wrap input { padding-right: 36px; }
-    .clear-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      background: none;
-      border: none;
-      font-size: 1rem;
-      color: var(--muted);
-      cursor: pointer;
-    }
-    .verse-card {
-      background: #fff;
-      border-radius: 12px;
-      padding: 12px 14px;
-      margin-bottom: 10px;
-      box-shadow: 0 1px 5px rgba(0,0,0,0.05);
-    }
-    .v-en { font-size: 0.95rem; color: var(--text); margin-bottom: 6px; }
-    .v-tl { font-size: 0.9rem; font-style: italic; color: var(--muted); padding-top: 6px; border-top: 1px dashed #e2e8f0; }
-    .v-num { font-weight: 800; color: var(--sky); margin-right: 4px; }
-    .lyrics-box {
-      background: #f8fafc;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin-top: 8px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      white-space: pre-wrap;
-      line-height: 1.5;
-    }
-    .chord-line { color: var(--sky); font-weight: 800; }
-    .hide-chords .chord-line { display: none; }
+  .section-title { font-size: 15px; font-weight: 700; color: var(--navy); margin: 14px 0 8px; display: flex; align-items: center; justify-content: space-between; }
+  .section-title:first-child { margin-top: 0; }
+  .card {
+    background: var(--card); border-radius: 12px; padding: 14px; margin-bottom: 10px;
+    border: 1px solid var(--border); box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 8px;
+    border-radius: 99px; background: var(--sky-light); color: var(--sky); margin-bottom: 6px;
+  }
+  .card h3 { font-size: 15px; color: var(--navy); margin-bottom: 4px; }
+  .card p { font-size: 13px; color: var(--text); line-height: 1.45; white-space: pre-line; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 6px; }
 
-    /* Giving & Connect */
-    .copy-box {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin: 8px 0;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-    .btn-action {
-      display: block;
-      width: 100%;
-      text-align: center;
-      background: var(--sky);
-      color: #fff;
-      text-decoration: none;
-      font-weight: 700;
-      font-size: 0.92rem;
-      padding: 11px;
-      border-radius: 10px;
-      margin-top: 10px;
-    }
-    .btn-action.navy { background: var(--navy); }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    background: var(--sky); color: #fff; border: none; border-radius: 8px;
+    padding: 9px 14px; font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .btn:active { opacity: 0.85; }
+  .btn-outline { background: #fff; color: var(--sky); border: 1px solid var(--sky); }
+  .btn-navy { background: var(--navy); }
+  .btn-block { width: 100%; margin-top: 8px; }
+  .pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; }
+  .pill {
+    padding: 6px 12px; border-radius: 99px; font-size: 12px; font-weight: 600;
+    background: #fff; color: var(--muted); border: 1px solid var(--border); white-space: nowrap; cursor: pointer;
+  }
+  .pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
 
-    /* Bottom Navigation */
-    nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: var(--navy);
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      border-top: 2px solid var(--sky);
-      z-index: 100;
-      padding-bottom: env(safe-area-inset-bottom, 0px);
-    }
-    .nav-btn {
-      background: none;
-      border: none;
-      color: #94a3b8;
-      padding: 8px 4px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      font-size: 0.68rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .nav-btn span.ico { font-size: 1.2rem; line-height: 1; }
-    .nav-btn.active { color: #fff; background: rgba(2, 132, 199, 0.25); }
-  </style>
+  .cal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
+  .cal-day-name { font-size: 11px; font-weight: 700; color: var(--muted); padding-bottom: 4px; }
+  .cal-cell {
+    aspect-ratio: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    border-radius: 8px; font-size: 13px; cursor: pointer; position: relative; background: #f8fafc;
+  }
+  .cal-cell.empty { background: transparent; cursor: default; }
+  .cal-cell.today { border: 2px solid var(--sky); font-weight: 700; color: var(--sky); }
+  .cal-cell.selected { background: var(--navy); color: #fff; font-weight: 700; }
+  .cal-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--sky); position: absolute; bottom: 4px; }
+  .cal-cell.selected .cal-dot { background: #38bdf8; }
+
+  .controls-row { display: grid; grid-template-columns: 2fr 1fr auto; gap: 6px; margin-bottom: 10px; }
+  select {
+    width: 100%; padding: 9px 10px; border-radius: 8px; border: 1px solid var(--border);
+    font-size: 13px; background: #fff; color: var(--text);
+  }
+  .verse-pair { border-bottom: 1px solid var(--border); padding: 10px 0; }
+  .verse-pair:last-child { border-bottom: none; }
+  .verse-num { font-weight: 700; color: var(--sky); font-size: 12px; margin-bottom: 3px; }
+  .verse-en { font-size: 14px; color: var(--text); line-height: 1.5; margin-bottom: 4px; }
+  .verse-tl { font-size: 13.5px; color: #334155; line-height: 1.5; font-style: italic; background: #f8fafc; padding: 6px 8px; border-radius: 6px; border-left: 3px solid var(--sky); }
+
+  nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+    border-top: 1px solid var(--border); display: flex; justify-content: space-around;
+    padding: 6px 2px calc(6px + env(safe-area-inset-bottom)); z-index: 40;
+  }
+  nav button {
+    background: none; border: none; color: var(--muted); display: flex; flex-direction: column;
+    align-items: center; gap: 3px; font-size: 10.5px; font-weight: 600; flex: 1; cursor: pointer;
+  }
+  nav button.active { color: var(--sky); }
+  nav button span.icon { font-size: 18px; }
+
+  .modal-backdrop {
+    position: fixed; inset: 0; background: rgba(15, 41, 74, 0.75);
+    display: none; align-items: center; justify-content: center; padding: 18px; z-index: 100;
+  }
+  .modal-backdrop.open { display: flex; }
+  .modal-box {
+    background: #fff; border-radius: 16px; max-width: 420px; width: 100%; padding: 20px;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25); border-top: 5px solid var(--sky);
+  }
+  .status-bar { font-size: 11px; color: var(--muted); text-align: center; margin-top: 8px; }
+</style>
 </head>
 <body>
 
 <header>
-  <div class="logo-wrap">
-    <img src="logo.png.jpg" alt="JSBC Logo" onerror="this.style.display='none'" />
+  <img src="logo.png.jpg" alt="JSBC Logo" onerror="this.style.display='none'">
+  <div>
+    <h1>Jesus Saves Baptist Church</h1>
+    <p>Establishing • Entrusting • Expanding</p>
   </div>
-  <h1>Jesus Saves Baptist Church</h1>
-  <div class="tagline">Spirit-led • Bible-based • Christ-centered</div>
-  <div class="motto-pill">Going Back to the Way of Christ and the 1st Century Church</div>
 </header>
 
 <main>
-  <!-- HOME TAB -->
-  <section id="tab-home" class="tab-section active">
-    <div id="votd-container"></div>
-    <div class="sec-title">📢 Announcements &amp; Updates</div>
-    <div id="announcements-list"><div class="card"><p>Loading announcements...</p></div></div>
+  <section id="tab-home" class="tab-pane active">
+    <div id="votd-banner"></div>
+    <div class="section-title">
+      <span>Announcements & Updates</span>
+      <button class="pill" onclick="openVotdModal(true)">📖 Daily Verse</button>
+    </div>
+    <div id="announcements-list"><div class="card"><p>Loading updates...</p></div></div>
   </section>
 
-  <!-- SCHEDULE TAB -->
-  <section id="tab-schedule" class="tab-section">
-    <div class="sec-title">📅 Church Calendar &amp; Events</div>
-    <div class="cal-box">
+  <section id="tab-schedule" class="tab-pane">
+    <div class="card">
       <div class="cal-header">
-        <button class="cal-nav" id="cal-prev">◀ Prev</button>
-        <h2 id="cal-month-year">Month Year</h2>
-        <button class="cal-nav" id="cal-next">Next ▶</button>
-      </div>
-      <div class="cal-weekdays">
-        <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+        <button class="pill" onclick="changeMonth(-1)">◀ Prev</button>
+        <strong id="cal-month-label" style="color:var(--navy);font-size:15px;"></strong>
+        <button class="pill" onclick="changeMonth(1)">Next ▶</button>
       </div>
       <div class="cal-grid" id="cal-grid"></div>
-      <div class="cal-footer">
-        <span>🔵 Blue dot = Scheduled event</span>
-        <button class="btn-small" id="cal-show-month">Show All This Month</button>
+      <div style="margin-top:8px;text-align:right;">
+        <button class="pill" onclick="selectedDate=null;renderCalendar();renderScheduleList();">Show All Events</button>
       </div>
     </div>
-    <div class="sec-title" id="schedule-list-title">Events This Month</div>
+    <div class="section-title"><span id="schedule-heading">Upcoming Schedule</span></div>
     <div id="schedule-list"><div class="card"><p>Loading schedule...</p></div></div>
   </section>
 
-  <!-- MINISTRIES TAB -->
-  <section id="tab-ministries" class="tab-section">
-    <div class="sec-title">🤝 Church Ministries</div>
-    <div class="pill-row" id="ministry-filters">
-      <button class="pill active" data-filter="All">All</button>
-      <button class="pill" data-filter="Establishing">Establishing</button>
-      <button class="pill" data-filter="Entrusting">Entrusting</button>
-      <button class="pill" data-filter="Expanding">Expanding</button>
+  <section id="tab-ministries" class="tab-pane">
+    <div class="pills" id="ministry-filters">
+      <button class="pill active" onclick="filterMinistries('All', this)">All</button>
+      <button class="pill" onclick="filterMinistries('Establishing', this)">Establishing</button>
+      <button class="pill" onclick="filterMinistries('Entrusting', this)">Entrusting</button>
+      <button class="pill" onclick="filterMinistries('Expanding', this)">Expanding</button>
     </div>
     <div id="ministries-list"><div class="card"><p>Loading ministries...</p></div></div>
   </section>
 
-  <!-- WORD & SONG TAB -->
-  <section id="tab-word" class="tab-section">
-    <div class="sub-toggle">
-      <button class="sub-btn active" id="btn-mode-bible">📖 Parallel Bible</button>
-      <button class="sub-btn" id="btn-mode-songs">🎵 Hymns &amp; Songs</button>
+  <section id="tab-word" class="tab-pane">
+    <div class="pills">
+      <button class="pill active" id="sub-bible-btn" onclick="switchWordSub('bible')">📖 Parallel Bible</button>
+      <button class="pill" id="sub-song-btn" onclick="switchWordSub('songs')">🎵 Weekly Song Lineup</button>
     </div>
 
-    <div id="bible-pane">
-      <div class="bible-controls">
-        <select id="bible-book"></select>
-        <select id="bible-chapter"></select>
-        <button class="btn-small" id="btn-read-bible" style="padding:0 14px;">Read</button>
+    <div id="word-bible">
+      <div class="card">
+        <div class="controls-row">
+          <select id="bible-book" onchange="populateChapters()"></select>
+          <select id="bible-chapter"></select>
+          <button class="btn" onclick="loadChapter()">Read</button>
+        </div>
+        <p style="font-size:11px;color:var(--muted);">English (NIV/WEB) + Tagalog (ADB/MBBTAG) • Auto-saved offline</p>
       </div>
-      <div class="search-wrap">
-        <input type="text" id="bible-search" placeholder="Search verses or jump (e.g. John 3:16, hope)..." />
-        <button class="clear-btn" id="clear-bible-search">✕</button>
-      </div>
-      <div id="bible-verses">
-        <div class="card"><p>Select a book and chapter, then tap Read.</p></div>
+      <div class="card" id="bible-reader">
+        <p>Select a book and chapter above to read.</p>
       </div>
     </div>
 
-    <div id="songs-pane" style="display:none;">
-      <div class="search-wrap">
-        <input type="text" id="song-search" placeholder="Search song title, artist, lyrics, or chord..." />
-        <button class="clear-btn" id="clear-song-search">✕</button>
-      </div>
-      <div class="pill-row" id="song-filters">
-        <button class="pill" id="btn-toggle-chords">🎸 Hide Chords</button>
-        <button class="pill active" data-lang="All">All</button>
-        <button class="pill" data-lang="English">English</button>
-        <button class="pill" data-lang="Tagalog">Tagalog</button>
+    <div id="word-songs" style="display:none;">
+      <div class="card" style="background:var(--sky-light);border-color:#bae6fd;">
+        <p style="font-size:12px;color:var(--navy);"><strong>Weekly Worship Lineup:</strong> Tap a song below for instant lyrics and Ultimate Guitar chords.</p>
       </div>
       <div id="songs-list"></div>
     </div>
   </section>
 
-  <!-- GIVE & CONNECT TAB -->
-  <section id="tab-give" class="tab-section">
-    <div class="sec-title">💝 Tithes &amp; Offerings</div>
-    <div id="giving-list"><div class="card"><p>Loading giving channels...</p></div></div>
-
-    <div class="sec-title">🤲 Connect &amp; Serve</div>
+  <section id="tab-give" class="tab-pane">
+    <div class="section-title"><span>Connect With Us</span></div>
     <div class="card">
       <h3>🙏 Prayer Request</h3>
-      <p>Share your prayer needs with our pastors, elders, or prayer team.</p>
-      <a class="btn-action" href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank" rel="noopener">Submit Prayer Request</a>
+      <p>Share how our pastors, elders, and church family can pray for you.</p>
+      <a class="btn btn-block" href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank">Open Prayer Request Form</a>
     </div>
     <div class="card">
-      <h3>🤝 Visitor Connect Card</h3>
-      <p>First time visiting JSBC? Let us welcome you and know how we can serve you.</p>
-      <a class="btn-action" href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank" rel="noopener">Fill Out Connect Card</a>
+      <h3>👋 Visitor Connect Card</h3>
+      <p>First time at JSBC? Let us welcome you and connect with you.</p>
+      <a class="btn btn-block" href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank">Fill Out Visitor Card</a>
     </div>
     <div class="card">
-      <h3>🌟 Ministries &amp; Spiritual Gifts</h3>
-      <p>Discover where your God-given gifts and skills fit in serving the church and community.</p>
-      <a class="btn-action navy" href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank" rel="noopener">Complete Spiritual Gifts Profile</a>
+      <h3>🌱 Ministries & Spiritual Gifts</h3>
+      <p>Discover where your God-given gifts can serve the church and community.</p>
+      <a class="btn btn-block" href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank">Take Spiritual Gifts Profile</a>
     </div>
+
+    <div class="section-title"><span>Tithes & Offerings</span></div>
+    <div id="giving-list"><div class="card"><p>Loading giving details...</p></div></div>
+    <div class="status-bar" id="sync-status">Checking for latest church updates...</div>
   </section>
 </main>
 
 <nav>
-  <button class="nav-btn active" data-tab="tab-home"><span class="ico">🏠</span>Home</button>
-  <button class="nav-btn" data-tab="tab-schedule"><span class="ico">📅</span>Schedule</button>
-  <button class="nav-btn" data-tab="tab-ministries"><span class="ico">🤝</span>Ministries</button>
-  <button class="nav-btn" data-tab="tab-word"><span class="ico">📖</span>Word &amp; Song</button>
-  <button class="nav-btn" data-tab="tab-give"><span class="ico">💝</span>Give &amp; Connect</button>
+  <button class="active" onclick="switchTab('home', this)"><span class="icon">🏠</span>Home</button>
+  <button onclick="switchTab('schedule', this)"><span class="icon">📅</span>Schedule</button>
+  <button onclick="switchTab('ministries', this)"><span class="icon">🤝</span>Ministries</button>
+  <button onclick="switchTab('word', this)"><span class="icon">📖</span>Word & Song</button>
+  <button onclick="switchTab('give', this)"><span class="icon">💛</span>Give & Connect</button>
 </nav>
 
+<div class="modal-backdrop" id="votd-modal" onclick="if(event.target===this)closeVotdModal()">
+  <div class="modal-box">
+    <span class="badge">✨ Verse of the Day</span>
+    <h3 style="color:var(--navy);margin-bottom:8px;">Today's Word</h3>
+    <p id="modal-votd-text" style="font-size:14px;line-height:1.55;color:var(--text);margin-bottom:14px;"></p>
+    <button class="btn btn-navy btn-block" onclick="closeVotdModal()">Amen • Continue to App</button>
+  </div>
+</div>
+
 <script>
-const SHEET_URLS = {
+const CSV_URLS = {
   announcements: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=0&single=true&output=csv",
   schedule: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1345719079&single=true&output=csv",
   ministries: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1329215102&single=true&output=csv",
   giving: "https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1822510377&single=true&output=csv"
 };
 
-const FALLBACK_DATA = {
-  announcements: [
-    { Date: "", Title: "Verse of the Day (VOTD)", Details: '"All these people died in faith, without having received the things they were promised...they acknowledged that they were strangers and exiles on earth." Heb. 11:13' },
-    { Date: "12-20-2026", Title: "Gabi ng Pagsamba", Details: "Gather for Word, Worship, Prayer, and Blessing of our loved ones (please invite them) this Christmas season" },
-    { Date: "12-27-2026", Title: "Sectoral Sharing (No time limit)", Details: "Pray, talk, admonish, and plan per sector: How can you serve in your neighborhood for God's glory?" }
-  ],
-  schedule: [
-    { Date: "12-13-2026", Time: "2:30 PM", Event: "FirStep Training", Location: "Main Worship Hall" },
-    { Date: "12-20-2026", Time: "5:30 PM", Event: "Gabi ng Pagsamba", Location: "Main Worship Hall" }
-  ],
-  ministries: [
-    { Ministry: "House Fellowships & Visitations", Description: "Caring for God's flock and proclaiming the gospel at homes", Leader: "Eld. Rey", Contact: "feel free to chat them via messenger", Movement: "Expanding" },
-    { Ministry: "Men's Ministry", Description: "Upholding God's design for leadership at home and in the community", Leader: "Elders & Deac. Michael", Contact: "-", Movement: "Entrusting & Expanding" },
-    { Ministry: "Women's Ministry", Description: "Upholding God's design for suitable helpers at home and in the community", Leader: "Elders & Sis. Rita", Contact: "-", Movement: "Entrusting & Expanding" },
-    { Ministry: "Young People & Children's Ministry", Description: "Weekly AG and outreach for students and young professionals.", Leader: "Eld. Dom, Bro. Med, & Sis. Mikka", Contact: "feel free to chat them via messenger", Movement: "Establishing & Entrusting" },
-    { Ministry: "Music & Worship", Description: "Singers, musicians, dancers, and sound/media volunteers.", Leader: "Eld. Jonel & Bro. DJ", Contact: "feel free to chat them via messenger", Movement: "Establishing" },
-    { Ministry: "Trainings", Description: "Developing reliable leaders & partnering with other churches", Leader: "Ptr. Jewel", Contact: "9923540625", Movement: "Entrusting" },
-    { Ministry: "JSBC's Potential as God's Body on Earth", Description: "Wait and pray for upcoming ministries (Luke 10:1-3)", Leader: "-", Contact: "", Movement: "Establishing, Entrusting, Expanding" }
-  ],
-  giving: [
-    { Method: "GCash", Account_Name: "Judee Dela Rueda Mercado", Account_Number: "9157004868", Notes: 'Please put "Tithes" or "Offering" in the message.' },
-    { Method: "Bank Transfer", Account_Name: "-", Account_Number: "-", Notes: "Send receipt screenshot to our church's messenger if needed." }
-  ]
-};
+let appData = { announcements: [], schedule: [], ministries: [], giving: [] };
+let calDate = new Date();
+let selectedDate = null;
+let latestVotd = "";
 
-// Navigation Tabs
-document.querySelectorAll(".nav-btn").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
-    document.querySelectorAll(".tab-section").forEach(s => s.classList.remove("active"));
-    btn.classList.add("active");
-    document.getElementById(btn.dataset.tab).classList.add("active");
-    window.scrollTo(0, 0);
-  });
-});
-
-// CSV Parser
 function parseCSV(text) {
   const rows = [];
-  let row = [], cell = "", inQuotes = false;
+  let row = [], val = "", inQuotes = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i], next = text[i + 1];
-    if (ch === '"' && inQuotes && next === '"') { cell += '"'; i++; }
-    else if (ch === '"') { inQuotes = !inQuotes; }
-    else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ""; }
-    else if ((ch === '\n' || ch === '\r') && !inQuotes) {
-      if (ch === '\r' && next === '\n') i++;
-      row.push(cell.trim());
+    if (ch === '"') {
+      if (inQuotes && next === '"') { val += '"'; i++; }
+      else inQuotes = !inQuotes;
+    } else if (ch === ',' && !inQuotes) {
+      row.push(val.trim()); val = "";
+    } else if ((ch === '
+' || (ch === '' && next === '
+')) && !inQuotes) {
+      if (ch === '') i++;
+      row.push(val.trim());
       if (row.some(c => c !== "")) rows.push(row);
-      row = []; cell = "";
-    } else { cell += ch; }
+      row = []; val = "";
+    } else {
+      val += ch;
+    }
   }
-  if (cell.length > 0 || row.length > 0) {
-    row.push(cell.trim());
+  if (val !== "" || row.length > 0) {
+    row.push(val.trim());
     if (row.some(c => c !== "")) rows.push(row);
   }
   if (rows.length < 2) return [];
   const headers = rows[0];
   return rows.slice(1).map(r => {
     const obj = {};
-    headers.forEach((h, idx) => { obj[h.trim()] = (r[idx] || "").trim(); });
+    headers.forEach((h, idx) => obj[h] = r[idx] || "");
     return obj;
   });
 }
 
-async function fetchSheetOrFallback(key) {
-  const storageKey = "jsbc_sheet_" + key;
+async function syncSheet(key) {
+  const cacheKey = "jsbc_csv_" + key;
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) appData[key] = parseCSV(cached);
   try {
-    const res = await fetch(SHEET_URLS[key], { cache: "no-store" });
-    if (!res.ok) throw new Error("Network error");
-    const text = await res.text();
-    const parsed = parseCSV(text);
-    if (parsed.length > 0) {
-      localStorage.setItem(storageKey, JSON.stringify(parsed));
-      return parsed;
+    const res = await fetch(CSV_URLS[key] + "&t=" + Date.now());
+    if (res.ok) {
+      const txt = await res.text();
+      localStorage.setItem(cacheKey, txt);
+      appData[key] = parseCSV(txt);
+      return true;
     }
-  } catch (e) {
-    const cached = localStorage.getItem(storageKey);
-    if (cached) {
-      try { return JSON.parse(cached); } catch (_) {}
-    }
-  }
-  return FALLBACK_DATA[key] || [];
+  } catch (e) {}
+  return false;
 }
 
-function normalizeSheetDate(raw) {
-  if (!raw) return null;
-  const s = String(raw).trim();
-  const mdy = s.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/);
-  if (mdy) {
-    return `${mdy[3]}-${mdy[1].padStart(2, "0")}-${mdy[2].padStart(2, "0")}`;
-  }
-  const ymd = s.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})$/);
-  if (ymd) {
-    return `${ymd[1]}-${ymd[2].padStart(2, "0")}-${ymd[3].padStart(2, "0")}`;
-  }
-  const d = new Date(s);
-  if (!isNaN(d.getTime())) {
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
-  }
-  return null;
+async function initData() {
+  ["announcements", "schedule", "ministries", "giving"].forEach(k => {
+    const c = localStorage.getItem("jsbc_csv_" + k);
+    if (c) appData[k] = parseCSV(c);
+  });
+  renderAll();
+
+  const results = await Promise.all(["announcements", "schedule", "ministries", "giving"].map(syncSheet));
+  renderAll();
+  const online = results.some(Boolean);
+  document.getElementById("sync-status").textContent = online
+    ? "Synced live • Saved for offline use"
+    : "Offline mode • Showing saved church data";
+  openVotdModal(false);
 }
 
-function getTodayISO() {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")}`;
+function renderAll() {
+  renderAnnouncementsAndSongs();
+  renderCalendar();
+  renderScheduleList();
+  renderMinistries("All");
+  renderGiving();
 }
 
-// Render Announcements (Exact headers: Date, Title, Details)
-function renderAnnouncements(rows) {
-  const votdEl = document.getElementById("votd-container");
-  const listEl = document.getElementById("announcements-list");
-  const today = getTodayISO();
-  let votdHTML = "";
-  let listHTML = "";
+function renderAnnouncementsAndSongs() {
+  const list = document.getElementById("announcements-list");
+  const banner = document.getElementById("votd-banner");
+  const songsContainer = document.getElementById("songs-list");
+  let html = "";
+  let songItems = [];
+  latestVotd = "";
 
-  rows.forEach(r => {
-    const rawDate = r.Date || "";
-    const title = r.Title || "";
-    const details = r.Details || "";
-    const iso = normalizeSheetDate(rawDate);
+  appData.announcements.forEach(item => {
+    const title = item.Title || "";
+    const details = item.Details || "";
+    const date = item.Date || "";
 
-    if (iso && iso < today) return;
-
-    if (title.toLowerCase().includes("verse of the day") || title.toLowerCase().includes("votd")) {
-      votdHTML += `<div class="card pinned"><div class="card-meta">📖 ${title}</div><p style="font-weight:700;color:var(--text);">${details}</p></div>`;
-    } else {
-      listHTML += `<div class="card">${rawDate ? `<div class="card-meta">${rawDate}</div>` : ""}<h3>${title}</h3><p>${details}</p></div>`;
+    if (title.toLowerCase().includes("votd") || title.toLowerCase().includes("verse of the day")) {
+      if (!latestVotd && details) latestVotd = details;
+    } else if (title.toLowerCase().includes("song lineup")) {
+      songItems = details.split(/[\n,]+/).map(s => s.trim()).filter(Boolean);
+    } else if (title || details) {
+      html += `<div class="card">
+        ${date ? `<span class="badge">📅 ${date}</span>` : ""}
+        <h3>${title}</h3>
+        <p>${details}</p>
+      </div>`;
     }
   });
 
-  votdEl.innerHTML = votdHTML;
-  listEl.innerHTML = listHTML || `<div class="card"><p>No active announcements right now.</p></div>`;
+  banner.innerHTML = latestVotd
+    ? `<div class="card" style="background:var(--navy);color:#fff;border:none;">
+        <span class="badge" style="background:#38bdf8;color:#0f294a;">✨ Verse of the Day</span>
+        <p style="color:#f8fafc;font-size:13.5px;margin-top:4px;">${latestVotd}</p>
+      </div>`
+    : "";
+
+  list.innerHTML = html || `<div class="card"><p>No announcements right now.</p></div>`;
+
+  if (songItems.length === 0) {
+    songItems = [
+      "Way Maker - Sinach",
+      "Goodness of God - Bethel Music",
+      "Pupurihin Ka Sa Awit - Musikatha"
+    ];
+  }
+
+  songsContainer.innerHTML = songItems.map(song => {
+    const q = encodeURIComponent(song);
+    return `<div class="card">
+      <h3>🎵 ${song}</h3>
+      <div style="display:flex;gap:8px;margin-top:8px;">
+        <a class="btn" style="flex:1;" href="https://www.google.com/search?q=${q}+lyrics" target="_blank">📄 Lyrics</a>
+        <a class="btn btn-outline" style="flex:1;" href="https://www.ultimate-guitar.com/search.php?search_type=title&value=${q}" target="_blank">🎸 Chords</a>
+      </div>
+    </div>`;
+  }).join("");
 }
 
-// Interactive Monthly Calendar & Schedule (Exact headers: Date, Time, Event, Location)
-let scheduleData = [];
-let calDate = new Date();
-let selectedDateISO = null;
+function openVotdModal(force) {
+  if (!latestVotd) return;
+  const todayKey = "jsbc_votd_seen_" + new Date().toISOString().slice(0, 10);
+  if (!force && localStorage.getItem(todayKey)) return;
+  document.getElementById("modal-votd-text").textContent = latestVotd;
+  document.getElementById("votd-modal").classList.add("open");
+  localStorage.setItem(todayKey, "1");
+}
+function closeVotdModal() {
+  document.getElementById("votd-modal").classList.remove("open");
+}
+
+function parseMDY(str) {
+  if (!str) return null;
+  const parts = str.split(/[-/]/);
+  if (parts.length !== 3) return null;
+  return new Date(parseInt(parts[2]), parseInt(parts[0]) - 1, parseInt(parts[1]));
+}
+function sameDay(d1, d2) {
+  return d1 && d2 && d1.getFullYear() === d2.getFullYear() && d1.getMonth() === d2.getMonth() && d1.getDate() === d2.getDate();
+}
+
+function changeMonth(delta) {
+  calDate = new Date(calDate.getFullYear(), calDate.getMonth() + delta, 1);
+  renderCalendar();
+}
 
 function renderCalendar() {
-  const year = calDate.getFullYear();
-  const month = calDate.getMonth();
-  const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  document.getElementById("cal-month-year").textContent = `${monthNames[month]} ${year}`;
-
+  const year = calDate.getFullYear(), month = calDate.getMonth();
+  document.getElementById("cal-month-label").textContent = calDate.toLocaleString("en-US", { month: "long", year: "numeric" });
   const firstDay = new Date(year, month, 1).getDay();
   const daysInMonth = new Date(year, month + 1, 0).getDate();
-  const todayISO = getTodayISO();
+  const today = new Date();
 
-  const eventDates = new Set(
-    scheduleData.map(ev => normalizeSheetDate(ev.Date)).filter(Boolean)
-  );
+  const eventDates = appData.schedule.map(e => parseMDY(e.Date)).filter(Boolean);
+  let html = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => `<div class="cal-day-name">${d}</div>`).join("");
 
-  const grid = document.getElementById("cal-grid");
-  grid.innerHTML = "";
-
-  for (let i = 0; i < firstDay; i++) {
-    const empty = document.createElement("div");
-    empty.className = "cal-day empty";
-    grid.appendChild(empty);
-  }
-
+  for (let i = 0; i < firstDay; i++) html += `<div class="cal-cell empty"></div>`;
   for (let d = 1; d <= daysInMonth; d++) {
-    const iso = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-    const hasEvent = eventDates.has(iso);
-    const cell = document.createElement("div");
-    cell.className = "cal-day";
-    if (iso === todayISO) cell.classList.add("today");
-    if (hasEvent) cell.classList.add("has-event");
-    if (iso === selectedDateISO) cell.classList.add("selected");
-
-    cell.innerHTML = `<span>${d}</span>${hasEvent ? '<span class="cal-dot"></span>' : ''}`;
-    cell.addEventListener("click", () => {
-      selectedDateISO = (selectedDateISO === iso) ? null : iso;
-      renderCalendar();
-      renderScheduleList();
-    });
-    grid.appendChild(cell);
+    const cellDate = new Date(year, month, d);
+    const hasEvent = eventDates.some(ed => sameDay(ed, cellDate));
+    const isToday = sameDay(cellDate, today);
+    const isSel = sameDay(cellDate, selectedDate);
+    html += `<div class="cal-cell ${isToday ? 'today' : ''} ${isSel ? 'selected' : ''}" onclick="selectCalDay(${year},${month},${d})">
+      ${d}${hasEvent ? '<span class="cal-dot"></span>' : ''}
+    </div>`;
   }
+  document.getElementById("cal-grid").innerHTML = html;
+}
+
+function selectCalDay(y, m, d) {
+  const clicked = new Date(y, m, d);
+  selectedDate = sameDay(clicked, selectedDate) ? null : clicked;
+  renderCalendar();
+  renderScheduleList();
 }
 
 function renderScheduleList() {
-  const listEl = document.getElementById("schedule-list");
-  const titleEl = document.getElementById("schedule-list-title");
-  const year = calDate.getFullYear();
-  const monthPrefix = `${year}-${String(calDate.getMonth() + 1).padStart(2, "0")}`;
+  const container = document.getElementById("schedule-list");
+  const heading = document.getElementById("schedule-heading");
+  let items = appData.schedule.map(e => ({ ...e, parsedDate: parseMDY(e.Date) }));
 
-  let filtered = [];
-  if (selectedDateISO) {
-    titleEl.textContent = `Events on ${selectedDateISO}`;
-    filtered = scheduleData.filter(ev => normalizeSheetDate(ev.Date) === selectedDateISO);
+  if (selectedDate) {
+    heading.textContent = "Events on " + selectedDate.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    items = items.filter(e => sameDay(e.parsedDate, selectedDate));
   } else {
-    titleEl.textContent = "Events This Month";
-    filtered = scheduleData.filter(ev => {
-      const iso = normalizeSheetDate(ev.Date);
-      return iso && iso.startsWith(monthPrefix);
-    });
+    heading.textContent = "All Scheduled Gatherings";
+    items.sort((a, b) => (a.parsedDate || 0) - (b.parsedDate || 0));
   }
 
-  if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="card"><p>No scheduled events for this selection.</p></div>`;
-    return;
-  }
+  container.innerHTML = items.length
+    ? items.map(e => `<div class="card">
+        <span class="badge">📅 ${e.Date} • ⏰ ${e.Time || "TBA"}</span>
+        <h3>${e.Event}</h3>
+        ${e.Location ? `<p style="margin-top:4px;">📍 ${e.Location}</p>` : ""}
+      </div>`).join("")
+    : `<div class="card"><p>No events scheduled for this date.</p></div>`;
+}
 
-  listEl.innerHTML = filtered.map(ev => {
-    const date = ev.Date || "";
-    const time = ev.Time || "";
-    const title = ev.Event || ev.Title || "";
-    const loc = ev.Location || "";
+function filterMinistries(movement, btn) {
+  document.querySelectorAll("#ministry-filters .pill").forEach(p => p.classList.remove("active"));
+  btn.classList.add("active");
+  renderMinistries(movement);
+}
+
+function renderMinistries(filter) {
+  const container = document.getElementById("ministries-list");
+  const items = appData.ministries.filter(m => filter === "All" || (m.Movement || "").toLowerCase().includes(filter.toLowerCase()));
+  container.innerHTML = items.length
+    ? items.map(m => `<div class="card">
+        ${m.Movement ? `<span class="badge">${m.Movement}</span>` : ""}
+        <h3>${m.Ministry}</h3>
+        <p>${m.Description}</p>
+        <div class="meta">
+          ${m.Leader && m.Leader !== "-" ? `👤 <strong>Leader:</strong> ${m.Leader}<br>` : ""}
+          ${m.Contact && m.Contact !== "-" ? `💬 <strong>Contact:</strong> ${m.Contact}` : ""}
+        </div>
+      </div>`).join("")
+    : `<div class="card"><p>No ministries found under this filter.</p></div>`;
+}
+
+function renderGiving() {
+  const container = document.getElementById("giving-list");
+  container.innerHTML = appData.giving.map((g) => {
+    const hasAcc = g.Account_Number && g.Account_Number !== "-";
     return `<div class="card">
-      <div class="card-meta">${date}${time ? " • " + time : ""}</div>
-      <h3>${title}</h3>
-      ${loc ? `<p>📍 ${loc}</p>` : ""}
+      <h3>${g.Method}</h3>
+      ${g.Account_Name && g.Account_Name !== "-" ? `<p><strong>Account Name:</strong> ${g.Account_Name}</p>` : ""}
+      ${hasAcc ? `<p><strong>Account Number:</strong> ${g.Account_Number}</p>` : ""}
+      ${g.Notes ? `<p class="meta">${g.Notes}</p>` : ""}
+      ${hasAcc ? `<button class="btn btn-outline btn-block" onclick="copyText('${g.Account_Number}', this)">📋 Copy ${g.Method} Number</button>` : ""}
     </div>`;
   }).join("");
 }
 
-document.getElementById("cal-prev").addEventListener("click", () => {
-  calDate = new Date(calDate.getFullYear(), calDate.getMonth() - 1, 1);
-  selectedDateISO = null;
-  renderCalendar();
-  renderScheduleList();
-});
-
-document.getElementById("cal-next").addEventListener("click", () => {
-  calDate = new Date(calDate.getFullYear(), calDate.getMonth() + 1, 1);
-  selectedDateISO = null;
-  renderCalendar();
-  renderScheduleList();
-});
-
-document.getElementById("cal-show-month").addEventListener("click", () => {
-  selectedDateISO = null;
-  renderCalendar();
-  renderScheduleList();
-});
-
-// Ministries (Exact headers: Ministry, Description, Leader, Contact, Movement)
-let ministriesData = [];
-let activeMinistryFilter = "All";
-
-function renderMinistries() {
-  const listEl = document.getElementById("ministries-list");
-  const filtered = ministriesData.filter(m => {
-    if (activeMinistryFilter === "All") return true;
-    const mov = (m.Movement || "").toLowerCase();
-    return mov.includes(activeMinistryFilter.toLowerCase());
+function copyText(txt, btn) {
+  navigator.clipboard.writeText(txt).then(() => {
+    const orig = btn.textContent;
+    btn.textContent = "✅ Copied!";
+    setTimeout(() => btn.textContent = orig, 1800);
   });
-
-  if (filtered.length === 0) {
-    listEl.innerHTML = `<div class="card"><p>No ministries listed under ${activeMinistryFilter}.</p></div>`;
-    return;
-  }
-
-  listEl.innerHTML = filtered.map(m => {
-    const name = m.Ministry || "";
-    const desc = m.Description || "";
-    const leader = m.Leader || "";
-    const contact = m.Contact || "";
-    const mov = m.Movement || "";
-    const leaderDisplay = leader && leader !== "-"
-      ? `Leader: ${leader}${contact ? ` (${contact})` : ""}`
-      : (contact ? `Contact: ${contact}` : "");
-
-    return `<div class="card">
-      <h3>${name}</h3>
-      <p>${desc}</p>
-      ${leaderDisplay ? `<div class="card-meta" style="margin-top:8px;">${leaderDisplay}</div>` : ""}
-      ${mov ? `<span class="badge">${mov}</span>` : ""}
-    </div>`;
-  }).join("");
 }
 
-document.querySelectorAll("#ministry-filters .pill").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#ministry-filters .pill").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    activeMinistryFilter = btn.dataset.filter;
-    renderMinistries();
-  });
-});
-
-// Giving (Exact headers: Method, Account_Name, Account_Number, Notes)
-function renderGiving(rows) {
-  const listEl = document.getElementById("giving-list");
-  listEl.innerHTML = rows.map(g => {
-    const method = g.Method || "";
-    const name = g.Account_Name || "";
-    const num = g.Account_Number || "";
-    const notes = g.Notes || "";
-    return `<div class="card">
-      <h3>${method}</h3>
-      ${name ? `<div class="card-meta">${name}</div>` : ""}
-      <div class="copy-box">
-        <span>${num}</span>
-        <button class="btn-small" onclick="navigator.clipboard.writeText('${num}');this.textContent='Copied!';setTimeout(()=>this.textContent='Copy',1500)">Copy</button>
-      </div>
-      ${notes ? `<p>${notes}</p>` : ""}
-    </div>`;
-  }).join("");
-}
-
-// Word & Song
 const BIBLE_BOOKS = [
   ["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],
   ["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],
@@ -762,382 +503,130 @@ const BIBLE_BOOKS = [
   ["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],
   ["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],
   ["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],
-  ["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],
-  ["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],
-  ["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],
-  ["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],
-  ["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],
-  ["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]
+  ["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],
+  ["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],
+  ["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],
+  ["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],
+  ["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],
+  ["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]
 ];
 
-const bookSel = document.getElementById("bible-book");
-const chapSel = document.getElementById("bible-chapter");
-BIBLE_BOOKS.forEach(([name]) => {
-  const opt = document.createElement("option");
-  opt.value = name;
-  opt.textContent = name;
-  if (name === "John") opt.selected = true;
-  bookSel.appendChild(opt);
-});
+function initBibleSelectors() {
+  const bookSel = document.getElementById("bible-book");
+  bookSel.innerHTML = BIBLE_BOOKS.map((b, i) => `<option value="${i}" ${b[0]==="Philippians"?"selected":""}>${b[0]}</option>`).join("");
+  populateChapters();
+  document.getElementById("bible-chapter").value = "2";
+  loadChapter();
+}
 
 function populateChapters() {
-  const found = BIBLE_BOOKS.find(b => b[0] === bookSel.value) || ["John", 21];
-  chapSel.innerHTML = "";
-  for (let c = 1; c <= found[1]; c++) {
-    const opt = document.createElement("option");
-    opt.value = c;
-    opt.textContent = "Ch " + c;
-    if (bookSel.value === "John" && c === 3) opt.selected = true;
-    chapSel.appendChild(opt);
-  }
-}
-bookSel.addEventListener("change", populateChapters);
-populateChapters();
-
-let currentChapterVerses = [];
-
-async function loadChapter(book, chapter, highlightVerse = null) {
-  const container = document.getElementById("bible-verses");
-  const cacheKey = `jsbc_bible_${book}_${chapter}`;
-  container.innerHTML = `<div class="card"><p>Loading ${book} ${chapter} (English &amp; Tagalog)...</p></div>`;
-
-  try {
-    const q = encodeURIComponent(`${book} ${chapter}`);
-    const [enRes, tlRes] = await Promise.all([
-      fetch(`https://bible-api.com/${q}?translation=web`),
-      fetch(`https://bible-api.com/${q}?translation=tagalog`)
-    ]);
-    const enData = await enRes.json();
-    const tlData = await tlRes.json();
-    const combined = (enData.verses || []).map((v, i) => ({
-      verse: v.verse,
-      en: v.text.trim(),
-      tl: (tlData.verses && tlData.verses[i]) ? tlData.verses[i].text.trim() : ""
-    }));
-    if (combined.length > 0) {
-      localStorage.setItem(cacheKey, JSON.stringify(combined));
-      currentChapterVerses = combined;
-      renderVerses(highlightVerse ? combined.filter(v => v.verse === highlightVerse) : combined);
-      return;
-    }
-  } catch (e) {
-    const cached = localStorage.getItem(cacheKey);
-    if (cached) {
-      currentChapterVerses = JSON.parse(cached);
-      renderVerses(highlightVerse ? currentChapterVerses.filter(v => v.verse === highlightVerse) : currentChapterVerses);
-      return;
-    }
-  }
-  container.innerHTML = `<div class="card"><p>Unable to load passage offline. Connect once to save chapters offline.</p></div>`;
+  const idx = document.getElementById("bible-book").value;
+  const count = BIBLE_BOOKS[idx][1];
+  const chapSel = document.getElementById("bible-chapter");
+  chapSel.innerHTML = Array.from({ length: count }, (_, i) => `<option value="${i+1}">Ch. ${i+1}</option>`).join("");
 }
 
-function renderVerses(verses) {
-  const container = document.getElementById("bible-verses");
-  if (!verses.length) {
-    container.innerHTML = `<div class="card"><p>No matching verses found.</p></div>`;
+async function fetchBibleVerses(bookName, bookNum, chapter, lang) {
+  const translations = lang === "en" ? ["NIV", "WEB"] : ["ADB", "MBBTAG"];
+  for (const tr of translations) {
+    try {
+      const res = await fetch(`https://bolls.life/get-text/${tr}/${bookNum}/${chapter}/`);
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length > 0) {
+          return data.map(v => ({
+            verse: v.verse,
+            text: v.text.replace(/<[^>]*>/g, "").trim()
+          }));
+        }
+      }
+    } catch (e) {}
+  }
+  if (lang === "en") {
+    try {
+      const res = await fetch(`https://bible-api.com/${encodeURIComponent(bookName + " " + chapter)}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (data.verses) return data.verses.map(v => ({ verse: v.verse, text: v.text.trim() }));
+      }
+    } catch (e) {}
+  }
+  return [];
+}
+
+async function loadChapter() {
+  const bookIdx = parseInt(document.getElementById("bible-book").value);
+  const bookName = BIBLE_BOOKS[bookIdx][0];
+  const bookNum = bookIdx + 1;
+  const chapter = document.getElementById("bible-chapter").value;
+  const reader = document.getElementById("bible-reader");
+  const cacheKey = `jsbc_bible_${bookNum}_${chapter}`;
+
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) {
+    renderBibleVerses(bookName, chapter, JSON.parse(cached));
     return;
   }
-  container.innerHTML = verses.map(v => `
-    <div class="verse-card">
-      <div class="v-en"><span class="v-num">${v.verse}</span> ${v.en}</div>
-      ${v.tl ? `<div class="v-tl"><span class="v-num">${v.verse}</span> ${v.tl}</div>` : ""}
-    </div>
-  `).join("");
-}
 
-document.getElementById("btn-read-bible").addEventListener("click", () => {
-  loadChapter(bookSel.value, chapSel.value);
-});
-
-document.getElementById("bible-search").addEventListener("input", (e) => {
-  const raw = e.target.value.trim();
-  if (!raw) { renderVerses(currentChapterVerses); return; }
-
-  const jumpMatch = raw.match(/^([1-3]?\s?[a-zA-Z]+)\s+(\d+)(?::(\d+))?$/);
-  if (jumpMatch) {
-    const bQuery = jumpMatch[1].toLowerCase().replace(/\s+/g, "");
-    const matchedBook = BIBLE_BOOKS.find(b => b[0].toLowerCase().replace(/\s+/g, "").startsWith(bQuery));
-    if (matchedBook) {
-      bookSel.value = matchedBook[0];
-      populateChapters();
-      const ch = Math.min(Number(jumpMatch[2]), matchedBook[1]);
-      chapSel.value = ch;
-      const vs = jumpMatch[3] ? Number(jumpMatch[3]) : null;
-      loadChapter(matchedBook[0], ch, vs);
-      return;
-    }
-  }
-
-  const q = raw.toLowerCase();
-  const filtered = currentChapterVerses.filter(v =>
-    v.en.toLowerCase().includes(q) || v.tl.toLowerCase().includes(q) || String(v.verse) === q
-  );
-  renderVerses(filtered);
-});
-
-document.getElementById("clear-bible-search").addEventListener("click", () => {
-  document.getElementById("bible-search").value = "";
-  renderVerses(currentChapterVerses);
-});
-
-// Praise & Worship Songbook (Hillsong, Don Moen, Rommel Guevarra, Musikatha, Malayang Pilipino & Hymns)
-const SONGS = [
-  {
-    title: "What A Beautiful Name",
-    artist: "Hillsong Worship",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=What%20A%20Beautiful%20Name%20Hillsong",
-    lyrics: [
-      { chords: "D                     G       Bm     A", text: "What a beautiful Name it is, nothing compares to this" },
-      { chords: "D                  Bm        A         G", text: "What a beautiful Name it is, the Name of Jesus" },
-      { chords: "D                     G       Bm     A", text: "What a powerful Name it is, nothing can stand against" },
-      { chords: "D                 Bm        A         G", text: "What a powerful Name it is, the Name of Jesus" }
-    ]
-  },
-  {
-    title: "Oceans (Where Feet May Fail)",
-    artist: "Hillsong United",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Oceans%20Hillsong%20United",
-    lyrics: [
-      { chords: "Bm        A/C#     D", text: "Spirit lead me where my trust is without borders" },
-      { chords: "               A                    G", text: "Let me walk upon the waters wherever You would call me" },
-      { chords: "Bm          A/C#     D", text: "Take me deeper than my feet could ever wander" },
-      { chords: "                    A                        G", text: "And my faith will be made stronger in the presence of my Savior" }
-    ]
-  },
-  {
-    title: "Cornerstone",
-    artist: "Hillsong Worship",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Cornerstone%20Hillsong",
-    lyrics: [
-      { chords: "C                F       G", text: "My hope is built on nothing less" },
-      { chords: "Am                F       G", text: "Than Jesus' blood and righteousness" },
-      { chords: "F          Am        G", text: "Christ alone, Cornerstone" },
-      { chords: "C/E        F           Am       G", text: "Weak made strong in the Savior's love" }
-    ]
-  },
-  {
-    title: "God Will Make A Way",
-    artist: "Don Moen",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=God%20Will%20Make%20A%20Way%20Don%20Moen",
-    lyrics: [
-      { chords: "G                D/F#", text: "God will make a way" },
-      { chords: "C                 G/B", text: "Where there seems to be no way" },
-      { chords: "C                   G/B", text: "He works in ways we cannot see" },
-      { chords: "Am7                 D", text: "He will make a way for me" }
-    ]
-  },
-  {
-    title: "Give Thanks",
-    artist: "Don Moen",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Give%20Thanks%20Don%20Moen",
-    lyrics: [
-      { chords: "F                 C/E", text: "Give thanks with a grateful heart" },
-      { chords: "Dm                Am", text: "Give thanks to the Holy One" },
-      { chords: "Bb                      F/A", text: "Give thanks because He's given" },
-      { chords: "Eb                C", text: "Jesus Christ, His Son" }
-    ]
-  },
-  {
-    title: "Thank You Lord",
-    artist: "Don Moen",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Thank%20You%20Lord%20Don%20Moen",
-    lyrics: [
-      { chords: "G               D/F#", text: "I come before You today" },
-      { chords: "Em                   Bm", text: "And there's just one thing that I want to say" },
-      { chords: "C        G/B    Am7     D", text: "Thank You Lord, thank You Lord" },
-      { chords: "G              D/F#     Em      Bm", text: "For all You've given to me, for all the blessings I cannot see" }
-    ]
-  },
-  {
-    title: "Kay Buti-Buti Mo Panginoon",
-    artist: "Rommel Guevarra",
-    lang: "Tagalog",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Kay%20Buti%20Buti%20Mo%20Panginoon",
-    lyrics: [
-      { chords: "D                  Bm", text: "Kay buti-buti Mo, Panginoon" },
-      { chords: "Em                 A", text: "Sa lahat ng oras, sa bawat araw" },
-      { chords: "D                  Bm", text: "Ika'y laging tapat kung magmahal" },
-      { chords: "Em        A        D", text: "Ang Iyong kaawaan ay magpawalang-hanggan" }
-    ]
-  },
-  {
-    title: "Mahal Na Mahal Kita Panginoon",
-    artist: "Rommel Guevarra",
-    lang: "Tagalog",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Mahal%20Na%20Mahal%20Kita%20Panginoon",
-    lyrics: [
-      { chords: "D               G", text: "Mahal na mahal Kita, Panginoon" },
-      { chords: "D               A", text: "Mahal na mahal Kita, Panginoon" },
-      { chords: "G         A        F#m      Bm", text: "Kailanma'y di Kita ipagpapalit" },
-      { chords: "Em        A         D", text: "Pagkat sa piling Mo'y langit" }
-    ]
-  },
-  {
-    title: "Banal Mong Tahanan",
-    artist: "Musikatha",
-    lang: "Tagalog",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Banal%20Mong%20Tahanan%20Musikatha",
-    lyrics: [
-      { chords: "D                F#m", text: "Ang puso ko'y dinudulog sa Iyo" },
-      { chords: "G                Em        A", text: "Nagpapakumbaba, nagsusumamo" },
-      { chords: "G        A        F#m       Bm", text: "Paging dapatin Mong ikaw ay mamasdan" },
-      { chords: "Em       A         D", text: "Makaniig Ka at sa Iyo ay pumisan" }
-    ]
-  },
-  {
-    title: "Pupurihin Ka Sa Awit",
-    artist: "Musikatha",
-    lang: "Tagalog",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Pupurihin%20Ka%20Sa%20Awit%20Musikatha",
-    lyrics: [
-      { chords: "G                C", text: "Walang hanggang katapatan" },
-      { chords: "Am               D", text: "Sa buhay ko'y lagi Mong laan" },
-      { chords: "G             C        Am          D", text: "Pupurihin Ka sa awit, itataas ang aking tinig" },
-      { chords: "Bm           Em       Am      D     G", text: "Itatanghal sa buhay ko'y tanging Ikaw, O Diyos" }
-    ]
-  },
-  {
-    title: "Ikaw Ang Lahat Sa Akin",
-    artist: "Malayang Pilipino",
-    lang: "Tagalog",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Ikaw%20Ang%20Lahat%20Sa%20Akin%20Malayang%20Pilipino",
-    lyrics: [
-      { chords: "G              Bm", text: "Ikaw ang lahat sa akin" },
-      { chords: "C              D", text: "Kahit ika'y wala sa aking piling" },
-      { chords: "G              Bm", text: "Isang magandang alaala" },
-      { chords: "C              D", text: "Isang kahapong lagi kong kasama" }
-    ]
-  },
-  {
-    title: "Tapat Kailanman",
-    artist: "Malayang Pilipino",
-    lang: "Tagalog",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Tapat%20Kailanman%20Malayang%20Pilipino",
-    lyrics: [
-      { chords: "D                 A/C#", text: "Sa pangako Mo ako'y nananalig" },
-      { chords: "Bm                G", text: "Sa pag-ibig Mo ako'y sumasandig" },
-      { chords: "D              A", text: "Tapat Ka kailanman, O Diyos" },
-      { chords: "Bm        G        A       D", text: "Hindi Ka nagbabago magpakailanman" }
-    ]
-  },
-  {
-    title: "10,000 Reasons (Bless The Lord)",
-    artist: "Matt Redman",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=10000%20Reasons%20Matt%20Redman",
-    lyrics: [
-      { chords: "C          G          D/F#   Em", text: "Bless the Lord, O my soul, O my soul" },
-      { chords: "C          G    Dsus4  D", text: "Worship His holy name" },
-      { chords: "C        Em     C    D   Em", text: "Sing like never before, O my soul" },
-      { chords: "C            D        G", text: "I'll worship Your holy name" }
-    ]
-  },
-  {
-    title: "Amazing Grace",
-    artist: "Traditional Hymn",
-    lang: "English",
-    ugUrl: "https://www.ultimate-guitar.com/search.php?search_type=title&value=Amazing%20Grace",
-    lyrics: [
-      { chords: "G          G7        C         G", text: "Amazing grace! How sweet the sound" },
-      { chords: "G                    D", text: "That saved a wretch like me!" },
-      { chords: "G          G7        C         G", text: "I once was lost, but now am found;" },
-      { chords: "G          D         G", text: "Was blind, but now I see." }
-    ]
-  }
-];
-
-let songLangFilter = "All";
-let hideChords = false;
-
-function renderSongs() {
-  const q = document.getElementById("song-search").value.trim().toLowerCase();
-  const listEl = document.getElementById("songs-list");
-  const filtered = SONGS.filter(s => {
-    if (songLangFilter !== "All" && s.lang !== songLangFilter) return false;
-    if (!q) return true;
-    const body = s.lyrics.map(l => l.chords + " " + l.text).join(" ").toLowerCase();
-    return s.title.toLowerCase().includes(q) || s.artist.toLowerCase().includes(q) || body.includes(q);
-  });
-
-  listEl.innerHTML = filtered.map(s => `
-    <div class="card ${hideChords ? "hide-chords" : ""}">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;">
-        <div>
-          <h3>${s.title}</h3>
-          <div class="card-meta">${s.artist}</div>
-        </div>
-        <span class="badge" style="margin-top:0;">${s.lang}</span>
-      </div>
-      <div class="lyrics-box">${s.lyrics.map(l => `<div class="chord-line">${l.chords}</div><div>${l.text}</div>`).join("")}</div>
-      <a class="btn-action" href="${s.ugUrl}" target="_blank" rel="noopener">🎸 View Full Chords on Ultimate Guitar</a>
-    </div>
-  `).join("") || `<div class="card"><p>No matching songs found.</p></div>`;
-}
-
-document.getElementById("btn-mode-bible").addEventListener("click", () => {
-  document.getElementById("btn-mode-bible").classList.add("active");
-  document.getElementById("btn-mode-songs").classList.remove("active");
-  document.getElementById("bible-pane").style.display = "block";
-  document.getElementById("songs-pane").style.display = "none";
-});
-
-document.getElementById("btn-mode-songs").addEventListener("click", () => {
-  document.getElementById("btn-mode-songs").classList.add("active");
-  document.getElementById("btn-mode-bible").classList.remove("active");
-  document.getElementById("songs-pane").style.display = "block";
-  document.getElementById("bible-pane").style.display = "none";
-  renderSongs();
-});
-
-document.getElementById("btn-toggle-chords").addEventListener("click", (e) => {
-  hideChords = !hideChords;
-  e.target.textContent = hideChords ? "🎸 Show Chords" : "🎸 Hide Chords";
-  renderSongs();
-});
-
-document.querySelectorAll("#song-filters .pill[data-lang]").forEach(btn => {
-  btn.addEventListener("click", () => {
-    document.querySelectorAll("#song-filters .pill[data-lang]").forEach(b => b.classList.remove("active"));
-    btn.classList.add("active");
-    songLangFilter = btn.dataset.lang;
-    renderSongs();
-  });
-});
-
-document.getElementById("song-search").addEventListener("input", renderSongs);
-document.getElementById("clear-song-search").addEventListener("click", () => {
-  document.getElementById("song-search").value = "";
-  renderSongs();
-});
-
-// Initialize App
-(async function init() {
-  const [announcements, schedule, ministries, giving] = await Promise.all([
-    fetchSheetOrFallback("announcements"),
-    fetchSheetOrFallback("schedule"),
-    fetchSheetOrFallback("ministries"),
-    fetchSheetOrFallback("giving")
+  reader.innerHTML = `<p>Loading ${bookName} ${chapter} (English & Tagalog)...</p>`;
+  const [enVerses, tlVerses] = await Promise.all([
+    fetchBibleVerses(bookName, bookNum, chapter, "en"),
+    fetchBibleVerses(bookName, bookNum, chapter, "tl")
   ]);
 
-  renderAnnouncements(announcements);
-  scheduleData = schedule;
-  renderCalendar();
-  renderScheduleList();
-  ministriesData = ministries;
-  renderMinistries();
-  renderGiving(giving);
-  loadChapter("John", 3);
-
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  if (enVerses.length === 0 && tlVerses.length === 0) {
+    reader.innerHTML = `<p>Unable to load chapter right now. Check your internet connection and tap Read again.</p>`;
+    return;
   }
-})();
+
+  const maxLen = Math.max(enVerses.length, tlVerses.length);
+  const merged = [];
+  for (let i = 0; i < maxLen; i++) {
+    const vNum = (enVerses[i] && enVerses[i].verse) || (tlVerses[i] && tlVerses[i].verse) || (i + 1);
+    const enObj = enVerses.find(v => v.verse === vNum) || enVerses[i];
+    const tlObj = tlVerses.find(v => v.verse === vNum) || tlVerses[i];
+    merged.push({
+      verse: vNum,
+      en: enObj ? enObj.text : "",
+      tl: tlObj ? tlObj.text : ""
+    });
+  }
+
+  localStorage.setItem(cacheKey, JSON.stringify(merged));
+  renderBibleVerses(bookName, chapter, merged);
+}
+
+function renderBibleVerses(bookName, chapter, verses) {
+  const reader = document.getElementById("bible-reader");
+  reader.innerHTML = `<h3 style="margin-bottom:10px;">${bookName} ${chapter}</h3>` +
+    verses.map(v => `<div class="verse-pair">
+      <div class="verse-num">Verse ${v.verse}</div>
+      ${v.en ? `<div class="verse-en">${v.en}</div>` : ""}
+      ${v.tl ? `<div class="verse-tl">${v.tl}</div>` : ""}
+    </div>`).join("");
+}
+
+function switchTab(tabId, btn) {
+  document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+  document.querySelectorAll("nav button").forEach(b => b.classList.remove("active"));
+  document.getElementById("tab-" + tabId).classList.add("active");
+  btn.classList.add("active");
+  window.scrollTo(0, 0);
+}
+
+function switchWordSub(sub) {
+  document.getElementById("sub-bible-btn").classList.toggle("active", sub === "bible");
+  document.getElementById("sub-song-btn").classList.toggle("active", sub === "songs");
+  document.getElementById("word-bible").style.display = sub === "bible" ? "block" : "none";
+  document.getElementById("word-songs").style.display = sub === "songs" ? "block" : "none";
+}
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+
+initBibleSelectors();
+initData();
 </script>
 </body>
 </html>
