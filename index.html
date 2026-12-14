@@ -597,7 +597,8 @@ function parseCSV(text) {
     else if (ch === '"') { inQuotes = !inQuotes; }
     else if (ch === ',' && !inQuotes) { row.push(cell.trim()); cell = ''; }
     else if ((ch === '
-' || ch === '') && !inQuotes) {
+' || ch === '
+') && !inQuotes) {
       if (cell || row.length) { row.push(cell.trim()); rows.push(row); }
       row = []; cell = '';
     } else { cell += ch; }
