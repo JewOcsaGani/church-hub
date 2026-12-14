@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0f294a">
+<title>Jesus Saves Baptist Church</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./logo.png.jpg">
+<style>
+:root{--nv:#0f294a;--nl:#173b69;--sk:#0284c7;--ic:#e0f2fe;--gd:#c89d54;--bg:#f4f7fb;--tx:#0f172a;--mt:#475569;--bd:#cbd5e1}
+*{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+body{background:var(--bg);color:var(--tx);padding-bottom:72px}
+header{background:linear-gradient(135deg,var(--nv),var(--nl));color:#fff;padding:12px 14px;display:flex;align-items:center;gap:11px;border-bottom:3px solid var(--gd);position:sticky;top:0;z-index:20}
+header img{width:46px;height:46px;border-radius:50%;object-fit:cover;border:2px solid var(--gd);background:#fff;flex-shrink:0}
+header h1{font-size:16px;font-weight:800;line-height:1.15}
+header .pl{font-size:10px;color:#bae6fd;font-weight:700;letter-spacing:.4px;text-transform:uppercase;margin:2px 0}
+header .sl{font-size:10.5px;color:#fde68a;font-style:italic;line-height:1.2}
+main{max-width:720px;margin:0 auto;padding:12px}
+.sec{display:none}.sec.act{display:block}
+.card{background:#fff;border-radius:12px;padding:13px;margin-bottom:11px;border:1px solid var(--bd);box-shadow:0 1px 3px rgba(15,41,74,.05)}
+.banner{background:linear-gradient(135deg,var(--nv),var(--nl));color:#fff;border-left:4px solid var(--gd)}
+.banner .lbl{font-size:10px;color:var(--gd);font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.banner h2{font-size:16px;margin:3px 0}
+.banner p{font-size:12.5px;color:var(--ic)}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:11px}
+.btn{background:var(--sk);color:#fff;border:none;border-radius:8px;padding:9px 12px;font-size:12.5px;font-weight:700;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:1}
+.btn.nv{background:var(--nv)}.btn.gd{background:var(--gd);color:var(--nv)}.btn.ot{background:#fff;color:var(--nv);border:1px solid var(--bd)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.chip{padding:5px 11px;border-radius:99px;border:1px solid var(--bd);background:#fff;font-size:12px;font-weight:600;color:var(--nv);cursor:pointer;white-space:nowrap}
+.chip.act{background:var(--nv);color:#fff;border-color:var(--nv)}
+h3.st{font-size:13px;text-transform:uppercase;letter-spacing:.5px;color:var(--nv);margin:10px 0 7px;border-left:3px solid var(--gd);padding-left:7px}
+.tag{display:inline-block;background:var(--ic);color:var(--nv);font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:6px;margin-bottom:4px}
+.ttl{font-size:15px;font-weight:700;color:var(--nv);margin-bottom:3px}
+.sub{font-size:12.5px;color:var(--mt);line-height:1.4}
+.cal-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;font-weight:700;color:var(--nv)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center;font-size:12px}
+.cal-d{padding:7px 2px;border-radius:7px;cursor:pointer;position:relative}
+.cal-d.ev{background:var(--ic);font-weight:800;color:var(--nv)}
+.cal-d.ev::after{content:'';width:5px;height:5px;background:var(--gd);border-radius:50%;position:absolute;bottom:2px;left:50%;transform:translateX(-50%)}
+.cal-d.sel{background:var(--nv);color:#fff}
+input,select{width:100%;padding:8px 10px;border:1px solid var(--bd);border-radius:8px;font-size:13px;background:#fff}
+.verse{padding:8px 0;border-bottom:1px solid #e2e8f0}
+.v-num{font-weight:800;color:var(--sk);font-size:12px;margin-right:4px}
+.v-en{font-size:14px;line-height:1.45;margin-bottom:3px}
+.v-tl{font-size:13.5px;color:var(--mt);font-style:italic;line-height:1.4}
+.v-orig{font-size:15px;color:var(--nv);margin-top:4px;line-height:1.6}
+.w-tok{cursor:pointer;padding:0 2px;border-radius:3px}.w-tok:hover{background:var(--ic)}
+.bk{display:flex;gap:10px}
+.bk img{width:54px;height:76px;object-fit:cover;border-radius:6px;background:var(--ic);flex-shrink:0}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--bd);display:grid;grid-template-columns:repeat(6,1fr);z-index:30;padding:4px 0}
+nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:2px;color:var(--mt);font-size:10px;font-weight:600;padding:4px 0;cursor:pointer}
+nav button.act{color:var(--nv)}
+nav svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2}
+.modal{position:fixed;inset:0;background:rgba(15,41,74,.65);display:none;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:14px;padding:16px;max-width:440px;width:100%;border-top:4px solid var(--gd)}
+</style>
+</head>
+<body>
+<header>
+  <img src="./logo.png.jpg" alt="JSBC">
+  <div>
+    <h1>Jesus Saves Baptist Church</h1>
+    <div class="pl">Establishing &bull; Entrusting &bull; Expanding</div>
+    <div class="sl">"Going Back to The Way of Christ &amp; of His 1st Century Church"</div>
+  </div>
+</header>
+
+<main>
+  <!-- 1. HOME -->
+  <section id="t-home" class="sec act">
+    <div class="card banner" id="theme-box">
+      <div class="lbl">Monthly Theme</div>
+      <h2 id="m-title">Our Faith's Response: Taking God Seriously</h2>
+      <p id="m-sub">Walking faithfully in Christ's Word and 1st Century pattern.</p>
+    </div>
+    <div class="row">
+      <button class="btn gd" onclick="openVotd()">Verse of the Day</button>
+      <button class="btn nv" onclick="go('connect')">Prayer &amp; Connect</button>
+    </div>
+    <h3 class="st">Church Announcements</h3>
+    <div id="ann-list"></div>
+  </section>
+
+  <!-- 2. SCHEDULE -->
+  <section id="t-sched" class="sec">
+    <div class="card">
+      <div class="cal-hd">
+        <button class="chip" onclick="chMon(-1)">&lsaquo; Prev</button>
+        <span id="cal-lbl"></span>
+        <div>
+          <button class="chip" onclick="selDate=''">All</button>
+          <button class="chip" onclick="chMon(1)">Next &rsaquo;</button>
+        </div>
+      </div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </div>
+    <h3 class="st" id="sched-hd">Upcoming Gatherings</h3>
+    <div id="sched-list"></div>
+  </section>
+
+  <!-- 3. MINISTRIES -->
+  <section id="t-min" class="sec">
+    <div class="chips" id="min-chips">
+      <button class="chip act" onclick="filtMin('All',this)">All</button>
+      <button class="chip" onclick="filtMin('Establishing',this)">Establishing</button>
+      <button class="chip" onclick="filtMin('Entrusting',this)">Entrusting</button>
+      <button class="chip" onclick="filtMin('Expanding',this)">Expanding</button>
+    </div>
+    <div id="min-list"></div>
+  </section>
+
+  <!-- 4. WORD & SONG -->
+  <section id="t-word" class="sec">
+    <div class="chips">
+      <button class="chip act" id="ws-b1" onclick="wsTab(1)">Parallel Bible</button>
+      <button class="chip" id="ws-b2" onclick="wsTab(2)">Song Lineup &amp; Chords</button>
+    </div>
+    <div id="ws-bible">
+      <div class="card">
+        <div class="row">
+          <select id="b-bk" onchange="loadCh()"></select>
+          <select id="b-ch" style="max-width:84px" onchange="loadCh()"></select>
+        </div>
+        <div class="row" style="margin-bottom:0">
+          <button class="chip" id="orig-btn" onclick="togOrig()">Original: OFF (WLC / SBLGNT)</button>
+          <button class="chip" onclick="saveBook()">Save Book Offline</button>
+        </div>
+      </div>
+      <div class="card" id="bible-out">Loading Scripture...</div>
+    </div>
+    <div id="ws-song" style="display:none">
+      <div class="card">
+        <input id="song-q" placeholder="Search hymn or praise song for chords/lyrics..." oninput="renderSongs()">
+      </div>
+      <h3 class="st">Weekly Song Lineup</h3>
+      <div id="song-list"></div>
+    </div>
+  </section>
+
+  <!-- 5. LIBRARY -->
+  <section id="t-lib" class="sec">
+    <div class="card">
+      <div class="ttl">Open Library Quick Search</div>
+      <div class="row" style="margin-top:6px;margin-bottom:0">
+        <input id="ol-q" placeholder="Search title or author...">
+        <button class="btn nv" style="flex:0 0 auto" onclick="searchOL()">Search</button>
+      </div>
+      <div id="ol-res" style="margin-top:8px"></div>
+    </div>
+    <div class="chips" id="lib-chips">
+      <button class="chip act" onclick="filtLib('All',this)">All</button>
+      <button class="chip" onclick="filtLib('Spirit',this)">Spirit</button>
+      <button class="chip" onclick="filtLib('Soul',this)">Soul</button>
+      <button class="chip" onclick="filtLib('Body',this)">Body</button>
+    </div>
+    <div id="lib-list"></div>
+  </section>
+
+  <!-- 6. CONNECT & GIVE -->
+  <section id="t-connect" class="sec">
+    <h3 class="st">Connect &amp; Serve</h3>
+    <div class="card">
+      <div class="row" style="flex-direction:column;margin-bottom:0">
+        <a class="btn nv" href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank" rel="noopener">Submit a Prayer Request</a>
+        <a class="btn" href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank" rel="noopener">Visitor Connect Card</a>
+        <a class="btn gd" href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank" rel="noopener">Ministries &amp; Spiritual Gifts Profile</a>
+      </div>
+    </div>
+    <h3 class="st">Tithes &amp; Offerings</h3>
+    <div id="give-list"></div>
+  </section>
+</main>
+
+<div class="modal" id="modal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="mbox">
+    <div class="tag" id="m-tag">Verse of the Day</div>
+    <div class="ttl" id="m-hd" style="margin-top:4px"></div>
+    <p class="sub" id="m-bd" style="margin:8px 0 12px;color:var(--tx)"></p>
+    <button class="btn nv" onclick="document.getElementById('modal').classList.remove('open')">Close</button>
+  </div>
+</div>
+
+<nav>
+  <button class="act" data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</button>
+  <button data-t="sched" onclick="go('sched')"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Schedule</button>
+  <button data-t="min" onclick="go('min')"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg>Ministries</button>
+  <button data-t="word" onclick="go('word')"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>Word</button>
+  <button data-t="lib" onclick="go('lib')"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Library</button>
+  <button data-t="connect" onclick="go('connect')"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>Connect</button>
+</nav>
+
+<script>
+const URLS = {
+  ann: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=0&single=true&output=csv',
+  sched: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1345719079&single=true&output=csv',
+  min: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1329215102&single=true&output=csv',
+  give: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1822510377&single=true&output=csv',
+  books: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=1758656720&single=true&output=csv'
+};
+
+const DB = {
+  ann: JSON.parse(localStorage.getItem('jsbc_ann') || '[]'),
+  sched: JSON.parse(localStorage.getItem('jsbc_sched') || '[]'),
+  min: JSON.parse(localStorage.getItem('jsbc_min') || '[]'),
+  give: JSON.parse(localStorage.getItem('jsbc_give') || '[]'),
+  books: JSON.parse(localStorage.getItem('jsbc_books') || '[]')
+};
+
+let votdList = [{Details:'"For God so loved the world, that he gave his one and only Son..." - John 3:16'}];
+let songRaw = '';
+let curDate = new Date(), selDate = '', minFilt = 'All', libFilt = 'All', showOrig = false;
+
+function parseCSV(t) {
+  const rows = []; let r = [], c = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i], nx = t[i+1];
+    if (ch === '"' && q && nx === '"') { c += '"'; i++; }
+    else if (ch === '"') q = !q;
+    else if (ch === ',' && !q) { r.push(c.trim()); c = ''; }
+    else if ((ch === '\n' || ch === '\r') && !q) {
+      if (ch === '\r' && nx === '\n') i++;
+      r.push(c.trim()); if (r.some(Boolean)) rows.push(r); r = []; c = '';
+    } else c += ch;
+  }
+  if (c || r.length) { r.push(c.trim()); if (r.some(Boolean)) rows.push(r); }
+  const hd = rows.shift() || [];
+  return rows.map(row => Object.fromEntries(hd.map((h, i) => [h.trim(), row[i] || ''])));
+}
+
+async function fetchTimed(url) {
+  const ctrl = new AbortController();
+  const id = setTimeout(() => ctrl.abort(), 5000);
+  try {
+    const res = await fetch(url, { signal: ctrl.signal });
+    clearTimeout(id);
+    return await res.text();
+  } catch (e) { clearTimeout(id); throw e; }
+}
+
+function go(t) {
+  document.querySelectorAll('.sec').forEach(s => s.classList.remove('act'));
+  document.getElementById('t-' + t).classList.add('act');
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('act', b.dataset.t === t));
+}
+
+function renderAnn() {
+  const regs = [];
+  votdList = [];
+  DB.ann.forEach(r => {
+    const ttl = r.Title || '';
+    if (!r.Date && ttl.toLowerCase().startsWith('monthly theme:')) {
+      document.getElementById('m-title').textContent = ttl.replace(/^monthly theme:\s*/i, '').replace(/^"|"$/g, '');
+      if (r.Details) document.getElementById('m-sub').textContent = r.Details;
+    } else if (ttl.toLowerCase().includes('verse of the day') || ttl.toUpperCase() === 'VOTD') {
+      if (r.Details) votdList.push(r);
+    } else if (ttl.toLowerCase() === 'song lineup') {
+      songRaw = r.Details || '';
+    } else if (ttl || r.Details) {
+      regs.push(r);
+    }
+  });
+  if (!votdList.length) votdList.push({Details:'"Jesus Christ is the same yesterday, today, and forever." — Hebrews 13:8'});
+  document.getElementById('ann-list').innerHTML = regs.length
+    ? regs.map(a => `<div class="card">${a.Date?`<div class="tag">${a.Date}</div>`:''}<div class="ttl">${a.Title}</div><div class="sub">${a.Details}</div></div>`).join('')
+    : '<div class="card sub">Syncing church updates...</div>';
+  renderSongs();
+}
+
+function openVotd() {
+  const v = votdList[new Date().getDate() % votdList.length];
+  document.getElementById('m-tag').textContent = 'Verse of the Day';
+  document.getElementById('m-hd').textContent = 'Daily Scripture';
+  document.getElementById('m-bd').textContent = v.Details;
+  document.getElementById('modal').classList.add('open');
+}
+
+function renderCal() {
+  const y = curDate.getFullYear(), m = curDate.getMonth();
+  document.getElementById('cal-lbl').textContent = curDate.toLocaleString('en', { month: 'long', year: 'numeric' });
+  const evDates = new Set(DB.sched.map(s => s.Date));
+  const first = new Date(y, m, 1).getDay(), days = new Date(y, m + 1, 0).getDate();
+  let html = ['Su','Mo','Tu','We','Th','Fr','Sa'].map(d => `<div style="font-weight:700;color:var(--mt)">${d}</div>`).join('');
+  for (let i = 0; i < first; i++) html += '<div></div>';
+  for (let d = 1; d <= days; d++) {
+    const mm = String(m + 1).padStart(2, '0'), dd = String(d).padStart(2, '0');
+    const key = `${mm}-${dd}-${y}`;
+    const cls = `cal-d ${evDates.has(key)?'ev':''} ${selDate===key?'sel':''}`;
+    html += `<div class="${cls}" onclick="pickDate('${key}')">${d}</div>`;
+  }
+  document.getElementById('cal-grid').innerHTML = html;
+  const list = selDate ? DB.sched.filter(s => s.Date === selDate) : DB.sched;
+  document.getElementById('sched-hd').textContent = selDate ? `Events on ${selDate}` : 'All Scheduled Gatherings';
+  document.getElementById('sched-list').innerHTML = list.length
+    ? list.map(s => `<div class="card"><div class="tag">${s.Date} ${s.Time?'&bull; '+s.Time:''}</div><div class="ttl">${s.Event}</div><div class="sub">${[s.Venue,s.Location].filter(Boolean).join(' &bull; ')}</div>${s.Topic?`<div class="sub" style="margin-top:4px"><b>Topic:</b> ${s.Topic} ${s.Verse?`(${s.Verse})`:''}</div>`:''}${s.Preacher?`<div class="sub"><b>Preacher:</b> ${s.Preacher}</div>`:''}</div>`).join('')
+    : '<div class="card sub">No events listed for this selection.</div>';
+}
+function chMon(d) { curDate.setMonth(curDate.getMonth() + d); renderCal(); }
+function pickDate(k) { selDate = selDate === k ? '' : k; renderCal(); }
+
+function filtMin(f, el) {
+  minFilt = f;
+  document.querySelectorAll('#min-chips .chip').forEach(c => c.classList.remove('act'));
+  el.classList.add('act');
+  renderMin();
+}
+function renderMin() {
+  const list = minFilt === 'All' ? DB.min : DB.min.filter(m => (m.Movement || '').toLowerCase().includes(minFilt.toLowerCase()));
+  document.getElementById('min-list').innerHTML = list.length
+    ? list.map(m => `<div class="card"><div class="tag">${m.Movement || 'Ministry'}</div><div class="ttl">${m.Ministry}</div><div class="sub">${m.Description}</div><div class="sub" style="margin-top:5px"><b>Leader:</b> ${m.Leader || 'TBA'} ${m.Contact?`&bull; ${m.Contact}`:''}</div></div>`).join('')
+    : '<div class="card sub">No ministries found.</div>';
+}
+
+function wsTab(n) {
+  document.getElementById('ws-bible').style.display = n === 1 ? 'block' : 'none';
+  document.getElementById('ws-song').style.display = n === 2 ? 'block' : 'none';
+  document.getElementById('ws-b1').classList.toggle('act', n === 1);
+  document.getElementById('ws-b2').classList.toggle('act', n === 2);
+}
+
+function renderSongs() {
+  const q = (document.getElementById('song-q')?.value || '').trim();
+  const parts = songRaw ? songRaw.split(/\n|\||;/).map(s => s.trim()).filter(Boolean) : [];
+  let html = '';
+  if (q) {
+    const ug = `https://www.ultimate-guitar.com/search.php?search_type=title&value=${encodeURIComponent(q)}`;
+    html += `<div class="card"><div class="ttl">Search: "${q}"</div><a class="btn gd" style="margin-top:6px" href="${ug}" target="_blank" rel="noopener">Open Chords &amp; Lyrics on Ultimate Guitar</a></div>`;
+  }
+  html += parts.length ? parts.map(line => {
+    const clean = line.replace(/^[A-Z]{2,4}:\s*/i, '');
+    const ug = `https://www.ultimate-guitar.com/search.php?search_type=title&value=${encodeURIComponent(clean)}`;
+    return `<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><div class="sub" style="color:var(--tx);font-weight:600">${line}</div><a class="chip act" style="text-decoration:none" href="${ug}" target="_blank" rel="noopener">Chords</a></div>`;
+  }).join('') : '<div class="card sub">No weekly song lineup posted yet.</div>';
+  document.getElementById('song-list').innerHTML = html;
+}
+
+const BOOKS = [["Genesis",50],["Exodus",40],["Leviticus",27],["Numbers",36],["Deuteronomy",34],["Joshua",24],["Judges",21],["Ruth",4],["1 Samuel",31],["2 Samuel",24],["1 Kings",22],["2 Kings",25],["1 Chronicles",29],["2 Chronicles",36],["Ezra",10],["Nehemiah",13],["Esther",10],["Job",42],["Psalms",150],["Proverbs",31],["Ecclesiastes",12],["Song of Solomon",8],["Isaiah",66],["Jeremiah",52],["Lamentations",5],["Ezekiel",48],["Daniel",12],["Hosea",14],["Joel",3],["Amos",9],["Obadiah",1],["Jonah",4],["Micah",7],["Nahum",3],["Habakkuk",3],["Zephaniah",3],["Haggai",2],["Zechariah",14],["Malachi",4],["Matthew",28],["Mark",16],["Luke",24],["John",21],["Acts",28],["Romans",16],["1 Corinthians",16],["2 Corinthians",13],["Galatians",6],["Ephesians",6],["Philippians",4],["Colossians",4],["1 Thessalonians",5],["2 Thessalonians",3],["1 Timothy",6],["2 Timothy",4],["Titus",3],["Philemon",1],["Hebrews",13],["James",5],["1 Peter",5],["2 Peter",3],["1 John",5],["2 John",1],["3 John",1],["Jude",1],["Revelation",22]];
+const bSel = document.getElementById('b-bk'), cSel = document.getElementById('b-ch');
+BOOKS.forEach((b, i) => bSel.add(new Option(b[0], i)));
+bSel.value = 42;
+function fillCh() {
+  const max = BOOKS[bSel.value][1], cur = cSel.value || 1;
+  cSel.innerHTML = '';
+  for (let i = 1; i <= max; i++) cSel.add(new Option('Ch ' + i, i));
+  cSel.value = cur <= max ? cur : 1;
+}
+bSel.addEventListener('change', fillCh); fillCh();
+
+function togOrig() {
+  showOrig = !showOrig;
+  document.getElementById('orig-btn').textContent = `Original: ${showOrig ? 'ON (WLC / SBLGNT)' : 'OFF (WLC / SBLGNT)'}`;
+  document.getElementById('orig-btn').classList.toggle('act', showOrig);
+  loadCh();
+}
+
+async function fetchChapData(bIdx, ch) {
+  const bk = BOOKS[bIdx][0], bNum = Number(bIdx) + 1;
+  const key = `jsbc_b_${bNum}_${ch}`;
+  const cached = localStorage.getItem(key);
+  if (cached) return JSON.parse(cached);
+  const [enRes, tlRes] = await Promise.all([
+    fetch(`https://bible-api.com/${encodeURIComponent(bk + ' ' + ch)}?translation=web`).then(r => r.json()),
+    fetch(`https://bolls.life/get-text/ADB/${bNum}/${ch}/`).then(r => r.json()).catch(() => [])
+  ]);
+  let orig = [];
+  if (showOrig) {
+    const tr = bNum <= 39 ? 'WLC' : 'SBLGNT';
+    orig = await fetch(`https://bolls.life/get-text/${tr}/${bNum}/${ch}/`).then(r => r.json()).catch(() => []);
+  }
+  const data = { en: enRes.verses || [], tl: tlRes || [], orig };
+  try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+  return data;
+}
+
+async function loadCh() {
+  const out = document.getElementById('bible-out');
+  out.textContent = 'Loading chapter...';
+  try {
+    const bIdx = bSel.value, ch = cSel.value, bNum = Number(bIdx) + 1;
+    if (showOrig) localStorage.removeItem(`jsbc_b_${bNum}_${ch}`);
+    const data = await fetchChapData(bIdx, ch);
+    out.innerHTML = data.en.map((v, i) => {
+      const tlTxt = (data.tl[i]?.text || '').replace(/<[^>]+>/g, '');
+      const oTxt = (data.orig[i]?.text || '').replace(/<[^>]+>/g, '');
+      const oHtml = showOrig && oTxt ? `<div class="v-orig" dir="${bNum<=39?'rtl':'ltr'}">${oTxt.split(/\s+/).map(w => `<span class="w-tok" onclick="lex('${w.replace(/'/g,'')}',${bNum<=39})">${w}</span>`).join(' ')}</div>` : '';
+      return `<div class="verse"><div class="v-en"><span class="v-num">${v.verse}</span>${v.text}</div>${tlTxt?`<div class="v-tl">${tlTxt}</div>`:''}${oHtml}</div>`;
+    }).join('') || 'Chapter unavailable offline.';
+  } catch (e) { out.textContent = 'Offline: Connect once or save book offline.'; }
+}
+
+async function saveBook() {
+  const bIdx = bSel.value, max = BOOKS[bIdx][1], btn = event.target;
+  btn.textContent = 'Saving...';
+  for (let c = 1; c <= max; c++) await fetchChapData(bIdx, c).catch(() => {});
+  btn.textContent = 'Saved Offline!';
+  setTimeout(() => btn.textContent = 'Save Book Offline', 2000);
+}
+
+function lex(word, isHeb) {
+  const clean = word.replace(/[.,;:!?()[\]"'׃־]/g, '');
+  const lang = isHeb ? 'Hebrew (WLC)' : 'Greek (SBLGNT)';
+  document.getElementById('m-tag').textContent = lang + ' Lexicon';
+  document.getElementById('m-hd').textContent = clean;
+  document.getElementById('m-bd').innerHTML = `Original ${lang} text token.<br><br><a class="btn nv" href="https://www.blueletterbible.org/search/search.cfm?Criteria=${encodeURIComponent(clean)}" target="_blank" rel="noopener">Open Strong's &amp; Morphology</a>`;
+  document.getElementById('modal').classList.add('open');
+}
+
+function filtLib(f, el) {
+  libFilt = f;
+  document.querySelectorAll('#lib-chips .chip').forEach(c => c.classList.remove('act'));
+  el.classList.add('act');
+  renderLib();
+}
+function renderLib() {
+  const list = libFilt === 'All' ? DB.books : DB.books.filter(b => (b.Category || '').toLowerCase().includes(libFilt.toLowerCase()));
+  document.getElementById('lib-list').innerHTML = list.length
+    ? list.map(b => `<div class="card bk">${b.Cover_URL?`<img src="${b.Cover_URL}" alt="">`:''}<div><div class="tag">${b.Category||'Resource'}</div><div class="ttl">${b.Title}</div><div class="sub"><b>${b.Author}</b> &bull; ${b.Summary}</div>${b.Read_URL?`<a class="chip act" style="display:inline-block;margin-top:6px;text-decoration:none" href="${b.Read_URL}" target="_blank" rel="noopener">Read</a>`:''}</div></div>`).join('')
+    : '<div class="card sub">No books listed in this category.</div>';
+}
+
+async function searchOL() {
+  const q = document.getElementById('ol-q').value.trim(), box = document.getElementById('ol-res');
+  if (!q) return;
+  box.innerHTML = '<div class="sub">Searching Open Library...</div>';
+  try {
+    const res = await fetch(`https://openlibrary.org/search.json?q=${encodeURIComponent(q)}&limit=5`).then(r => r.json());
+    box.innerHTML = (res.docs || []).map(d => {
+      const ttl = (d.title || '').replace(/	/g, ' '), auth = ((d.author_name || ['Unknown'])[0]).replace(/	/g, ' ');
+      const cov = d.cover_i ? `https://covers.openlibrary.org/b/id/${d.cover_i}-M.jpg` : '';
+      const url = d.key ? `https://openlibrary.org${d.key}` : '';
+      const row = `Spirit	${ttl}	${auth}	Recommended Christian reading	${cov}	${url}`;
+      return `<div style="padding:8px 0;border-top:1px solid var(--bd)"><div class="ttl" style="font-size:13.5px">${ttl}</div><div class="sub">${auth}</div><button class="chip act" style="margin-top:5px" onclick='copyRow(${JSON.stringify(row)},this)'>Copy Row for Sheet</button></div>`;
+    }).join('') || '<div class="sub">No results found.</div>';
+  } catch (e) { box.innerHTML = '<div class="sub">Search requires internet connection.</div>'; }
+}
+function copyRow(txt, btn) {
+  navigator.clipboard.writeText(txt);
+  btn.textContent = 'Copied!';
+  setTimeout(() => btn.textContent = 'Copy Row for Sheet', 1800);
+}
+
+function renderGive() {
+  document.getElementById('give-list').innerHTML = DB.give.length
+    ? DB.give.map(g => `<div class="card"><div class="tag">${g.Method}</div><div class="ttl">${g.Account_Name}</div><div class="sub" style="font-size:14px;color:var(--tx);font-weight:700">${g.Account_Number}</div>${g.Notes?`<div class="sub" style="margin-top:3px">${g.Notes}</div>`:''}</div>`).join('')
+    : '<div class="card sub">Giving channels syncing...</div>';
+}
+
+function renderAll() { renderAnn(); renderCal(); renderMin(); renderLib(); renderGive(); }
+renderAll();
+loadCh();
+
+Object.entries(URLS).forEach(async ([k, u]) => {
+  try {
+    const csv = await fetchTimed(u);
+    DB[k] = parseCSV(csv);
+    localStorage.setItem('jsbc_' + k, JSON.stringify(DB[k]));
+    renderAll();
+  } catch (e) {}
+});
+
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+</script>
+</body>
+</html>
