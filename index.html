@@ -652,7 +652,7 @@
     }
     out.innerHTML = html + `<div id="gutLive" style="font-size:.84rem;color:var(--muted);">Searching Project Gutenberg...</div>`;
     try {
-      const d = await (await fetch('https://gutendex.com' + '/books/?search=' + enc)).json();
+      const d = await (await fetch('https://gutendex.com' + '/books/?search=' + enc, { signal: AbortSignal.timeout(6000) })).json();
       const bks = (d.results || []).slice(0, 6);
       const gBase = 'https://gutenberg.org';
       document.getElementById('gutLive').innerHTML = bks.length ? bks.map(b => {
@@ -667,7 +667,7 @@
           <a href="${ep}" target="_blank" rel="noopener" class="btn btn-o btn-sm">EPUB</a>
           <button class="btn btn-g btn-sm" onclick='copyTxt(${JSON.stringify(row)},"Row copied!")'>Copy Row</button></div></div></div>`;
       }).join('') : `<div style="font-size:.84rem;color:var(--muted);">No direct Gutenberg match—tap Monergism, Desiring God, Chapel Library, or Archive.org above.</div>`;
-    } catch { document.getElementById('gutLive').innerHTML = ''; }
+       } catch { document.getElementById('gutLive').innerHTML = `<div style="font-size:.84rem;color:var(--muted);">Gutenberg busy—tap any of the 4 library buttons above.</div>`; }
   }
 
   // Giving
