@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f294a" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://google.com https://*.googleusercontent.com https://bible-api.com https://jsdelivr.net https://gutendex.com https://openlibrary.org;" />
   <title>Jesus Saves Baptist Church | Hub</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./logo.png.jpg" />
@@ -59,7 +60,7 @@
     .s-verse .s-tag { background: var(--sky); color: #fff; }
     .s-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
     .s-chip { font-size: .82rem; font-weight: 700; padding: 5px 10px; border-radius: 7px; }
-    .s-venue { background: #ecfdf5; color: #065f46; border: 1px solid #a7f3d0; }
+    .s-venue { background: var(--ice); color: var(--navy); border: 1px solid #bae6fd; }
     .s-preach { background: var(--gold-s); color: #78350f; border: 1px solid #fde68a; }
     .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 700 .88rem inherit; padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; }
@@ -468,17 +469,22 @@
     const max = (BOOKS.find(([n]) => n === document.getElementById('bBook').value) || ['',1])[1];
     document.getElementById('bChap').innerHTML = Array.from({length:max}, (_,i) => `<option value="${i+1}">Ch. ${i+1}</option>`).join('');
   }
+    let TL_CACHE = null;
   async function getTL(book, ch) {
-    for (const u of [
-      `https://bible-api.com/${encodeURIComponent(book+' '+ch)}?translation=tagalog`,
-      `https://cdn.jsdelivr.net/gh/wldeh/bible-api/bibles/tl-adb/books/${book.toLowerCase().replace(/\s+/g,'')}/chapters/${ch}.json`
-    ]) {
-      try {
-        const r = await fetch(u); if (!r.ok) continue; const d = await r.json();
-        if (d.verses) return d.verses;
-        if (d.data) return d.data.map(v => ({ verse: v.verse, text: v.text }));
-      } catch {}
-    }
+    const idx = BOOKS.findIndex(([n]) => n === book);
+    try {
+      if (!TL_CACHE) {
+        const u = 'https://jsdelivr.net' + 'tl_abtag.json';
+        const r = await fetch(u);
+        if (r.ok) TL_CACHE = await r.json();
+      }
+      const vs = TL_CACHE?.[idx]?.chapters?.[ch - 1];
+      if (Array.isArray(vs) && vs.length) return vs.map((text, i) => ({ verse: i + 1, text }));
+    } catch {}
+    try {
+      const r = await fetch('https://bible-api.com' + encodeURIComponent(book + ' ' + ch) + '?translation=tagalog');
+      if (r.ok) { const d = await r.json(); if (d.verses) return d.verses; }
+    } catch {}
     return [];
   }
   async function loadChap() {
@@ -505,14 +511,16 @@
     document.getElementById('stBlb').href = `https://www.blueletterbible.org/kjv/${code}/${ch}/${v}/`;
     document.getElementById('studyM').classList.add('open');
   }
-  function rVerses(book, ch, en, tl) {
-    document.getElementById('versesList').innerHTML = en.map((v, i) => `
-      <div class="v-card">
+    function rVerses(book, ch, en, tl) {
+    document.getElementById('versesList').innerHTML = en.map(v => {
+      const t = tl.find(x => x.verse === v.verse);
+      return `<div class="v-card">
         <div class="v-top"><span class="v-num">${book} ${ch}:${v.verse}</span>
         <button class="btn btn-o btn-sm" onclick='openStudy(${JSON.stringify(book)},${ch},${v.verse},${JSON.stringify(v.text)})'>Study</button></div>
         <div class="v-en">${v.text}</div>
-        ${tl[i] ? `<div class="v-tl">${tl[i].text}</div>` : ''}
-      </div>`).join('');
+        ${t ? `<div class="v-tl">${t.text}</div>` : ''}
+      </div>`;
+    }).join('');
   }
   async function saveBook() {
     const book = document.getElementById('bBook').value, max = (BOOKS.find(([n]) => n === book) || ['',1])[1];
@@ -623,26 +631,43 @@
     }).join('') : `<div class="card"><div class="c-b">No books in this category.</div></div>`;
     hydrateCovers();
   }
-
-  async function searchGut() {
+    async function searchGut() {
     const q = document.getElementById('gutQ').value.trim(); if (!q) return;
-    const out = document.getElementById('gutRes'); out.innerHTML = `<div style="font-size:.86rem;color:var(--muted);">Searching...</div>`;
+    const ql = q.toLowerCase(), enc = encodeURIComponent(q), out = document.getElementById('gutRes');
+    const hits = S.bk.filter(b => (b.Title + b.Author + b.Summary).toLowerCase().includes(ql));
+    const uMon = 'https://monergism.com' + '/search?keywords=' + enc + '&format=All';
+    const uDg = 'https://desiringgod.org' + '/search/results?q=' + enc;
+    const uCh = 'https://chapellibrary.org' + '/books?search=' + enc;
+    const uAr = 'https://archive.org' + '/details/texts?query=' + enc;
+    let html = `<div style="font-size:.8rem;font-weight:800;color:var(--navy);margin:6px 0;">Search "${q}" Across All Free PDF &amp; eBook Libraries:</div>
+      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+        <a href="${uMon}" target="_blank" rel="noopener" class="btn btn-n btn-sm">Monergism PDFs</a>
+        <a href="${uDg}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Desiring God</a>
+        <a href="${uCh}" target="_blank" rel="noopener" class="btn btn-g btn-sm">Chapel Library</a>
+        <a href="${uAr}" target="_blank" rel="noopener" class="btn btn-o btn-sm">Archive.org PDFs</a>
+      </div>`;
+    if (hits.length) {
+      html += `<div style="font-size:.8rem;font-weight:800;color:var(--sky-d);margin-bottom:6px;">In Church Curated Library (${hits.length}):</div>` +
+        hits.map(b => `<div class="card" style="padding:10px;margin-bottom:7px;"><div class="c-t" style="font-size:.92rem;">${b.Title}</div><div class="bk-auth">${b.Author}</div><a href="${b.Read_URL}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Open Free Book</a></div>`).join('');
+    }
+    out.innerHTML = html + `<div id="gutLive" style="font-size:.84rem;color:var(--muted);">Searching Project Gutenberg...</div>`;
     try {
-      const d = await (await fetch(`https://gutendex.com/books/?search=${encodeURIComponent(q)}`)).json();
+      const d = await (await fetch('https://gutendex.com' + '/books/?search=' + enc)).json();
       const bks = (d.results || []).slice(0, 6);
-      out.innerHTML = bks.length ? bks.map(b => {
+      const gBase = 'https://gutenberg.org';
+      document.getElementById('gutLive').innerHTML = bks.length ? bks.map(b => {
         const auth = b.authors?.[0]?.name || 'Public Domain';
-        const cov = b.formats['image/jpeg'] || `https://www.gutenberg.org/cache/epub/${b.id}/pg${b.id}.cover.medium.jpg`;
-        const rd = b.formats['text/html'] || `https://www.gutenberg.org/ebooks/${b.id}.html.images`;
-        const ep = b.formats['application/epub+zip'] || `https://www.gutenberg.org/ebooks/${b.id}.epub3.images`;
+        const cov = b.formats['image/jpeg'] || `${gBase}/cache/epub/${b.id}/pg${b.id}.cover.medium.jpg`;
+        const rd = b.formats['text/html'] || `${gBase}/ebooks/${b.id}.html.images`;
+        const ep = b.formats['application/epub+zip'] || `${gBase}/ebooks/${b.id}.epub3.images`;
         const row = `Spirit\t${b.title}\t${auth}\tFree public-domain ebook via Project Gutenberg.\t${cov}\t${rd}`;
         return `<div class="card bk-card" style="margin-top:8px;"><img src="${cov}" class="bk-cov" /><div class="bk-info">
           <div class="c-t" style="font-size:.95rem;">${b.title}</div><div class="bk-auth">${auth}</div>
           <div class="bk-act"><a href="${rd}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Read Online</a>
           <a href="${ep}" target="_blank" rel="noopener" class="btn btn-o btn-sm">EPUB</a>
           <button class="btn btn-g btn-sm" onclick='copyTxt(${JSON.stringify(row)},"Row copied!")'>Copy Row</button></div></div></div>`;
-      }).join('') : `<div style="font-size:.86rem;color:var(--muted);">No matches found on Gutenberg. Try Monergism or Desiring God above.</div>`;
-    } catch { out.innerHTML = `<div style="font-size:.86rem;color:var(--muted);">Search unavailable offline.</div>`; }
+      }).join('') : `<div style="font-size:.84rem;color:var(--muted);">No direct Gutenberg match—tap Monergism, Desiring God, Chapel Library, or Archive.org above.</div>`;
+    } catch { document.getElementById('gutLive').innerHTML = ''; }
   }
 
   // Giving
