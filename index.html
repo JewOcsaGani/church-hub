@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f294a" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://google.com https://*.googleusercontent.com https://bible-api.com https://jsdelivr.net https://gutendex.com https://openlibrary.org;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://bible-api.com https://cdn.jsdelivr.net https://gutendex.com https://openlibrary.org;" />
   <title>Jesus Saves Baptist Church | Hub</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./logo.png.jpg" />
@@ -474,7 +474,7 @@
     const idx = BOOKS.findIndex(([n]) => n === book);
     try {
       if (!TL_CACHE) {
-        const u = 'https://jsdelivr.net' + 'tl_abtag.json';
+        const u = 'https://cdn.' + 'jsdelivr.net/gh/thiagobodruk/' + 'bible@master/json/tl_abtag.json';
         const r = await fetch(u);
         if (r.ok) TL_CACHE = await r.json();
       }
@@ -482,7 +482,7 @@
       if (Array.isArray(vs) && vs.length) return vs.map((text, i) => ({ verse: i + 1, text }));
     } catch {}
     try {
-      const r = await fetch('https://bible-api.com' + encodeURIComponent(book + ' ' + ch) + '?translation=tagalog');
+      const r = await fetch('https://bible-api.com' + '/' + encodeURIComponent(book + ' ' + ch) + '?translation=tagalog');
       if (r.ok) { const d = await r.json(); if (d.verses) return d.verses; }
     } catch {}
     return [];
