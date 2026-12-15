@@ -1,4 +1,4 @@
-const CACHE = 'jsbc-hub-v16';
+const CACHE = 'jsbc-hub-v17';
 const ASSETS = ['./', './index.html', './manifest.json', './logo.png.jpg'];
 
 self.addEventListener('install', e => {
@@ -12,14 +12,9 @@ self.addEventListener('activate', e => {
 });
 
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET') return;
   const u = e.request.url;
-  if (u.includes('docs.google.com') || u.includes('bible-api.com') || u.includes('gutendex.com') || u.includes('jsdelivr.net') || u.includes('openlibrary.org')) return;
-  e.respondWith(
-    fetch(e.request).then(r => {
-      const cl = r.clone();
-      caches.open(CACHE).then(c => c.put(e.request, cl));
-      return r;
-    }).catch(() => caches.match(e.request))
-  );
+  if (u.includes('google.com') || u.includes('bible-api.com') || u.includes('jsdelivr.net') || u.includes('gutendex.com') || u.includes('openlibrary.org')) {
+    return e.respondWith(fetch(e.request));
+  }
+  e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
 });
