@@ -606,8 +606,9 @@ function smartBookLink(b) {
   const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
   const q = encodeURIComponent(clean + ' ' + (b.Author || ''));
   if (!u.startsWith('http')) return null;
-  if (u.includes('gutenberg.org/ebooks/') || u.includes('/authorsspeakers/') || u.includes('crucial-questions-booklets')) {
-    const base = u.includes('ligonier') ? 'https://' + 'www.ligonier' + '.org/search?q=' : 'https://' + 'www.monergism' + '.com/search?keywords=';
+    if (u.includes('gutenberg.org/ebooks/') || u.includes('/authorsspeakers/') || u.includes('crucial-questions-booklets')) {
+    const isSpirit = (b.Category || '').trim().toLowerCase() === 'spirit';
+    const base = u.includes('ligonier') ? 'https://' + 'www.ligonier' + '.org/search?q=' : (isSpirit ? 'https://' + 'www.monergism' + '.com/search?keywords=' : 'https://' + 'archive.org' + '/search?query=');
     return { url: base + encodeURIComponent(clean), label: 'Search Free Copy Online' };
   }
   if (u.endsWith('.pdf')) return { url: u, label: 'Download Free PDF' };
