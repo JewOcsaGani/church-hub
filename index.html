@@ -239,10 +239,10 @@
   <div class="card">
     <div class="c-t">How Can We Pray For &amp; Serve You?</div>
     <p class="c-b" style="margin-bottom:12px;">You are always welcome here—no strings attached. Share a prayer request, let us know you visited, or explore where your spiritual gifts fit in our church family.</p>
-    <div style="display:grid;gap:9px;">
-      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-n">Prayer Request Form</a>
-      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-p">Visitor Connect Card</a>
-      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-g">Ministries &amp; Spiritual Gifts Profile</a>
+        <div style="display:grid;gap:9px;">
+      <a href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank" rel="noopener" class="btn btn-n">Prayer Request Form</a>
+      <a href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank" rel="noopener" class="btn btn-p">Visitor Connect Card</a>
+      <a href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank" rel="noopener" class="btn btn-g">Ministries &amp; Spiritual Gifts Profile</a>
     </div>
   </div>
   <details class="card" style="margin-top:14px;border-style:dashed;">
@@ -596,52 +596,63 @@ applyFont();
     </svg>`;
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
-  async function hydrateCovers() {
-    for (let i = 0; i < S.bk.length; i++) {
-      const b = S.bk[i];
-      const gutMatch = (b.Read_URL || '').match(/gutenberg\.org\/ebooks\/(\d+)/);
-      if (gutMatch) continue;
-      const cacheKey = 'jsbc_cov2_' + (b.Title || i);
-      const saved = localStorage.getItem(cacheKey);
-      const imgEl = document.getElementById('cov-' + i);
-      if (!imgEl) continue;
-      if (saved && saved.startsWith('https://')) { imgEl.src = saved; continue; }
-      const qTitle = (b.Title || '').replace(/\(.*?\)/g, '').trim();
-      const qAuthor = (b.Author || '').trim();
-      try {
-        const res = await fetch(`https://openlibrary.org/search.json?title=${encodeURIComponent(qTitle)}&author=${encodeURIComponent(qAuthor)}&limit=1`);
-        const data = await res.json();
-        const coverId = data.docs?.[0]?.cover_i;
-        if (coverId) {
-          const realUrl = `https://covers.openlibrary.org/b/id/${coverId}-M.jpg`;
-          localStorage.setItem(cacheKey, realUrl);
-          imgEl.src = realUrl;
-        }
-      } catch {}
-    }
+async function hydrateCovers() {
+  if (!localStorage.getItem('jsbc_cov_v4')) {
+    Object.keys(localStorage).filter(k => k.startsWith('jsbc_cov2_')).forEach(k => localStorage.removeItem(k));
+    localStorage.setItem('jsbc_cov_v4', '1');
   }
-  function rBooks() {
-    const f = S.bkF.toLowerCase();
-    const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
-      .filter(b => f === 'all' || (b.Category || '').toLowerCase() === f);
-    document.getElementById('bkCount').textContent = list.length;
-    document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
-      const u = (b.Read_URL || '').trim();
-      const gutMatch = u.match(/gutenberg\.org\/ebooks\/(\d+)/);
-      const fallback = makeSvgCover(b.Title, b.Author);
-      const initialSrc = gutMatch
-        ? `https://www.gutenberg.org/cache/epub/${gutMatch[1]}/pg${gutMatch[1]}.cover.medium.jpg`
-        : (localStorage.getItem('jsbc_cov2_' + (b.Title || b._idx)) || fallback);
-      return `<div class="card bk-card">
-        <img id="cov-${b._idx}" src="${initialSrc}" alt="${b.Title}" class="bk-cov" loading="lazy" onerror="this.src='${fallback}'" />
-        <div class="bk-info">
-          <span class="kicker">${b.Category || 'Book'}</span><div class="c-t">${b.Title || ''}</div><div class="bk-auth">${b.Author || ''}</div>
-          <div class="c-b">${b.Summary || ''}</div>
-          ${u.startsWith('https://') ? `<div class="bk-act"><a href="${u}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Read Free Online / Download</a></div>` : ''}
-        </div></div>`;
-    }).join('') : `<div class="card"><div class="c-b">No books in this category.</div></div>`;
-    hydrateCovers();
+  const norm = s => (s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, '').trim();
+  const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
+    .filter(b => S.bkf.toLowerCase() === 'all' || (b.Category || '').toLowerCase() === S.bkf.toLowerCase());
+  for (const b of list) {
+    if ((b.Read_URL || '').includes('gutenberg.org/ebooks/')) continue;
+    const cacheKey = 'jsbc_cov2_' + (b.Title || b._idx);
+    const cached = localStorage.getItem(cacheKey);
+    const imgEl = document.getElementById('cov-' + b._idx);
+    if (!imgEl || !b.Title) continue;
+    if (cached) { if (cached.startsWith('http')) imgEl.src = cached; continue; }
+    try {
+      const cleanTitle = b.Title.replace(/\(.*?\)/g, '').trim();
+      const q = encodeURIComponent(cleanTitle) + '&author=' + encodeURIComponent(b.Author || '');
+      const res = await fetch('https://openlibrary.org' + '/search.json?title=' + q + '&limit=5');
+      const data = await res.json();
+      const wantT = norm(cleanTitle), wantA = norm(b.Author).split(' ').pop();
+      const hit = (data.docs || []).find(d => {
+        const gotT = norm(d.title), gotA = norm((d.author_name || []).join(' '));
+        return d.cover_i && (gotT === wantT || gotT.startsWith(wantT)) && (!wantA || gotA.includes(wantA));
+      });
+      if (hit) {
+        const realUrl = 'https://openlibrary.org' + '/b/id/' + hit.cover_i + '-M.jpg';
+        localStorage.setItem(cacheKey, realUrl);
+        imgEl.src = realUrl;
+      } else {
+        localStorage.setItem(cacheKey, 'svg');
+      }
+    } catch {}
   }
+}
+function rBooks() {
+  const f = S.bkf.toLowerCase();
+  const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
+    .filter(b => f === 'all' || (b.Category || '').toLowerCase() === f);
+  document.getElementById('bkCount').textContent = list.length;
+  document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
+    const u = (b.Read_URL || '').trim();
+    const gutMatch = u.match(/gutenberg\.org\/ebooks\/(\d+)/);
+    const fallback = makeSvgCover(b.Title, b.Author);
+    const initialSrc = gutMatch
+      ? 'https://gutenberg.org' + '/cache/epub/' + gutMatch[1] + '/pg' + gutMatch[1] + '.cover.medium.jpg'
+      : fallback;
+    return `<div class="card bk-card">
+      <img id="cov-${b._idx}" src="${initialSrc}" alt="${b.Title}" class="bk-cov" loading="lazy" onerror="this.src='${fallback}'" />
+      <div class="bk-info">
+        <span class="kicker">${b.Category || 'Book'}</span><div class="c-t">${b.Title || ''}</div><div class="bk-auth">${b.Author || ''}</div>
+        <div class="c-b">${b.Summary || ''}</div>
+        ${u.startsWith('https://') ? `<div class="bk-act"><a href="${u}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Read Free Online / Download</a></div>` : ''}
+      </div></div>`;
+  }).join('') : `<div class="card"><div class="c-b">No books in this category.</div></div>`;
+  hydrateCovers();
+}
     function liveFilterLib() {
   const q = document.getElementById('gutQ').value.trim().toLowerCase();
   const out = document.getElementById('gutRes');
