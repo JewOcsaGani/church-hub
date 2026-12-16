@@ -604,25 +604,23 @@ function smartBookLink(b) {
   const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
   const q = encodeURIComponent(clean + ' ' + (b.Author || ''));
   if (!u.startsWith('http')) return null;
-  if (u.includes('/authorsspeakers/') || u.includes('crucial-questions-booklets')) {
+  if (u.includes('gutenberg.org/ebooks/') || u.includes('/authorsspeakers/') || u.includes('crucial-questions-booklets')) {
     const base = u.includes('ligonier') ? 'https://' + 'www.ligonier' + '.org/search?q=' : 'https://' + 'www.monergism' + '.com/search?keywords=';
-    return { url: base + encodeURIComponent(clean), label: 'Find Free Book on Site' };
+    return { url: base + encodeURIComponent(clean), label: 'Search Free Copy Online' };
   }
-  return { url: u, label: 'Read Free Online / Download' };
+  if (u.endsWith('.pdf')) return { url: u, label: 'Download Free PDF' };
+  return { url: u, label: 'Open Free eBook Page' };
 }
 function rBooks() {
   const f = (S.bkf || 'all').toLowerCase();
   const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
     .filter(b => f === 'all' || (b.Category || '').toLowerCase() === f);
   document.getElementById('bkCount').textContent = list.length;
-  const gHost = 'https://' + 'www.gutenberg' + '.org/cache/epub/';
   document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
-    const fallback = makeSvgCover(b.Title, b.Author);
-    const gutMatch = (b.Read_URL || '').match(/gutenberg\.org\/ebooks\/(\d+)/);
-    const coverSrc = gutMatch ? gHost + gutMatch.at(1) + '/pg' + gutMatch.at(1) + '.cover.medium.jpg' : fallback;
+    const coverSrc = makeSvgCover(b.Title, b.Author);
     const link = smartBookLink(b);
     return `<div class="card bk-card">
-      <img src="${coverSrc}" alt="${b.Title}" class="bk-cov" loading="lazy" onerror="this.src='${fallback}'" />
+      <img src="${coverSrc}" alt="${b.Title}" class="bk-cov" />
       <div class="bk-info">
         <span class="kicker">${b.Category || 'Book'}</span><div class="c-t">${b.Title || ''}</div><div class="bk-auth">${b.Author || ''}</div>
         <div class="c-b">${b.Summary || ''}</div>
