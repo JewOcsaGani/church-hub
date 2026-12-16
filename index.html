@@ -9,32 +9,33 @@
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./logo.png.jpg" />
   <style>
-    :root {
-      --navy: #0f294a; --navy-l: #173b69; --sky: #0284c7; --sky-d: #0369a1;
-      --ice: #e0f2fe; --gold: #c89d54; --gold-s: #fef9ee; --bg: #f1f5f9;
-      --card: #fff; --text: #0f172a; --muted: #475569; --border: #e2e8f0;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: var(--bg); color: var(--text); line-height: 1.6; font-size: 16px;
-      padding-bottom: 90px; -webkit-font-smoothing: antialiased;
-    }
-    body.lg { font-size: 18px; }
-    header {
-      background: linear-gradient(145deg, var(--navy), var(--navy-l)); color: #fff;
-      padding: 14px 16px 16px; position: sticky; top: 0; z-index: 40;
-      box-shadow: 0 4px 18px rgba(15,41,74,.24); border-bottom: 3px solid var(--gold);
-    }
-    .h-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
-    .logo { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; flex-shrink: 0; }
-    .brand { flex: 1; min-width: 0; }
-    .c-title { font-size: 1.14rem; font-weight: 800; line-height: 1.2; }
-    .pillars { display: block; margin-top: 2px; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
-    .slogan { margin-top: 2px; font-size: .75rem; color: #dbeafe; font-style: italic; line-height: 1.3; }
-    .h-act { display: flex; flex-direction: column; align-items: flex-end; gap: 5px; }
-    .pill { font-size: .68rem; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: rgba(255,255,255,.16); color: #e0f2fe; }
-    .f-btn { font: 800 .72rem inherit; padding: 3px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.35); background: rgba(15,41,74,.5); color: #fff; cursor: pointer; }
+      :root {
+    --navy: #0f294a; --navy-l: #173b69; --sky: #0284c7; --sky-d: #0369a1;
+    --ice: #e0f2fe; --gold: #c89d54; --gold-s: #fef9ec; --bg: #f8fafc;
+    --card: #fff; --text: #0f172a; --muted: #475569; --border: #cbd5e1; --ink: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html { font-size: 16px; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.55; font-size: 1rem;
+    padding-bottom: 5.5rem; -webkit-font-smoothing: antialiased;
+  }
+  header {
+    background: linear-gradient(135deg, var(--navy), var(--navy-l)); color: #fff;
+    padding: 0.85rem 1rem; position: sticky; top: 0; z-index: 40;
+    box-shadow: 0 4px 14px rgba(15,41,74,.24); border-bottom: 3px solid var(--gold);
+  }
+  .h-in { max-width: 720px; margin: 0 auto; display: flex; align-items: center; gap: 11px; }
+  .logo { width: 3.1rem; height: 3.1rem; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); background: #fff; flex-shrink: 0; }
+  .brand { flex: 1; min-width: 0; }
+  .c-title { font-size: 1.12rem; font-weight: 800; line-height: 1.2; }
+  .pillars { display: block; margin-top: 3px; font-size: .7rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); }
+  .slogan { margin-top: 2px; font-size: .75rem; color: #e2e8f0; font-style: italic; line-height: 1.3; }
+  .h-act { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; flex-shrink: 0; }
+  .sync { font-size: .68rem; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(255,255,255,.16); color: #e0f2fe; }
+  .f-btn { min-width: 44px; min-height: 44px; font: 800 .88rem inherit; padding: 0 10px; border-radius: 8px; border: 1.5px solid #93c5fd; background: var(--navy-l); color: #fff; cursor: pointer; }
+  .f-btn:active { background: var(--sky); }
     main { max-width: 720px; margin: 0 auto; padding: 16px 14px 24px; }
     .tab { display: none; }
     .tab.active { display: block; }
@@ -63,18 +64,18 @@
     .s-venue { background: var(--ice); color: var(--navy); border: 1px solid #bae6fd; }
     .s-preach { background: var(--gold-s); color: #78350f; border: 1px solid #fde68a; }
     .q-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; font: 700 .88rem inherit; padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; }
-    .btn:active { transform: scale(.98); }
-    .btn-p { background: var(--sky); color: #fff; }
-    .btn-n { background: var(--navy); color: #fff; }
-    .btn-o { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
-    .btn-g { background: var(--gold-s); color: #855c18; border: 1.5px solid var(--gold); }
-    .btn-sm { padding: 6px 11px; font-size: .8rem; border-radius: 8px; }
-    .chips { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
-    .chips::-webkit-scrollbar { display: none; }
-    .chip { font: 700 .84rem inherit; padding: 7px 15px; border-radius: 999px; border: 1.5px solid var(--border); background: #fff; color: var(--muted); cursor: pointer; white-space: nowrap; }
-    .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .inp, select { width: 100%; font: 600 .94rem inherit; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; color: var(--text); }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; font: 700 .92rem inherit; padding: 10px 14px; border-radius: 10px; border: none; cursor: pointer; text-decoration: none; }
+  .btn:active { transform: scale(.98); }
+  .btn-p { background: var(--sky); color: #fff; }
+  .btn-n { background: var(--navy); color: #fff; }
+  .btn-o { background: #fff; color: var(--navy); border: 1.5px solid var(--border); }
+  .btn-g { background: var(--gold-s); color: #854d0e; border: 1.5px solid var(--gold); }
+  .btn-sm { min-height: 44px; padding: 8px 12px; font-size: .85rem; border-radius: 8px; }
+  .chips { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 12px; scrollbar-width: none; }
+  .chips::-webkit-scrollbar { display: none; }
+  .chip { min-height: 44px; font: 700 .88rem inherit; padding: 8px 14px; border-radius: 99px; border: 1.5px solid var(--border); background: #fff; color: var(--text); cursor: pointer; white-space: nowrap; }
+  .chip.active { background: var(--navy); color: #fff; border-color: var(--navy); box-shadow: 0 2px 6px rgba(15,41,74,.25); }
+  .inp, select { width: 100%; min-height: 46px; font: 600 .96rem inherit; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border); background: #fff; color: var(--text); }
     .cal-h { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
     .cal-m { font-size: 1.04rem; font-weight: 800; color: var(--navy); }
     .cal-g { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; text-align: center; }
@@ -95,11 +96,11 @@
     .bk-info { flex: 1; min-width: 0; }
     .bk-auth { font-size: .84rem; font-weight: 700; color: var(--sky-d); margin-bottom: 4px; }
     .bk-act { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
-    nav.b-nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); z-index: 50; }
-    .n-btn { background: none; border: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 4px 2px; color: var(--muted); font: 700 .68rem inherit; cursor: pointer; }
-    .n-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
-    .n-btn.active { color: var(--navy); }
-    .n-btn.active svg { stroke: var(--sky); }
+      nav { position: fixed; bottom: 0; left: 0; right: 0; background: #fff; border-top: 2px solid var(--border); display: grid; grid-template-columns: repeat(6, 1fr); gap: 2px; padding: 4px 4px calc(4px + env(safe-area-inset-bottom)); z-index: 50; }
+  .n-btn { min-height: 50px; background: none; border: none; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; padding: 4px 2px; color: var(--muted); font: 700 .68rem inherit; cursor: pointer; }
+  .n-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
+  .n-btn.active { background: var(--navy); color: #fff; border-top: 3px solid var(--gold); }
+  .n-btn.active svg { stroke: var(--gold); }
     .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.62); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
     .m-box { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
@@ -117,9 +118,12 @@
       <span class="pillars">Establishing &bull; Entrusting &bull; Expanding</span>
       <div class="slogan">"Going Back to The Way of Christ &amp; of His 1st Century Church"</div>
     </div>
-    <div class="h-act">
-      <span class="pill" id="syncStatus">Syncing...</span>
-      <button class="f-btn" onclick="toggleFont()">A+</button>
+        <div class="h-act">
+      <span class="sync" id="syncStatus">Syncing...</span>
+      <div style="display:flex;gap:5px;" aria-label="Text size controls">
+        <button type="button" class="f-btn" onclick="stepFont(-1)" aria-label="Decrease text size">A-</button>
+        <button type="button" class="f-btn" onclick="stepFont(1)" aria-label="Increase text size">A+</button>
+      </div>
     </div>
   </div>
 </header>
@@ -207,39 +211,44 @@
       <button class="chip" data-f="Soul">Soul</button>
       <button class="chip" data-f="Body">Body</button>
     </div>
-    <div class="card" style="background:var(--gold-s); border-color:#f3d9a4;">
-      <div class="c-t">Find 100% Free Ebooks (Zero Login)</div>
-      <p style="font-size:.84rem; color:var(--muted); margin-bottom:9px;">Search Project Gutenberg directly or jump to free PDF/EPUB libraries (Monergism, Desiring God, Chapel Library).</p>
-      <div style="display:flex; gap:8px; margin-bottom:9px;">
-        <input id="gutQ" class="inp" placeholder="e.g., Spurgeon, Chesterton, Ryle, Sleep..." />
-        <button class="btn btn-n" onclick="searchGut()">Search</button>
-      </div>
-      <div style="display:flex; flex-wrap:wrap; gap:6px;">
-        <button class="btn btn-o btn-sm" onclick="extLib('monergism')">Monergism Free PDFs</button>
-        <button class="btn btn-o btn-sm" onclick="extLib('desiringgod')">Desiring God Books</button>
-        <button class="btn btn-o btn-sm" onclick="extLib('chapel')">Chapel Library</button>
-      </div>
-      <div id="gutRes" style="margin-top:10px;"></div>
+      <div class="card" style="background:var(--gold-s);border-color:#f3d584;">
+    <div class="c-t">Free Public-Domain &amp; Reformed Library (Zero Login)</div>
+    <p style="font-size:.85rem;color:var(--ink);margin-bottom:8px;"><strong>Heads-up:</strong> No single tool can unlock copyrighted modern books. Typing below filters our <strong>Church Curated Library</strong> live and searches <strong>70,000+ free pre-1929 public-domain classics</strong>—plus 100% free Reformed eBooks with zero "Limited Preview" locks.</p>
+    <div style="display:flex;gap:6px;margin-bottom:8px;">
+      <input id="gutQ" class="inp" oninput="liveFilterLib()" placeholder="Type title or author (Spurgeon, Bunyan, Ryle)..." />
+      <button class="btn btn-n" onclick="searchGut()">Search Classics</button>
     </div>
-    <div class="sec-h"><h2 class="sec-t">Church Curated Library</h2><span class="badge" id="bkCount">0</span></div>
-    <div id="bkList"></div>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;">
+      <button class="btn btn-o btn-sm" onclick="extLib('monergism')">Monergism Free eBooks</button>
+      <button class="btn btn-o btn-sm" onclick="extLib('desiringgod')">Desiring God Free Books</button>
+      <button class="btn btn-o btn-sm" onclick="extLib('chapel')">Chapel Library</button>
+      <button class="btn btn-o btn-sm" onclick="extLib('archive')">Archive Public Domain Only</button>
+    </div>
+    <div id="gutRes" style="margin-top:10px;"></div>
+  </div>
   </section>
 
   <!-- CONNECT -->
   <section id="tab-connect" class="tab">
-    <div class="sec-h"><h2 class="sec-t">Connect &amp; Next Steps</h2></div>
-    <div class="card">
-      <div class="c-t">How Can We Serve You?</div>
-      <p class="c-b" style="margin-bottom:12px;">Submit a prayer request, fill out our visitor card, or discover your spiritual gifts.</p>
-      <div style="display:grid; gap:9px;">
-        <a href="https://forms.gle/5mdyiv6ifUaVgC2PA" target="_blank" rel="noopener" class="btn btn-n">Prayer Request Form</a>
-        <a href="https://forms.gle/j7JHgwm3pb3TuDAu9" target="_blank" rel="noopener" class="btn btn-p">Visitor Connect Card</a>
-        <a href="https://forms.gle/rAZqGvnL2b7CFiQW9" target="_blank" rel="noopener" class="btn btn-g">Ministries &amp; Spiritual Gifts Profile</a>
-      </div>
+  <div class="sec-h"><h2 class="sec-t">Prayer &amp; Connect</h2></div>
+  <div class="card">
+    <div class="c-t">How Can We Pray For &amp; Serve You?</div>
+    <p class="c-b" style="margin-bottom:12px;">You are always welcome here—no strings attached. Share a prayer request, let us know you visited, or explore where your spiritual gifts fit in our church family.</p>
+    <div style="display:grid;gap:9px;">
+      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-n">Prayer Request Form</a>
+      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-p">Visitor Connect Card</a>
+      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-g">Ministries &amp; Spiritual Gifts Profile</a>
     </div>
-    <div class="sec-h"><h2 class="sec-t">Tithes &amp; Offerings</h2></div>
+  </div>
+  <details class="card" style="margin-top:14px;border-style:dashed;">
+    <summary style="font-weight:800;color:var(--navy);cursor:pointer;min-height:2.75rem;display:flex;align-items:center;justify-content:space-between;">
+      <span>Tithes &amp; Offerings (Optional Church Giving)</span>
+      <span style="font-size:.82rem;color:var(--sky-d);">Tap to view &#9662;</span>
+    </summary>
+    <p class="c-b" style="margin:10px 0 12px;font-style:italic;color:var(--muted);">"Each one must give as he has decided in his heart, not reluctantly or under compulsion, for God loves a cheerful giver." — 2 Corinthians 9:7</p>
     <div id="givList"></div>
-  </section>
+  </details>
+</section>
 </main>
 
 <nav class="b-nav">
@@ -277,7 +286,6 @@
 </div>
 
 <div class="toast" id="toast"></div>
-
 <script>
   const URLS = {
     ann: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSxmynsBUCNSWe1pE9GQR1xpHChod23w3kGhdE1vNSFD1pwnDwuo8321YPcBl2j2whun9xs2TD0473K/pub?gid=0&single=true&output=csv',
@@ -292,11 +300,17 @@
     votd: { title: 'Hebrews 2:14-15', content: '"Since the children have flesh and blood, he too shared in their humanity so that by his death he might break the power of him who holds the power of death—that is, the devil — and free those who all their lives were held in slavery by their fear of death." Heb. 2:14-15' },
     songs: [], cal: new Date(), selDate: null, minF: 'All', bkF: 'All'
   };
-
-  function toggleFont() {
-    document.body.classList.toggle('lg');
-    document.querySelector('.f-btn').textContent = document.body.classList.contains('lg') ? 'A-' : 'A+';
-  }
+  const FONT_STEPS =;
+let fontIdx = Math.max(0, FONT_STEPS.indexOf(Number(localStorage.getItem('jsbc_font')) || 16));
+function applyFont() {
+  document.documentElement.style.fontSize = FONT_STEPS[fontIdx] + 'px';
+  localStorage.setItem('jsbc_font', FONT_STEPS[fontIdx]);
+}
+function stepFont(dir) {
+  fontIdx = Math.min(FONT_STEPS.length - 1, Math.max(0, fontIdx + dir));
+  applyFont();
+}
+applyFont();
   function toast(m) {
     const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2200);
@@ -309,7 +323,6 @@
     document.querySelector(`.n-btn[data-t="${id}"]`).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
-
   function parseCSV(txt) {
     const rows = []; let r = [], v = '', q = false;
     for (let i = 0; i < txt.length; i++) {
@@ -342,7 +355,6 @@
       return data;
     } catch { clearTimeout(t); return cache(k); }
   }
-
   async function sync() {
     const [ann, sched, min, giv, bk] = await Promise.all(['ann','sched','min','giv','bk'].map(fetchTab));
     Object.assign(S, { ann, sched, min, giv, bk });
@@ -377,7 +389,6 @@
     document.getElementById('votdBody').textContent = S.votd.content;
     document.getElementById('votdM').classList.add('open');
   }
-
   // Schedule
   function normDate(raw) {
     if (!raw) return null;
@@ -427,7 +438,6 @@
         </div>
       </div>`).join('') : `<div class="card"><div class="c-b">No events scheduled for this date.</div></div>`;
   }
-
   // Ministries
   document.getElementById('minChips').onclick = e => {
     if (!e.target.classList.contains('chip')) return;
@@ -444,7 +454,6 @@
         ${(l||c) ? `<div class="s-meta" style="margin-top:9px;">${l?`<span class="s-chip s-venue">Leader: ${l}</span>`:''}${c?`<span class="s-chip s-preach">${c}</span>`:''}</div>` : ''}</div>`;
     }).join('') : `<div class="card"><div class="c-b">No ministries under this pillar.</div></div>`;
   }
-
   // Bible & Songs
   const BOOKS = [
     ['Genesis',50,'gen'],['Exodus',40,'exo'],['Leviticus',27,'lev'],['Numbers',36,'num'],['Deuteronomy',34,'deu'],
@@ -548,7 +557,6 @@
       <div class="card">${s.dt ? `<span class="kicker">${s.dt}</span>` : ''}<div class="c-t">${s.t}</div><div class="c-b">${s.d}</div></div>`).join('')
       : `<div class="card"><div class="c-b">No Song Lineup posted yet.</div></div>`;
   }
-
   // Library — Real Book Cover Hydration + Direct Free Ebook Portals
   document.getElementById('bkChips').onclick = e => {
     if (!e.target.classList.contains('chip')) return;
@@ -557,15 +565,15 @@
   };
 
   function extLib(site) {
-    const q = encodeURIComponent(document.getElementById('gutQ').value.trim());
-    const map = {
-      monergism: q ? `https://www.monergism.com/search?keywords=${q}&format=All` : 'https://www.monergism.com/topics/free-ebooks',
-      desiringgod: q ? `https://www.desiringgod.org/search/results?q=${q}#gsc.tab=0&gsc.q=${q}` : 'https://www.desiringgod.org/books/all',
-      chapel: q ? `https://www.chapellibrary.org/books?search=${q}` : 'https://www.chapellibrary.org/books'
-    };
-    window.open(map[site], '_blank');
-  }
-
+  const q = encodeURIComponent(document.getElementById('gutQ').value.trim());
+  const map = {
+    monergism: q ? `https://monergism.com{q}&format=All` : 'https://monergism.com',
+    desiringgod: q ? `https://desiringgod.org{q}#gsc.tab=0&gsc.q=${q}` : 'https://desiringgod.org',
+    chapel: q ? `https://chapellibrary.org{q}` : 'https://chapellibrary.org',
+    archive: q ? `https://archive.org{q}+AND+loans__status__status%3A%22-1%22` : 'https://archive.org'
+  };
+  window.open(map[site], '_blank');
+}
   function makeSvgCover(title, author) {
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim().slice(0, 34);
     const cleanA = (author || '').trim().slice(0, 24);
@@ -583,7 +591,6 @@
     </svg>`;
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
-
   async function hydrateCovers() {
     for (let i = 0; i < S.bk.length; i++) {
       const b = S.bk[i];
@@ -608,7 +615,6 @@
       } catch {}
     }
   }
-
   function rBooks() {
     const f = S.bkF.toLowerCase();
     const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
@@ -631,45 +637,51 @@
     }).join('') : `<div class="card"><div class="c-b">No books in this category.</div></div>`;
     hydrateCovers();
   }
-    async function searchGut() {
-    const q = document.getElementById('gutQ').value.trim(); if (!q) return;
-    const ql = q.toLowerCase(), enc = encodeURIComponent(q), out = document.getElementById('gutRes');
-    const hits = S.bk.filter(b => (b.Title + b.Author + b.Summary).toLowerCase().includes(ql));
-    const uMon = 'https://monergism.com' + '/search?keywords=' + enc + '&format=All';
-    const uDg = 'https://desiringgod.org' + '/search/results?q=' + enc;
-    const uCh = 'https://chapellibrary.org' + '/books?search=' + enc;
-    const uAr = 'https://archive.org' + '/details/texts?query=' + enc;
-    let html = `<div style="font-size:.8rem;font-weight:800;color:var(--navy);margin:6px 0;">Search "${q}" Across All Free PDF &amp; eBook Libraries:</div>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-        <a href="${uMon}" target="_blank" rel="noopener" class="btn btn-n btn-sm">Monergism PDFs</a>
-        <a href="${uDg}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Desiring God</a>
-        <a href="${uCh}" target="_blank" rel="noopener" class="btn btn-g btn-sm">Chapel Library</a>
-        <a href="${uAr}" target="_blank" rel="noopener" class="btn btn-o btn-sm">Archive.org PDFs</a>
-      </div>`;
-    if (hits.length) {
-      html += `<div style="font-size:.8rem;font-weight:800;color:var(--sky-d);margin-bottom:6px;">In Church Curated Library (${hits.length}):</div>` +
-        hits.map(b => `<div class="card" style="padding:10px;margin-bottom:7px;"><div class="c-t" style="font-size:.92rem;">${b.Title}</div><div class="bk-auth">${b.Author}</div><a href="${b.Read_URL}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Open Free Book</a></div>`).join('');
-    }
-    out.innerHTML = html + `<div id="gutLive" style="font-size:.84rem;color:var(--muted);">Searching Project Gutenberg...</div>`;
-    try {
-      const d = await (await fetch('https://gutendex.com' + '/books/?search=' + enc, { signal: AbortSignal.timeout(6000) })).json();
-      const bks = (d.results || []).slice(0, 6);
-      const gBase = 'https://gutenberg.org';
-      document.getElementById('gutLive').innerHTML = bks.length ? bks.map(b => {
-        const auth = b.authors?.[0]?.name || 'Public Domain';
-        const cov = b.formats['image/jpeg'] || `${gBase}/cache/epub/${b.id}/pg${b.id}.cover.medium.jpg`;
-        const rd = b.formats['text/html'] || `${gBase}/ebooks/${b.id}.html.images`;
-        const ep = b.formats['application/epub+zip'] || `${gBase}/ebooks/${b.id}.epub3.images`;
-        const row = `Spirit\t${b.title}\t${auth}\tFree public-domain ebook via Project Gutenberg.\t${cov}\t${rd}`;
-        return `<div class="card bk-card" style="margin-top:8px;"><img src="${cov}" class="bk-cov" /><div class="bk-info">
-          <div class="c-t" style="font-size:.95rem;">${b.title}</div><div class="bk-auth">${auth}</div>
-          <div class="bk-act"><a href="${rd}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Read Online</a>
-          <a href="${ep}" target="_blank" rel="noopener" class="btn btn-o btn-sm">EPUB</a>
-          <button class="btn btn-g btn-sm" onclick='copyTxt(${JSON.stringify(row)},"Row copied!")'>Copy Row</button></div></div></div>`;
-      }).join('') : `<div style="font-size:.84rem;color:var(--muted);">No direct Gutenberg match—tap Monergism, Desiring God, Chapel Library, or Archive.org above.</div>`;
-       } catch { document.getElementById('gutLive').innerHTML = `<div style="font-size:.84rem;color:var(--muted);">Gutenberg busy—tap any of the 4 library buttons above.</div>`; }
+    function liveFilterLib() {
+  const q = document.getElementById('gutQ').value.trim().toLowerCase();
+  const out = document.getElementById('gutRes');
+  if (!q) { out.innerHTML = ''; return; }
+  const enc = encodeURIComponent(q);
+  const hits = S.bk.filter(b => (b.Title + b.Author + b.Summary).toLowerCase().includes(q));
+  const uMon = `https://monergism.com{enc}&format=All`;
+  const uDg = `https://desiringgod.org{enc}`;
+  const uCh = `https://chapellibrary.org{enc}`;
+  const uAr = `https://archive.org{enc}+AND+loans__status__status%3A%22-1%22`;
+  let html = `<div style="font-size:.85rem;font-weight:800;color:var(--navy);margin:6px 0;">Search "${q}" in Free Public-Domain &amp; Reformed Libraries:</div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
+    <a href="${uMon}" target="_blank" rel="noopener" class="btn btn-n btn-sm">Monergism Free eBooks</a>
+    <a href="${uDg}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Desiring God Free Books</a>
+    <a href="${uCh}" target="_blank" rel="noopener" class="btn btn-g btn-sm">Chapel Library</a>
+    <a href="${uAr}" target="_blank" rel="noopener" class="btn btn-o btn-sm">Archive Public Domain Only</a>
+  </div>`;
+  if (hits.length) {
+    html += `<div style="font-size:.85rem;font-weight:800;color:var(--sky-d);margin-bottom:6px;">Matching Church Curated Books (${hits.length}):</div>` +
+      hits.map(b => `<div class="card" style="padding:10px;margin-bottom:7px;"><div class="c-t" style="font-size:.95rem;">${b.Title}</div><div class="bk-auth">${b.Author}</div><a href="${b.Read_URL}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Open Free Book</a></div>`).join('');
   }
-
+  out.innerHTML = html + `<div id="gutLive" style="font-size:.85rem;color:var(--muted);">Tap "Search Classics" to search 70,000+ pre-1929 public-domain books.</div>`;
+}
+async function searchGut() {
+  const q = document.getElementById('gutQ').value.trim(); if (!q) return;
+  liveFilterLib();
+  const enc = encodeURIComponent(q), live = document.getElementById('gutLive');
+  live.textContent = 'Searching 70,000+ pre-1929 public-domain classics...';
+  try {
+    const d = await (await fetch('https://gutendex.com' + enc, { signal: AbortSignal.timeout(6000) })).json();
+    const bks = (d.results || []).slice(0, 6), gBase = 'https://gutenberg.org';
+    live.innerHTML = bks.length ? bks.map(b => {
+      const auth = b.authors?.[0]?.name || 'Public Domain';
+      const cov = b.formats['image/jpeg'] || `${gBase}/cache/epub/${b.id}/pg${b.id}.cover.medium.jpg`;
+      const rd = b.formats['text/html'] || `${gBase}/ebooks/${b.id}.html.images`;
+      const ep = b.formats['application/epub+zip'] || `${gBase}/ebooks/${b.id}.epub3.images`;
+      const row = `${b.title} (${auth})\nFree public-domain ebook via Project Gutenberg:\n${cov}\n${rd}`;
+      return `<div class="card bk-card" style="margin-top:8px;"><img src="${cov}" class="bk-cov" /><div class="bk-info">
+        <div class="c-t" style="font-size:.92rem;">${b.title}</div><div class="bk-auth">${auth}</div>
+        <div class="bk-act"><a href="${rd}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Read Online</a>
+        <a href="${ep}" target="_blank" rel="noopener" class="btn btn-o btn-sm">EPUB</a>
+        <button class="btn btn-g btn-sm" onclick='copyTxt(${JSON.stringify(row)}, "Row copied!")'>Copy Row</button></div></div></div>`;
+    }).join('') : `<div style="font-size:.85rem;color:var(--muted);">No pre-1929 Gutenberg match—try the 4 free library buttons above.</div>`;
+  } catch { live.innerHTML = `<div style="font-size:.85rem;color:var(--muted);">Gutenberg busy—try the 4 free library buttons above.</div>`; }
+}
   // Giving
   function rGiv() {
     document.getElementById('givList').innerHTML = S.giv.length ? S.giv.map(g => {
