@@ -603,7 +603,7 @@ async function hydrateCovers() {
   }
   const norm = s => (s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, '').trim();
   const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
-    .filter(b => S.bkf.toLowerCase() === 'all' || (b.Category || '').toLowerCase() === S.bkf.toLowerCase());
+      .filter(b => (S.bkf || 'all').toLowerCase() === 'all' || (b.Category || '').toLowerCase() === (S.bkf || 'all').toLowerCase());
   for (const b of list) {
     if ((b.Read_URL || '').includes('gutenberg.org/ebooks/')) continue;
     const cacheKey = 'jsbc_cov2_' + (b.Title || b._idx);
@@ -632,7 +632,7 @@ async function hydrateCovers() {
   }
 }
 function rBooks() {
-  const f = S.bkf.toLowerCase();
+  const f = (S.bkf || 'all').toLowerCase();
   const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
     .filter(b => f === 'all' || (b.Category || '').toLowerCase() === f);
   document.getElementById('bkCount').textContent = list.length;
