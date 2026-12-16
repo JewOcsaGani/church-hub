@@ -228,7 +228,7 @@
   </div>
   <div class="sec-h">
     <h2 class="sec-t">Church Curated Library</h2>
-    <span class="pill" id="bkCount">0</span>
+<span class="pill" id="bkCount" style="font-weight:800">0</span>
   </div>
   <div id="bkList"></div>
 </section>
@@ -564,11 +564,13 @@ applyFont();
   }
   // Library — Real Book Cover Hydration + Direct Free Ebook Portals
   document.getElementById('bkChips').onclick = e => {
-    if (!e.target.classList.contains('chip')) return;
-    document.querySelectorAll('#bkChips .chip').forEach(c => c.classList.remove('active'));
-    e.target.classList.add('active'); S.bkF = e.target.dataset.f; rBooks();
-  };
-
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  document.querySelectorAll('#bkChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  S.bkf = (btn.dataset.f || 'all').trim().toLowerCase();
+  rBooks();
+};
   function extLib(site) {
   const q = encodeURIComponent(document.getElementById('gutQ').value.trim());
   const map = {
@@ -612,9 +614,9 @@ function smartBookLink(b) {
   return { url: u, label: 'Open Free eBook Page' };
 }
 function rBooks() {
-  const f = (S.bkf || 'all').toLowerCase();
+    const f = (S.bkf || 'all').trim().toLowerCase();
   const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
-    .filter(b => f === 'all' || (b.Category || '').toLowerCase() === f);
+    .filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
   document.getElementById('bkCount').textContent = list.length;
   document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
     const coverSrc = makeSvgCover(b.Title, b.Author);
