@@ -567,12 +567,13 @@ applyFont();
   function extLib(site) {
   const q = encodeURIComponent(document.getElementById('gutQ').value.trim());
   const map = {
-    monergism: q ? `https://monergism.com{q}&format=All` : 'https://monergism.com',
-    desiringgod: q ? `https://desiringgod.org{q}#gsc.tab=0&gsc.q=${q}` : 'https://desiringgod.org',
-    chapel: q ? `https://chapellibrary.org{q}` : 'https://chapellibrary.org',
-    archive: q ? `https://archive.org{q}+AND+loans__status__status%3A%22-1%22` : 'https://archive.org'
+    monergism: q ? 'https://www.monergism.com' + '/search?keywords=' + q + '&format=All' : 'https://www.monergism.com' + '/topics/free-ebooks',
+    desiringgod: q ? 'https://www.desiringgod.org' + '/search/results?q=' + q + '#gsc.tab=0&gsc.q=' + q : 'https://www.desiringgod.org' + '/books/all',
+    chapel: q ? 'https://www.chapellibrary.org' + '/books?search=' + q : 'https://www.chapellibrary.org' + '/books',
+    archive: q ? 'https://archive.org' + '/details/texts?query=' + q + '+AND+loans__status__status%3A%22-1%22' : 'https://archive.org' + '/details/texts?query=christian+theology+AND+loans__status__status%3A%22-1%22'
   };
   window.open(map[site], '_blank');
+}
 }
   function makeSvgCover(title, author) {
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim().slice(0, 34);
@@ -643,10 +644,10 @@ applyFont();
   if (!q) { out.innerHTML = ''; return; }
   const enc = encodeURIComponent(q);
   const hits = S.bk.filter(b => (b.Title + b.Author + b.Summary).toLowerCase().includes(q));
-  const uMon = `https://monergism.com{enc}&format=All`;
-  const uDg = `https://desiringgod.org{enc}`;
-  const uCh = `https://chapellibrary.org{enc}`;
-  const uAr = `https://archive.org{enc}+AND+loans__status__status%3A%22-1%22`;
+  const uMon = 'https://www.monergism.com' + '/search?keywords=' + enc + '&format=All';
+  const uDg = 'https://www.desiringgod.org' + '/search/results?q=' + enc;
+  const uCh = 'https://www.chapellibrary.org' + '/books?search=' + enc;
+  const uAr = 'https://archive.org' + '/details/texts?query=' + enc + '+AND+loans__status__status%3A%22-1%22';
   let html = `<div style="font-size:.85rem;font-weight:800;color:var(--navy);margin:6px 0;">Search "${q}" in Free Public-Domain &amp; Reformed Libraries:</div>
   <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
     <a href="${uMon}" target="_blank" rel="noopener" class="btn btn-n btn-sm">Monergism Free eBooks</a>
@@ -666,7 +667,7 @@ async function searchGut() {
   const enc = encodeURIComponent(q), live = document.getElementById('gutLive');
   live.textContent = 'Searching 70,000+ pre-1929 public-domain classics...';
   try {
-    const d = await (await fetch('https://gutendex.com' + enc, { signal: AbortSignal.timeout(6000) })).json();
+    const d = await (await fetch('https://gutendex.com' + '/books/?search=' + enc, { signal: AbortSignal.timeout(6000) })).json();
     const bks = (d.results || []).slice(0, 6), gBase = 'https://gutenberg.org';
     live.innerHTML = bks.length ? bks.map(b => {
       const auth = b.authors?.[0]?.name || 'Public Domain';
