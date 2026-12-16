@@ -597,34 +597,37 @@ applyFont();
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
 async function hydrateCovers() {
-  if (!localStorage.getItem('jsbc_cov_v4')) {
+  if (!localStorage.getItem('jsbc_cov_v5')) {
     Object.keys(localStorage).filter(k => k.startsWith('jsbc_cov2_')).forEach(k => localStorage.removeItem(k));
-    localStorage.setItem('jsbc_cov_v4', '1');
+    localStorage.setItem('jsbc_cov_v5', '1');
   }
+  const swapOk = (el, url) => { const t = new Image(); t.onload = () => { if (t.naturalWidth > 20) el.src = url; }; t.src = url; };
   const norm = s => (s || '').toLowerCase().replace(/\(.*?\)/g, '').replace(/[^a-z0-9 ]/g, '').trim();
   const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
-      .filter(b => (S.bkf || 'all').toLowerCase() === 'all' || (b.Category || '').toLowerCase() === (S.bkf || 'all').toLowerCase());
+    .filter(b => (S.bkf || 'all').toLowerCase() === 'all' || (b.Category || '').toLowerCase() === (S.bkf || 'all').toLowerCase());
+  const apiHost = 'https://' + 'openlibrary' + '.org';
+  const imgHost = 'https://' + 'covers.' + 'openlibrary' + '.org';
   for (const b of list) {
     if ((b.Read_URL || '').includes('gutenberg.org/ebooks/')) continue;
     const cacheKey = 'jsbc_cov2_' + (b.Title || b._idx);
     const cached = localStorage.getItem(cacheKey);
     const imgEl = document.getElementById('cov-' + b._idx);
     if (!imgEl || !b.Title) continue;
-    if (cached) { if (cached.startsWith('http')) imgEl.src = cached; continue; }
+    if (cached) { if (cached.startsWith('http')) swapOk(imgEl, cached); continue; }
     try {
       const cleanTitle = b.Title.replace(/\(.*?\)/g, '').trim();
       const q = encodeURIComponent(cleanTitle) + '&author=' + encodeURIComponent(b.Author || '');
-      const res = await fetch('https://openlibrary.org' + '/search.json?title=' + q + '&limit=5');
+      const res = await fetch(apiHost + '/search.json?title=' + q + '&limit=5');
       const data = await res.json();
       const wantT = norm(cleanTitle), wantA = norm(b.Author).split(' ').pop();
       const hit = (data.docs || []).find(d => {
-        const gotT = norm(d.title), gotA = norm((d.author_name || []).join(' '));
+        const gotT = norm(d.title), gotA = norm((d.author_name || Array.of()).join(' '));
         return d.cover_i && (gotT === wantT || gotT.startsWith(wantT)) && (!wantA || gotA.includes(wantA));
       });
       if (hit) {
-        const realUrl = 'https://openlibrary.org' + '/b/id/' + hit.cover_i + '-M.jpg';
+        const realUrl = imgHost + '/b/id/' + hit.cover_i + '-M.jpg';
         localStorage.setItem(cacheKey, realUrl);
-        imgEl.src = realUrl;
+        swapOk(imgEl, realUrl);
       } else {
         localStorage.setItem(cacheKey, 'svg');
       }
