@@ -300,7 +300,7 @@
     votd: { title: 'Hebrews 2:14-15', content: '"Since the children have flesh and blood, he too shared in their humanity so that by his death he might break the power of him who holds the power of death—that is, the devil — and free those who all their lives were held in slavery by their fear of death." Heb. 2:14-15' },
     songs: [], cal: new Date(), selDate: null, minF: 'All', bkF: 'All'
   };
-  const FONT_STEPS =;
+  const FONT_STEPS = Array.of(16, 19, 22);
 let fontIdx = Math.max(0, FONT_STEPS.indexOf(Number(localStorage.getItem('jsbc_font')) || 16));
 function applyFont() {
   document.documentElement.style.fontSize = FONT_STEPS[fontIdx] + 'px';
