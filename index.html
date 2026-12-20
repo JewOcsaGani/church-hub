@@ -691,8 +691,8 @@ async function searchGut() {
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
   renderAll(); initBible(); sync();
-const syncHdr = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--hdr-h', h.offsetHeight + 'px'); };
-syncHdr(); window.addEventListener('resize', syncHdr);
+const syncHdr = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--hdr-h', (h.getBoundingClientRect().height + 6) + 'px'); };
+syncHdr(); new ResizeObserver(syncHdr).observe(document.querySelector('header'));
 </script>
 </body>
 </html>
