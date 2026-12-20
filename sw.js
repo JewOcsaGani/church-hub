@@ -1,4 +1,4 @@
-const CACHE = 'jsbc-hub-v35';
+const CACHE = 'jsbc-hub-v36';
 const ASSETS = ['./', './index.html', './manifest.json', './logo.png.jpg'];
 
 self.addEventListener('install', e => {
