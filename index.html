@@ -372,8 +372,9 @@ applyFont();
   function renderAll() { rHome(); rCal(); rSched(); rMin(); rSongs(); rBooks(); rGiv(); }
 
   function rHome() {
-    const reg = []; S.songs = []; let vSet = false;
-    S.ann.forEach(x => {
+  const reg = []; S.songs = []; let vSet = false;
+  const today = normDate(new Date());
+  S.ann.forEach(x => {
       const t = x.Title || '', d = x.Details || '', dt = x.Date || '';
       if (t.toLowerCase().startsWith('monthly theme:')) {
         document.getElementById('themeTitle').textContent = t.replace(/monthly theme:/i, '').trim();
@@ -384,7 +385,11 @@ applyFont();
           S.votd = { title: m ? m[1] : (dt || 'Verse of the Day'), content: d }; vSet = true;
         }
       } else if (t.toLowerCase().includes('song lineup')) S.songs.push({ t, d, dt });
-      else if (t || d) reg.push({ t, d, dt });
+         else if (t || d) {
+      const pin = /^(true|yes|1)$/i.test(String(x.Pin || '').trim());
+      const nd = normDate(dt);
+      if (pin || !nd || nd >= today) reg.push({ t, d, dt });
+    }
     });
     document.getElementById('annCount').textContent = reg.length;
     document.getElementById('annList').innerHTML = reg.length ? reg.map(a => `
