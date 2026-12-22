@@ -529,7 +529,7 @@ applyFont();
     document.getElementById('stTxt').textContent = txt;
     document.getElementById('stInter').href = `https://biblehub.com/interlinear/${slug}/${ch}-${v}.htm`;
     document.getElementById('stComm').href = `https://biblehub.com/commentaries/${slug}/${ch}-${v}.htm`;
-    document.getElementById('stBlb').href = `https://www.blueletterbible.org/kjv/${code}/${ch}/${v}/`;
+    document.getElementById('stBlb').href = 'https://' + 'www.blueletterbible' + `.org/kjv/${code}/${ch}/1/`;
     document.getElementById('studyM').classList.add('open');
   }
     function rVerses(book, ch, en, tl) {
