@@ -529,7 +529,7 @@ applyFont();
     document.getElementById('stTxt').textContent = txt;
     document.getElementById('stInter').href = `https://biblehub.com/interlinear/${slug}/${ch}-${v}.htm`;
     document.getElementById('stComm').href = `https://biblehub.com/commentaries/${slug}/${ch}-${v}.htm`;
-    document.getElementById('stBlb').href = 'https://' + 'www.blueletterbible' + `.org/search/preSearch.cfm?Criteria=${encodeURIComponent(book + ' ' + ch + ':' + v)}&t=KJV`;
+    document.getElementById('stBlb').href = 'https://' + 'www.blueletterbible' + '.org/search/preSearch.cfm?Criteria=' + encodeURIComponent(book + ' ' + ch + ':' + v) + '&t=KJV';
     document.getElementById('studyM').classList.add('open');
   }
     function rVerses(book, ch, en, tl) {
