@@ -649,6 +649,11 @@ applyFont();
     if (cat === 'spirit') return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
     return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Classic' };
   }
+    function rBooks() {
+    const f = (S.bkf || 'all').trim().toLowerCase();
+    const list = S.bk.filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
+    document.getElementById('bkCount').textContent = list.length;
+    document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
       const link = smartBookLink(b);
       return '<div class="card bk-card">'
         + makeBookCover(b.Title, b.Author)
