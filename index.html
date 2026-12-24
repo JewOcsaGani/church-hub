@@ -580,10 +580,9 @@ applyFont();
 };
     function safeUrl(site, query) {
     const q = encodeURIComponent((query || '').trim());
-    if (site === 'desiringgod') return HTTPS + 'www.' + 'desiringgod' + '.org/search/results?q=' + q + '&type=book';
-    if (site === 'chapel') return HTTPS + 'www.' + 'chapellibrary' + '.org/literature?search=' + q;
+    if (site === 'desiringgod') return HTTPS + 'www.' + 'desiringgod' + '.org/search/results?q=' + q;
+    if (site === 'chapel') return HTTPS + 'www.' + 'chapellibrary' + '.org/search?input=' + q;
     if (site === 'ninemarks') return HTTPS + 'www.' + '9marks' + '.org/?s=' + q;
-    if (site === 'gutenberg') return HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + q;
     return HTTPS + 'www.' + 'monergism' + '.com/search?keywords=' + q;
   }
   function extLib(site) {
@@ -628,12 +627,15 @@ applyFont();
         + '</div></div>';
     }).join('') : '<div class="card"><div class="c-b">No books in this category yet.</div></div>';
   }
-  function liveFilterLib() {
+    function liveFilterLib() {
     const q = document.getElementById('gutQ').value.trim();
     const out = document.getElementById('gutRes');
     if (!q) { out.innerHTML = ''; return; }
-    const ql = q.toLowerCase();
-    const hits = S.bk.filter(b => (b.Title + ' ' + b.Author + ' ' + (b.Summary || '')).toLowerCase().includes(ql));
+    const words = q.toLowerCase().split(/\s+/);
+    const hits = S.bk.filter(b => {
+      const hay = (b.Title + ' ' + b.Author + ' ' + (b.Summary || '')).toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
     out.innerHTML = hits.length
       ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:10px 0 6px">Church Curated Matches (' + hits.length + '):</div>'
         + hits.map(b => {
@@ -644,7 +646,7 @@ applyFont();
             + '<a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-n btn-sm" style="margin-top:6px">' + link.label + '</a>'
             + '</div>';
         }).join('')
-      : '<div class="c-b" style="margin-top:8px">No curated match—tap Monergism, Desiring God, Chapel Library, or 9Marks above to search free full-text books!</div>';
+      : '<div class="c-b" style="margin-top:8px">No curated match—tap Monergism, Desiring God, Chapel Library, or 9Marks above to search free books by "' + escXml(q) + '".</div>';
   }
 
   // Giving
