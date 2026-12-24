@@ -582,11 +582,11 @@ applyFont();
   const HTTPS = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
   function safeUrl(site, query) {
     const q = encodeURIComponent((query || '').trim());
-    if (site === 'monergism') return HTTPS + 'https://monergism.com' + q + '&format=All';
-    if (site === 'desiringgod') return HTTPS + 'www.desiringgod.org/books?q=' + q;
-    if (site === 'chapel') return HTTPS + 'www.chapellibrary.org/literature?search=' + q;
-    if (site === 'ninemarks') return HTTPS + 'www.9marks.org/?s=' + q;
-    return HTTPS + 'archive.org/details/texts?query=' + q;
+    if (site === 'monergism') return HTTPS + 'www.' + 'monergism' + '.com/search?keywords=' + q + '&format=All';
+    if (site === 'desiringgod') return HTTPS + 'www.' + 'desiringgod' + '.org/books?q=' + q;
+    if (site === 'chapel') return HTTPS + 'www.' + 'chapellibrary' + '.org/literature?search=' + q;
+    if (site === 'ninemarks') return HTTPS + 'www.' + '9marks' + '.org/?s=' + q;
+    return HTTPS + 'archive' + '.org/details/texts?query=' + q;
   }
   function extLib(site) {
     const q = document.getElementById('gutQ').value.trim();
@@ -596,7 +596,7 @@ applyFont();
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function makeSvgCover(title, author) {
-    const ns = HTTPS + 'www.w3.org/2000/svg';
+    const ns = HTTPS + 'www.w3' + '.org/2000/svg';
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim();
     const cleanA = (author || '').trim();
     const words = cleanT.split(/\s+/);
@@ -624,9 +624,9 @@ applyFont();
     const cat = (b.Category || '').toLowerCase();
     const isDirectSafe = u.startsWith(HTTPS) && (
       u.endsWith('.pdf') ||
-      u.includes('desiringgod.org/books/') ||
-      u.includes('chapellibrary.org/book/') ||
-      u.includes('https://monergism.com')
+      u.includes('desiringgod' + '.org/books/') ||
+      u.includes('chapellibrary' + '.org/book/') ||
+      u.includes('monergism' + '.com/')
     );
     if (isDirectSafe) return { url: u, label: 'Read Free Book' };
     if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', q), label: 'Open on Desiring God' };
@@ -680,9 +680,25 @@ applyFont();
     const live = document.getElementById('gutLive');
     live.innerHTML = '<div class="c-b" style="padding:8px 0">Searching free full-text archive...</div>';
     try {
-      const api = HTTPS + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=5&page=1&output=json';
+      const api = HTTPS + 'archive' + '.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=5&page=1&output=json';
       const d = await (await fetch(api)).json();
       const docs = (d && d.response && d.response.docs) || [];
+      live.innerHTML = docs.length
+        ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:8px 0 6px">Free Full-Text Archive Matches:</div>'
+          + docs.map(doc => {
+            const url = HTTPS + 'archive' + '.org/details/' + encodeURIComponent(doc.identifier);
+            const auth = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || 'Classic / Modern Text');
+            return '<div class="card" style="padding:12px;margin-bottom:8px">'
+              + '<div class="c-t" style="font-size:.98rem">' + escXml(doc.title) + (doc.year ? ' (' + escXml(doc.year) + ')' : '') + '</div>'
+              + '<div class="c-sub">' + escXml(auth) + '</div>'
+              + '<a href="' + url + '" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="margin-top:6px">Read Free Text</a>'
+              + '</div>';
+          }).join('')
+        : '<div class="c-b" style="margin-top:6px">Tap any of the 5 library buttons above for direct matches.</div>';
+    } catch {
+      live.innerHTML = '<div class="c-b" style="margin-top:6px">Tap any library button above to open direct results.</div>';
+    }
+  }
       live.innerHTML = docs.length
         ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:8px 0 6px">Free Full-Text Archive Matches:</div>'
           + docs.map(doc => {
