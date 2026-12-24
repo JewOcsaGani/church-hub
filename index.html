@@ -578,7 +578,7 @@ applyFont();
   S.bkf = (btn.dataset.f || 'all').trim().toLowerCase();
   rBooks();
 };
-    function safeUrl(site, query) {
+      function safeUrl(site, query) {
     const q = encodeURIComponent((query || '').trim());
     if (site === 'monergism') return 'https://' + 'https://monergism.com' + q + '&format=All';
     if (site === 'desiringgod') return 'https://' + 'www.desiringgod.org/books?q=' + q;
@@ -590,6 +590,9 @@ applyFont();
     const q = document.getElementById('gutQ').value.trim();
     window.open(safeUrl(site, q), '_blank', 'noopener');
   }
+  function escXml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
   function makeSvgCover(title, author) {
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim();
     const cleanA = (author || '').trim();
@@ -597,7 +600,7 @@ applyFont();
     const l1 = words.slice(0, 2).join(' ');
     const l2 = words.slice(2, 4).join(' ');
     const l3 = words.slice(4, 6).join(' ');
-    const svg = '<svg xmlns="http://w3.org" viewBox="0 0 140 200">'
+    const svg = '<svg xmlns="http://' + 'www.w3.org/2000/svg" viewBox="0 0 140 200">'
       + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
       + '<stop offset="0%" stop-color="#173a67"/><stop offset="100%" stop-color="#0b1f3a"/>'
       + '</linearGradient></defs>'
@@ -610,9 +613,6 @@ applyFont();
       + '<text x="70" y="142" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">' + escXml(cleanA.slice(0, 22)) + '</text>'
       + '</svg>';
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
-  }
-  function escXml(s) {
-    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function smartBookLink(b) {
     const u = (b.Read_URL || '').trim();
@@ -686,7 +686,7 @@ applyFont();
     const live = document.getElementById('gutLive');
     live.innerHTML = '<div class="c-b" style="padding:8px 0">Searching Internet Archive free texts...</div>';
     try {
-      const api = 'https://' + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&fl[]=identifier,title,creator,year&rows=6&page=1&output=json';
+      const api = 'https://' + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=6&page=1&output=json';
       const d = await (await fetch(api)).json();
       const docs = (d && d.response && d.response.docs) || [];
       live.innerHTML = docs.length
@@ -705,6 +705,7 @@ applyFont();
       live.innerHTML = '<div class="c-b">Tap any of the 5 free library buttons above to open direct results.</div>';
     }
   }
+
   // Giving
   function rGiv() {
     document.getElementById('givList').innerHTML = S.giv.length ? S.giv.map(g => {
