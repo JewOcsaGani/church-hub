@@ -215,19 +215,18 @@
     </div>
     <div class="card" style="background:#fffdf7;border-color:#e8d9b5">
       <div class="c-t">Free Classic &amp; Modern Christian Library</div>
-      <p style="font-size:.88rem;color:var(--muted);margin:6px 0 10px">Type any author or book title below to filter our <strong>Church Curated Library</strong> and search 100% free full-text classics (pre-1929) and modern Reformed PDFs &amp; eBooks (2000&ndash;present) with zero login walls.</p>
-      <div style="display:flex;gap:6px;margin-bottom:10px">
-        <input id="gutQ" class="inp" placeholder="Type author or book title..." oninput="liveFilterLib()">
+      <p style="font-size:.86rem;color:var(--muted);margin:6px 0 10px">Type an author or title to filter our curated books or search 100% free classics &amp; modern Reformed PDFs/eBooks:</p>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        <input id="gutQ" class="inp" placeholder="Search author or book..." oninput="liveFilterLib()">
         <button class="btn btn-n" onclick="searchGut()">Search</button>
       </div>
       <div style="display:flex;flex-wrap:wrap;gap:6px">
-        <button class="btn btn-o btn-sm" onclick="extLib('monergism')">Monergism Free eBooks</button>
-        <button class="btn btn-o btn-sm" onclick="extLib('desiringgod')">Desiring God (Modern PDFs)</button>
-        <button class="btn btn-o btn-sm" onclick="extLib('chapel')">Chapel Library (Free PDFs)</button>
-        <button class="btn btn-o btn-sm" onclick="extLib('ninemarks')">9Marks (Modern Church)</button>
-        <button class="btn btn-o btn-sm" onclick="extLib('archive')">Internet Archive (All Eras)</button>
+        <button class="btn btn-n btn-sm" onclick="extLib('monergism')">Monergism</button>
+        <button class="btn btn-g btn-sm" onclick="extLib('desiringgod')">Desiring God</button>
+        <button class="btn btn-o btn-sm" onclick="extLib('chapel')">Chapel Library</button>
+        <button class="btn btn-o btn-sm" onclick="extLib('archive')">Archive.org</button>
       </div>
-      <div id="gutRes" style="margin-top:8px"></div>
+      <div id="gutRes"></div>
     </div>
     <div class="sec-h">
       <h2 class="sec-t">Church Curated Library</h2>
