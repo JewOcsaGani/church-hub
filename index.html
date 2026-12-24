@@ -593,63 +593,46 @@ applyFont();
   function escXml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function makeBookCover(title, author) {
+    function makeBookCover(title, author) {
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim();
     const cleanA = (author || '').trim();
     return '<div class="bk-cov" style="background:linear-gradient(155deg,#173a67,#0a1d36);border-radius:7px;padding:5px;display:flex;box-sizing:border-box;flex-shrink:0;box-shadow:0 3px 8px rgba(15,41,74,.18)">'
-      + '<div style="border:1.2px solid #c89d54;border-radius:4px;width:100%;height:100%;padding:6px 4px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;overflow:hidden">'
-      + '<div style="color:#fff;font-family:Georgia,serif;font-size:.56rem;font-weight:700;line-height:1.25;word-break:normal;overflow-wrap:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical">' + escXml(cleanT) + '</div>'
-      + '<div style="width:24px;height:1px;background:#c89d54;margin:5px auto;flex-shrink:0"></div>'
-      + '<div style="color:#cbd5e1;font-size:.52rem;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">' + escXml(cleanA) + '</div>'
+      + '<div style="border:1.2px solid #c89d54;border-radius:4px;width:100%;height:100%;padding:5px 3px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;overflow:hidden">'
+      + '<div style="color:#fff;font-family:Georgia,serif;font-size:.48rem;font-weight:700;line-height:1.25;word-break:normal;overflow-wrap:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical">' + escXml(cleanT) + '</div>'
+      + '<div style="width:22px;height:1px;background:#c89d54;margin:4px auto;flex-shrink:0"></div>'
+      + '<div style="color:#cbd5e1;font-size:.46rem;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">' + escXml(cleanA) + '</div>'
       + '</div></div>';
   }
-    function smartBookLink(b) {
+  function smartBookLink(b) {
     const key = (b.Title || '').replace(/[\u2018\u2019]/g, "'").replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const map = {
+    const verified = {
       "desiring god": "www.desiringgod.org/books/desiring-god",
       "don't waste your life": "www.desiringgod.org/books/dont-waste-your-life",
       "seeing and savoring jesus christ": "www.desiringgod.org/books/seeing-and-savoring-jesus-christ",
       "finally alive": "www.desiringgod.org/books/finally-alive",
       "fifty reasons why jesus came to die": "www.desiringgod.org/books/fifty-reasons-why-jesus-came-to-die",
-      "humility": "www.desiringgod.org/books/humility",
+      "humility": "www.desiringgod.org/articles/humility-is-not-hating-yourself",
       "habits of grace": "www.desiringgod.org/books/habits-of-grace",
-      "how can i be sure i'm a christian": "www.desiringgod.org/books/how-can-i-be-sure-im-a-christian",
       "the pilgrim's progress": "www.gutenberg.org/ebooks/131",
       "the imitation of christ": "www.gutenberg.org/ebooks/1653",
       "confessions": "www.gutenberg.org/ebooks/3296",
       "the practice of the presence of god": "www.gutenberg.org/ebooks/5657",
-      "religious affections": "www.gutenberg.org/ebooks/41145",
-      "the bondage of the will": "www.gutenberg.org/ebooks/32071",
-      "all of grace": "www.gutenberg.org/ebooks/20892",
       "morning and evening": "www.gutenberg.org/ebooks/20707",
-      "the rare jewel of christian contentment": "www.gutenberg.org/ebooks/22706",
-      "the bruised reed": "www.gutenberg.org/ebooks/50821",
-      "communion with god": "www.gutenberg.org/ebooks/45706",
-      "the mortification of sin": "www.gutenberg.org/ebooks/45699",
       "as a man thinketh": "www.gutenberg.org/ebooks/4507",
-      "self-control, its kingship and majesty": "www.gutenberg.org/ebooks/18691",
-      "the power of concentration": "www.gutenberg.org/ebooks/48141",
+      "the power of concentration": "www.gutenberg.org/ebooks/1570",
       "meditations": "www.gutenberg.org/ebooks/2680",
-      "enchiridion": "www.gutenberg.org/ebooks/45109",
-      "the autobiography of benjamin franklin": "www.gutenberg.org/ebooks/20203",
       "self-help": "www.gutenberg.org/ebooks/935",
-      "acres of diamonds": "www.gutenberg.org/ebooks/368",
-      "discourses on a sober and temperate life": "www.gutenberg.org/ebooks/16779",
-      "keeping fit all the way": "www.gutenberg.org/ebooks/33841",
-      "strength and how to obtain it": "www.gutenberg.org/ebooks/42506",
-      "massage and exercises combined": "www.gutenberg.org/ebooks/36148",
-      "eat and grow thin": "www.gutenberg.org/ebooks/24844",
-      "health and happiness": "www.gutenberg.org/ebooks/51519"
+      "acres of diamonds": "www.gutenberg.org/ebooks/368"
     };
-    for (const k in map) {
-      if (key === k || key.indexOf(k) === 0) return { url: HTTPS + map[k], label: 'Read Free Book' };
+    for (const k in verified) {
+      if (key === k || key.indexOf(k) === 0) return { url: HTTPS + verified[k], label: 'Read Free Book' };
     }
-    const raw = (b.Read_URL || b.URL || b.Link || b.url || '').trim();
-    if (raw.indexOf('http') === 0) return { url: raw, label: 'Read Free Book' };
     const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
     const cat = (b.Category || '').trim().toLowerCase();
-    if (cat === 'spirit') return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
-    return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Classic' };
+    if (cat === 'spirit') {
+      return { url: HTTPS + 'www.' + 'monergism' + '.com/search?keywords=' + encodeURIComponent(clean) + '&format=All', label: 'Read Free Book' };
+    }
+    return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Book' };
   }
     function rBooks() {
     const f = (S.bkf || 'all').trim().toLowerCase();
