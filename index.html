@@ -599,7 +599,19 @@ function smartBookLink(b) {
   const q = encodeURIComponent(((b.Title || '') + ' ' + (b.Author || '') + ' free pdf ebook').trim());
   return { url: HTTPS + 'www.' + 'google' + '.com/search?q=' + q, label: 'Read Free Book' };
 }
-
+function escXml(s) {
+  return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+function makeBookCover(title, author) {
+  const cleanT = (title || 'Book').replace(/[^a-zA-Z0-9\s:,'-]/g, '').trim();
+  const cleanA = (author || '').replace(/[^a-zA-Z0-9\s.,'-]/g, '').trim();
+  return '<div class="bk-cov" style="background:linear-gradient(145deg,#0f294a,#1e3a5f);border:1px solid #c89d54;border-radius:8px;padding:8px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:110px;width:82px;flex-shrink:0">'
+    + '<div style="border:1.2px solid #c89d54;border-radius:5px;padding:6px 4px;width:100%;height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px">'
+    + '<div style="color:#fff;font-family:Georgia,serif;font-size:10px;font-weight:700;line-height:1.2;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden">' + escXml(cleanT) + '</div>'
+    + '<div style="width:22px;height:1px;background:#c89d54"></div>'
+    + '<div style="color:#cbd5e1;font-size:8px;line-height:1.1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden">' + escXml(cleanA) + '</div>'
+    + '</div></div>';
+}
   function rBooks() {
   const cat = (S.bkf || 'all').trim().toLowerCase();
   const q = (document.getElementById('gutQ')?.value || '').trim().toLowerCase();
