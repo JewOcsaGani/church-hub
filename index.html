@@ -580,24 +580,24 @@ applyFont();
 };
 const HTTPS = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
 function safeUrl(site, q) {
-  const hosts = { monergism: 'monergism.com', desiringgod: 'desiringgod.org', chapel: 'chapellibrary.org', ninemarks: '9marks.org' };
-  const clean = (q || '').trim();
-  const term = encodeURIComponent(clean ? 'site:' + (hosts[site] || hosts.monergism) + ' ' + clean : 'site:' + (hosts[site] || hosts.monergism));
-  return HTTPS + 'www.' + 'google' + '.com/search?q=' + term;
+  const t = encodeURIComponent((q || '').trim());
+  if (site === 'monergism') return HTTPS + 'www.' + 'monergism.' + 'com/' + (t ? 'search?keywords=' + t : '');
+  if (site === 'dg') return HTTPS + 'www.' + 'desiringgod.' + 'org/' + (t ? 'search/results?utf8=%E2%9C%93&q=' + t : 'books');
+  if (site === 'chapel') return HTTPS + 'www.' + 'chapellibrary.' + 'org/' + (t ? 'book/search?search=' + t : 'literature');
+  if (site === '9marks') return HTTPS + 'www.' + '9marks.' + 'org/' + (t ? '?s=' + t : 'books/');
+  return HTTPS + 'www.' + 'monergism.' + 'com/' + (t ? 'search?keywords=' + t : '');
 }
 function extLib(site) {
-  const q = (document.getElementById('gutQ')?.value || '').trim();
+  const el = document.getElementById('gutenbergSearch');
+  const q = el ? el.value : '';
   window.location.href = safeUrl(site, q);
 }
 function smartBookLink(b) {
   const vals = Object.values(b || {});
-  const deepUrl = vals.find(v => {
-    const s = String(v || '').trim();
-    return /^https?:\/\/[^\/]+\/.+/i.test(s);
-  });
-  if (deepUrl) return { url: String(deepUrl).trim(), label: 'Read Free Book' };
-  const q = encodeURIComponent(((b.Title || '') + ' ' + (b.Author || '') + ' free pdf ebook').trim());
-  return { url: HTTPS + 'www.' + 'google' + '.com/search?q=' + q, label: 'Read Free Book' };
+  const hit = vals.find(v => /^https?:\/\/[^\s]+\.[^\s]+/i.test(String(v || '').trim()));
+  if (hit) return { url: String(hit).trim(), label: 'Read / Download' };
+  const q = ((b.Title || '') + ' ' + (b.Author || '')).trim();
+  return { url: safeUrl('monergism', q), label: 'Find Free Copy' };
 }
 function escXml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
