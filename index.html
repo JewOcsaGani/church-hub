@@ -579,7 +579,7 @@ applyFont();
   S.bkf = (btn.dataset.f || 'all').trim().toLowerCase();
   rBooks();
 };
-      function safeUrl(site, query) {
+    function safeUrl(site, query) {
     const q = encodeURIComponent((query || '').trim());
     if (site === 'monergism') return 'https://' + 'https://monergism.com' + q + '&format=All';
     if (site === 'desiringgod') return 'https://' + 'www.desiringgod.org/books?q=' + q;
@@ -648,19 +648,19 @@ applyFont();
         + '<div class="c-t">' + escXml(b.Title) + '</div>'
         + '<div class="c-sub">' + escXml(b.Author) + '</div>'
         + '<div class="c-b">' + escXml(b.Summary || '') + '</div>'
-        + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-b btn-sm">' + link.label + '</a></div>'
+        + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">' + link.label + '</a></div>'
         + '</div></div>';
     }).join('') : '<div class="card"><div class="c-b">No books in this category yet.</div></div>';
   }
   function liveFilterLib() {
     const q = document.getElementById('gutQ').value.trim();
-    const out = document.getElementById('gutOut');
+    const out = document.getElementById('gutRes');
     if (!q) { out.innerHTML = ''; return; }
     const ql = q.toLowerCase();
     const hits = S.bk.filter(b => (b.Title + ' ' + b.Author + ' ' + (b.Summary || '')).toLowerCase().includes(ql));
     const chips = [
       ['Monergism (Classics & Modern)', safeUrl('monergism', q), 'btn-n'],
-      ['Desiring God (Modern PDFs)', safeUrl('desiringgod', q), 'btn-b'],
+      ['Desiring God (Modern PDFs)', safeUrl('desiringgod', q), 'btn-g'],
       ['Chapel Library (Free PDFs)', safeUrl('chapel', q), 'btn-o'],
       ['9Marks (Modern Church)', safeUrl('ninemarks', q), 'btn-o'],
       ['Internet Archive (All Eras)', safeUrl('archive', q), 'btn-o']
@@ -668,13 +668,13 @@ applyFont();
     let html = '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:10px 0 6px">Search "' + escXml(q) + '" across Free Classic & Modern Libraries:</div>'
       + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' + chips + '</div>';
     if (hits.length) {
-      html += '<div style="font-size:.85rem;font-weight:700;color:var(--b);margin-bottom:6px">Church Curated Matches (' + hits.length + '):</div>'
+      html += '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:6px">Church Curated Matches (' + hits.length + '):</div>'
         + hits.map(b => {
           const link = smartBookLink(b);
           return '<div class="card" style="padding:12px;margin-bottom:8px">'
             + '<div class="c-t" style="font-size:1rem">' + escXml(b.Title) + '</div>'
             + '<div class="c-sub">' + escXml(b.Author) + '</div>'
-            + '<a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-b btn-sm" style="margin-top:6px">' + link.label + '</a>'
+            + '<a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-n btn-sm" style="margin-top:6px">' + link.label + '</a>'
             + '</div>';
         }).join('');
     }
