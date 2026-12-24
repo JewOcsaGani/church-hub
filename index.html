@@ -580,13 +580,11 @@ applyFont();
 };
   const HTTPS = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
   function safeUrl(site, query) {
-    const q = (query || '').trim();
-    const g = HTTPS + 'www.' + 'google' + '.com/search?q=';
-    if (site === 'desiringgod') return g + encodeURIComponent('site:desiringgod.org/books ' + q);
-    if (site === 'chapel') return g + encodeURIComponent('site:chapellibrary.org ' + q + ' pdf');
-    if (site === 'ninemarks') return g + encodeURIComponent('site:9marks.org ' + q);
-    if (site === 'gutenberg') return g + encodeURIComponent('site:gutenberg.org/ebooks ' + q);
-    return g + encodeURIComponent('site:monergism.com ' + q + ' ebook');
+    const q = encodeURIComponent((query || '').trim());
+    if (site === 'desiringgod') return HTTPS + 'www.' + 'desiringgod' + '.org/books?q=' + q;
+    if (site === 'chapel') return HTTPS + 'www.' + 'chapellibrary' + '.org/literature?search=' + q;
+    if (site === 'ninemarks') return HTTPS + 'www.' + '9marks' + '.org/books/?s=' + q;
+    return HTTPS + 'www.' + 'monergism' + '.com/free-ebooks?keywords=' + q;
   }
   function extLib(site) {
     const q = document.getElementById('gutQ').value.trim();
@@ -608,15 +606,10 @@ applyFont();
   function smartBookLink(b) {
     const u = (b.Read_URL || '').trim();
     const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
-    const q = (clean + ' ' + (b.Author || '')).trim();
     const cat = (b.Category || '').trim().toLowerCase();
-    if (u.startsWith(HTTPS) && u.length > 26) return { url: u, label: 'Read Free Book' };
-    if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', q), label: 'Get Free PDF' };
-    if (u.includes('chapel')) return { url: safeUrl('chapel', q), label: 'Get Free PDF' };
-    if (u.includes('9marks')) return { url: safeUrl('ninemarks', q), label: 'Read on 9Marks' };
-    if (u.includes('gutenberg')) return { url: safeUrl('gutenberg', q), label: 'Read Free Classic' };
-    if (cat === 'spirit') return { url: safeUrl('monergism', q), label: 'Get Free eBook' };
-    return { url: safeUrl('gutenberg', q), label: 'Read Free Classic' };
+    if (u.indexOf('http') === 0) return { url: u, label: 'Read Free Book' };
+    if (cat === 'spirit') return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
+    return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Classic' };
   }
   function rBooks() {
     const f = (S.bkf || 'all').trim().toLowerCase();
