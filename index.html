@@ -604,37 +604,14 @@ applyFont();
       + '</div></div>';
   }
   function smartBookLink(b) {
-    const key = (b.Title || '').replace(/[\u2018\u2019]/g, "'").replace(/\(.*?\)/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
-    const verified = {
-      "desiring god": "www.desiringgod.org/books/desiring-god",
-      "don't waste your life": "www.desiringgod.org/books/dont-waste-your-life",
-      "seeing and savoring jesus christ": "www.desiringgod.org/books/seeing-and-savoring-jesus-christ",
-      "finally alive": "www.desiringgod.org/books/finally-alive",
-      "fifty reasons why jesus came to die": "www.desiringgod.org/books/fifty-reasons-why-jesus-came-to-die",
-      "humility": "www.desiringgod.org/articles/humility-is-not-hating-yourself",
-      "habits of grace": "www.desiringgod.org/books/habits-of-grace",
-      "the pilgrim's progress": "www.gutenberg.org/ebooks/131",
-      "the imitation of christ": "www.gutenberg.org/ebooks/1653",
-      "confessions": "www.gutenberg.org/ebooks/3296",
-      "the practice of the presence of god": "www.gutenberg.org/ebooks/5657",
-      "morning and evening": "www.gutenberg.org/ebooks/20707",
-      "as a man thinketh": "www.gutenberg.org/ebooks/4507",
-      "the power of concentration": "www.gutenberg.org/ebooks/1570",
-      "meditations": "www.gutenberg.org/ebooks/2680",
-      "self-help": "www.gutenberg.org/ebooks/935",
-      "acres of diamonds": "www.gutenberg.org/ebooks/368"
-    };
-    for (const k in verified) {
-      if (key === k || key.indexOf(k) === 0) return { url: HTTPS + verified[k], label: 'Read Free Book' };
-    }
+    const raw = (b.Read_URL || b.URL || b.Link || '').trim();
+    if (raw.indexOf('http') === 0) return { url: raw, label: 'Read Free Book' };
     const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
     const cat = (b.Category || '').trim().toLowerCase();
-    if (cat === 'spirit') {
-      return { url: HTTPS + 'www.' + 'monergism' + '.com/search?keywords=' + encodeURIComponent(clean) + '&format=All', label: 'Read Free Book' };
-    }
-    return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Book' };
+    if (cat === 'spirit') return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
+    return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Classic' };
   }
-    function rBooks() {
+  function rBooks() {
     const f = (S.bkf || 'all').trim().toLowerCase();
     const list = S.bk.filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
     document.getElementById('bkCount').textContent = list.length;
