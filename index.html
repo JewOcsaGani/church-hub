@@ -699,22 +699,6 @@ applyFont();
       live.innerHTML = '<div class="c-b" style="margin-top:6px">Tap any library button above to open direct results.</div>';
     }
   }
-      live.innerHTML = docs.length
-        ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:8px 0 6px">Free Full-Text Archive Matches:</div>'
-          + docs.map(doc => {
-            const url = HTTPS + 'archive.org/details/' + encodeURIComponent(doc.identifier);
-            const auth = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || 'Classic / Modern Text');
-            return '<div class="card" style="padding:12px;margin-bottom:8px">'
-              + '<div class="c-t" style="font-size:.98rem">' + escXml(doc.title) + (doc.year ? ' (' + escXml(doc.year) + ')' : '') + '</div>'
-              + '<div class="c-sub">' + escXml(auth) + '</div>'
-              + '<a href="' + url + '" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="margin-top:6px">Read Free Text</a>'
-              + '</div>';
-          }).join('')
-        : '<div class="c-b" style="margin-top:6px">Tap any of the 5 library buttons above for direct matches.</div>';
-    } catch {
-      live.innerHTML = '<div class="c-b" style="margin-top:6px">Tap any library button above to open direct results.</div>';
-    }
-  }
 
   // Giving
   function rGiv() {
