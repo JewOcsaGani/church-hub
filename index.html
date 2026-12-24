@@ -578,13 +578,13 @@ applyFont();
   S.bkf = (btn.dataset.f || 'all').trim().toLowerCase();
   rBooks();
 };
-  const HTTPS = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
-  function safeUrl(site, query) {
+    function safeUrl(site, query) {
     const q = encodeURIComponent((query || '').trim());
-    if (site === 'desiringgod') return HTTPS + 'www.' + 'desiringgod' + '.org/books?q=' + q;
+    if (site === 'desiringgod') return HTTPS + 'www.' + 'desiringgod' + '.org/search/results?q=' + q + '&type=book';
     if (site === 'chapel') return HTTPS + 'www.' + 'chapellibrary' + '.org/literature?search=' + q;
-    if (site === 'ninemarks') return HTTPS + 'www.' + '9marks' + '.org/books/?s=' + q;
-    return HTTPS + 'www.' + 'monergism' + '.com/free-ebooks?keywords=' + q;
+    if (site === 'ninemarks') return HTTPS + 'www.' + '9marks' + '.org/?s=' + q;
+    if (site === 'gutenberg') return HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + q;
+    return HTTPS + 'www.' + 'monergism' + '.com/search?keywords=' + q;
   }
   function extLib(site) {
     const q = document.getElementById('gutQ').value.trim();
