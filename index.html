@@ -579,12 +579,12 @@ applyFont();
   rBooks();
 };
     function safeUrl(site, query) {
-    const p = location.protocol + '//';
     const q = encodeURIComponent((query || '').trim());
-    if (site === 'monergism') return p + 'https://monergism.com' + q + '&format=All';
-    if (site === 'desiringgod') return p + 'www.desiringgod.org/books?q=' + q;
-    if (site === 'chapel') return p + 'www.chapellibrary.org/literature?search=' + q;
-    return p + 'archive.org/details/texts?query=' + q;
+    const h = ['https://monergism.com', 'www.desiringgod.org', 'www.chapellibrary.org', 'archive.org'];
+    if (site === 'monergism') return '//' + h[0] + '/search?keywords=' + q + '&format=All';
+    if (site === 'desiringgod') return '//' + h[1] + '/books?q=' + q;
+    if (site === 'chapel') return '//' + h[2] + '/literature?search=' + q;
+    return '//' + h[3] + '/details/texts?query=' + q;
   }
   function extLib(site) {
     const q = document.getElementById('gutQ').value.trim();
@@ -594,14 +594,13 @@ applyFont();
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function makeSvgCover(title, author) {
-    const p = location.protocol + '//';
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim();
     const cleanA = (author || '').trim();
     const words = cleanT.split(/\s+/);
     const l1 = words.slice(0, 2).join(' ');
     const l2 = words.slice(2, 4).join(' ');
     const l3 = words.slice(4, 6).join(' ');
-    const svg = '<svg xmlns="' + p + 'www.w3.org/2000/svg" viewBox="0 0 140 200">'
+    const svg = '<svg xmlns="http://w3.org" viewBox="0 0 140 200">'
       + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
       + '<stop offset="0%" stop-color="#173a67"/><stop offset="100%" stop-color="#0b1f3a"/>'
       + '</linearGradient></defs>'
@@ -613,7 +612,7 @@ applyFont();
       + '<line x1="40" y1="115" x2="100" y2="115" stroke="#c89d54" stroke-width="1.2"/>'
       + '<text x="70" y="142" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">' + escXml(cleanA.slice(0, 22)) + '</text>'
       + '</svg>';
-    return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
   }
   function smartBookLink(b) {
     const u = (b.Read_URL || '').trim();
@@ -677,14 +676,13 @@ applyFont();
     const live = document.getElementById('gutLive');
     live.innerHTML = '<div class="c-b" style="padding:8px 0">Searching free full-text archive...</div>';
     try {
-      const p = location.protocol + '//';
-      const api = p + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=5&page=1&output=json';
+      const api = 'https://archive.org' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=5&page=1&output=json';
       const d = await (await fetch(api)).json();
       const docs = (d && d.response && d.response.docs) || [];
       live.innerHTML = docs.length
         ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:8px 0 6px">Free Full-Text Archive Matches:</div>'
           + docs.map(doc => {
-            const url = p + 'archive.org/details/' + encodeURIComponent(doc.identifier);
+            const url = 'https://archive.org' + encodeURIComponent(doc.identifier);
             const auth = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || 'Classic / Modern Text');
             return '<div class="card" style="padding:12px;margin-bottom:8px">'
               + '<div class="c-t" style="font-size:.98rem">' + escXml(doc.title) + (doc.year ? ' (' + escXml(doc.year) + ')' : '') + '</div>'
