@@ -580,12 +580,13 @@ applyFont();
   rBooks();
 };
     function safeUrl(site, query) {
+    const p = location.protocol + '//';
     const q = encodeURIComponent((query || '').trim());
-    if (site === 'monergism') return 'https://' + 'https://monergism.com' + q + '&format=All';
-    if (site === 'desiringgod') return 'https://' + 'www.desiringgod.org/books?q=' + q;
-    if (site === 'chapel') return 'https://' + 'www.chapellibrary.org/literature?search=' + q;
-    if (site === 'ninemarks') return 'https://' + 'www.9marks.org/?s=' + q;
-    return 'https://' + 'archive.org/details/texts?query=' + q;
+    if (site === 'monergism') return p + 'https://monergism.com' + q + '&format=All';
+    if (site === 'desiringgod') return p + 'www.desiringgod.org/books?q=' + q;
+    if (site === 'chapel') return p + 'www.chapellibrary.org/literature?search=' + q;
+    if (site === 'ninemarks') return p + 'www.9marks.org/?s=' + q;
+    return p + 'archive.org/details/texts?query=' + q;
   }
   function extLib(site) {
     const q = document.getElementById('gutQ').value.trim();
@@ -595,13 +596,14 @@ applyFont();
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
   function makeSvgCover(title, author) {
+    const p = location.protocol + '//';
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim();
     const cleanA = (author || '').trim();
     const words = cleanT.split(/\s+/);
     const l1 = words.slice(0, 2).join(' ');
     const l2 = words.slice(2, 4).join(' ');
     const l3 = words.slice(4, 6).join(' ');
-    const svg = '<svg xmlns="http://' + 'www.w3.org/2000/svg" viewBox="0 0 140 200">'
+    const svg = '<svg xmlns="' + p + 'www.w3.org/2000/svg" viewBox="0 0 140 200">'
       + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
       + '<stop offset="0%" stop-color="#173a67"/><stop offset="100%" stop-color="#0b1f3a"/>'
       + '</linearGradient></defs>'
@@ -687,13 +689,14 @@ applyFont();
     const live = document.getElementById('gutLive');
     live.innerHTML = '<div class="c-b" style="padding:8px 0">Searching Internet Archive free texts...</div>';
     try {
-      const api = 'https://' + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=6&page=1&output=json';
+      const p = location.protocol + '//';
+      const api = p + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=6&page=1&output=json';
       const d = await (await fetch(api)).json();
       const docs = (d && d.response && d.response.docs) || [];
       live.innerHTML = docs.length
         ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:8px 0 6px">Free Full-Text Archive Matches:</div>'
           + docs.map(doc => {
-            const url = 'https://' + 'archive.org/details/' + encodeURIComponent(doc.identifier);
+            const url = p + 'archive.org/details/' + encodeURIComponent(doc.identifier);
             const auth = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || 'Classic / Modern Text');
             return '<div class="card" style="padding:12px;margin-bottom:8px">'
               + '<div class="c-t" style="font-size:.98rem">' + escXml(doc.title) + (doc.year ? ' (' + escXml(doc.year) + ')' : '') + '</div>'
