@@ -602,14 +602,12 @@ function extLib(site) {
       + '</div></div>';
   }
   function smartBookLink(b) {
-    const vals = Object.values(b || {});
-    const found = vals.find(v => String(v || '').trim().indexOf('http') === 0);
-    if (found) return { url: String(found).trim(), label: 'Read Free Book' };
-    const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
-    const cat = (b.Category || '').trim().toLowerCase();
-    if (cat === 'spirit') return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
-    return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Classic' };
-  }
+  const vals = Object.values(b || {});
+  const u = vals.find(v => /^https?:/i.test(String(v || '').trim()));
+  if (u) return { url: String(u).trim(), label: 'Read Free Book' };
+  const q = encodeURIComponent((b.Title || '') + ' ' + (b.Author || '') + ' free pdf');
+  return { url: HTTPS + 'www.' + 'google' + '.com/search?q=' + q, label: 'Find Free PDF' };
+}
   function rBooks() {
   const cat = (S.bkf || 'all').trim().toLowerCase();
   const q = (document.getElementById('gutQ')?.value || '').trim().toLowerCase();
@@ -629,10 +627,21 @@ function extLib(site) {
       + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">' + link.label + '</a></div></div></div>';
   }).join('') : '<div class="card"><div class="c-b">No curated match—tap a library button above to search free books.</div></div>';
 }
+let libTimer = null;
 function liveFilterLib() {
   const q = document.getElementById('gutQ').value.trim();
   rBooks();
-  document.getElementById('gutRes').innerHTML = q ? '<div class="c-b" style="margin-top:8px">Tap Monergism, Desiring God, Chapel Library, or 9Marks above to search free books for "' + escXml(q) + '".</div>' : '';
+  clearTimeout(libTimer);
+  const out = document.getElementById('gutRes');
+  if (!q) { out.innerHTML = ''; return; }
+  out.innerHTML = '<div class="c-b" style="margin-top:8px">Searching free books...</div>';
+  libTimer = setTimeout(async () => {
+    try {
+      const r = await fetch(HTTPS + 'openlibrary' + '.org/search.json?limit=8&q=' + encodeURIComponent(q));
+      const docs = (await r.json()).docs || [];
+      out.innerHTML = docs.length ? docs.map(d => '<div class="card" style="padding:10px;margin-top:8px"><div class="c-t">' + escXml(d.title) + '</div><div class="c-sub">' + escXml((d.author_name || []).join(', ')) + '</div><a href="' + HTTPS + 'openlibrary' + '.org' + d.key + '" target="_blank" rel="noopener" class="btn btn-n btn-sm" style="margin-top:6px">Read / Preview Free</a></div>').join('') : '<div class="c-b" style="margin-top:8px">No Open Library matches—tap Monergism, Desiring God, Chapel Library, or 9Marks above.</div>';
+    } catch { out.innerHTML = ''; }
+  }, 450);
 }
 
   // Giving
