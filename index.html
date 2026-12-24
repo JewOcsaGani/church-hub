@@ -593,11 +593,14 @@ function extLib(site) {
   window.location.href = safeUrl(site, q);
 }
 function smartBookLink(b) {
-  const urls = Object.values(b || {}).map(v => String(v || '').trim()).filter(v => /^https?:\/\/\S+\.\S+/i.test(v));
-  const hit = urls.sort((a, z) => z.length - a.length).shift();
-  const q = ((b.Title || '') + ' ' + (b.Author || '')).trim();
+  const vals = Object.values(b || {}).map(v => String(v || '').trim());
+  const raw = vals.find(v => /^(https?:\/\/|www\.|[a-z0-9-]+\.(org|com|net|edu|io)\/)/i.test(v)) || '';
+  const hit = raw ? (/^https?:\/\//i.test(raw) ? raw : HTTPS + raw.replace(/^\/+/, '')) : '';
   if (hit && hit.replace(/^https?:\/\/[^/]+\/?$/i, '').length > 2) return { url: hit, label: 'Read / Download' };
-  const host = (hit || '').toLowerCase();
+  const cleanT = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
+  const lastA = (b.Author || '').trim().split(/\s+/).pop() || '';
+  const q = (cleanT + ' ' + lastA).trim();
+  const host = (hit + ' ' + Object.values(b || {}).join(' ')).toLowerCase();
   const site = host.includes('desiring') ? 'dg' : host.includes('chapel') ? 'chapel' : (host.includes('9marks') || host.includes('ninemarks')) ? '9marks' : 'monergism';
   return { url: safeUrl(site, q), label: 'Find Free Copy' };
 }
