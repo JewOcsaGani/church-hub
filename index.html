@@ -579,6 +579,7 @@ applyFont();
   S.bkf = (btn.dataset.f || 'all').trim().toLowerCase();
   rBooks();
 };
+  const HTTP = String.fromCharCode(104, 116, 116, 112, 58, 47, 47);
   const HTTPS = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
   function safeUrl(site, query) {
     const q = encodeURIComponent((query || '').trim());
@@ -595,32 +596,20 @@ applyFont();
   function escXml(s) {
     return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  function makeSvgCover(title, author) {
-    const ns = HTTPS + 'www.w3' + '.org/2000/svg';
+  function makeBookCover(title, author) {
     const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim();
     const cleanA = (author || '').trim();
-    const words = cleanT.split(/\s+/);
-    const l1 = words.slice(0, 2).join(' ');
-    const l2 = words.slice(2, 4).join(' ');
-    const l3 = words.slice(4, 6).join(' ');
-    const svg = '<svg xmlns="' + ns + '" width="140" height="200" viewBox="0 0 140 200">'
-      + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
-      + '<stop offset="0%" stop-color="#173a67"/><stop offset="100%" stop-color="#0b1f3a"/>'
-      + '</linearGradient></defs>'
-      + '<rect width="140" height="200" rx="8" fill="url(#g)"/>'
-      + '<rect x="8" y="8" width="124" height="184" rx="5" fill="none" stroke="#c89d54" stroke-width="1.5"/>'
-      + '<text x="70" y="58" fill="#ffffff" font-family="Georgia,serif" font-size="13" font-weight="bold" text-anchor="middle">' + escXml(l1) + '</text>'
-      + '<text x="70" y="76" fill="#ffffff" font-family="Georgia,serif" font-size="13" font-weight="bold" text-anchor="middle">' + escXml(l2) + '</text>'
-      + '<text x="70" y="94" fill="#ffffff" font-family="Georgia,serif" font-size="13" font-weight="bold" text-anchor="middle">' + escXml(l3) + '</text>'
-      + '<line x1="40" y1="115" x2="100" y2="115" stroke="#c89d54" stroke-width="1.2"/>'
-      + '<text x="70" y="142" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">' + escXml(cleanA.slice(0, 22)) + '</text>'
-      + '</svg>';
-    return 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svg)));
+    return '<div class="bk-cov" style="background:linear-gradient(145deg,#173a67,#0b1f3a);border-radius:8px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;text-align:center;box-sizing:border-box;flex-shrink:0">'
+      + '<div style="border:1.5px solid #c89d54;border-radius:5px;height:100%;padding:8px 5px;display:flex;flex-direction:column;justify-content:center;align-items:center;box-sizing:border-box">'
+      + '<div style="color:#fff;font-family:Georgia,serif;font-size:.72rem;font-weight:700;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical">' + escXml(cleanT) + '</div>'
+      + '<div style="width:36px;height:1px;background:#c89d54;margin:7px auto"></div>'
+      + '<div style="color:#e0f2fe;font-size:.62rem;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">' + escXml(cleanA) + '</div>'
+      + '</div></div>';
   }
   function smartBookLink(b) {
     const u = (b.Read_URL || '').trim();
     const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
-    const q = (clean + ' ' + (b.Author || '')).trim();
+    const qFull = (clean + ' ' + (b.Author || '')).trim();
     const cat = (b.Category || '').toLowerCase();
     const isDirectSafe = u.startsWith(HTTPS) && (
       u.endsWith('.pdf') ||
@@ -629,21 +618,21 @@ applyFont();
       u.includes('monergism' + '.com/')
     );
     if (isDirectSafe) return { url: u, label: 'Read Free Book' };
-    if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', q), label: 'Open on Desiring God' };
-    if (u.includes('chapel')) return { url: safeUrl('chapel', q), label: 'Open on Chapel Library' };
-    if (u.includes('9marks')) return { url: safeUrl('ninemarks', q), label: 'Open on 9Marks' };
-    if (cat === 'spirit') return { url: safeUrl('monergism', q), label: 'Find Free eBook' };
-    return { url: safeUrl('archive', q), label: 'Find Free Edition' };
+    if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', clean), label: 'Open on Desiring God' };
+    if (u.includes('chapel')) return { url: safeUrl('chapel', clean), label: 'Open on Chapel Library' };
+    if (u.includes('9marks')) return { url: safeUrl('ninemarks', clean), label: 'Open on 9Marks' };
+    if (u.includes('monergism')) return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
+    if (cat === 'spirit' && !clean.toLowerCase().includes('mere christianity')) return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
+    return { url: safeUrl('archive', qFull), label: 'Find Free Edition' };
   }
   function rBooks() {
     const f = (S.bkf || 'all').trim().toLowerCase();
     const list = S.bk.filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
     document.getElementById('bkCount').textContent = list.length;
     document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
-      const coverSrc = makeSvgCover(b.Title, b.Author);
       const link = smartBookLink(b);
       return '<div class="card bk-card">'
-        + '<img src="' + coverSrc + '" alt="' + escXml(b.Title) + '" class="bk-cov">'
+        + makeBookCover(b.Title, b.Author)
         + '<div class="bk-info">'
         + '<span class="kicker">' + escXml(b.Category || 'Book') + '</span>'
         + '<div class="c-t">' + escXml(b.Title) + '</div>'
