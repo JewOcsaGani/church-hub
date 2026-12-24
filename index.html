@@ -603,19 +603,52 @@ applyFont();
       + '<div style="color:#cbd5e1;font-size:.52rem;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%">' + escXml(cleanA) + '</div>'
       + '</div></div>';
   }
-  function smartBookLink(b) {
-    const u = (b.Read_URL || '').trim();
+    function smartBookLink(b) {
+    const raw = (b.Read_URL || b.URL || b.Link || b.url || '').trim();
+    if (raw.indexOf('http') === 0) return { url: raw, label: 'Read Free Book' };
+    const key = (b.Title || '').replace(/\(.*?\)/g, '').trim().toLowerCase();
+    const map = {
+      "desiring god": "www.desiringgod.org/books/desiring-god",
+      "don't waste your life": "www.desiringgod.org/books/dont-waste-your-life",
+      "seeing and savoring jesus christ": "www.desiringgod.org/books/seeing-and-savoring-jesus-christ",
+      "finally alive": "www.desiringgod.org/books/finally-alive",
+      "fifty reasons why jesus came to die": "www.desiringgod.org/books/fifty-reasons-why-jesus-came-to-die",
+      "humility: the joy of self-forgetfulness": "www.desiringgod.org/books/humility",
+      "habits of grace": "www.desiringgod.org/books/habits-of-grace",
+      "how can i be sure i'm a christian?": "www.desiringgod.org/books/how-can-i-be-sure-im-a-christian",
+      "the pilgrim's progress": "www.gutenberg.org/ebooks/131",
+      "the imitation of christ": "www.gutenberg.org/ebooks/1653",
+      "confessions": "www.gutenberg.org/ebooks/3296",
+      "the practice of the presence of god": "www.gutenberg.org/ebooks/5657",
+      "religious affections": "www.gutenberg.org/ebooks/41145",
+      "the bondage of the will": "www.gutenberg.org/ebooks/32071",
+      "all of grace": "www.gutenberg.org/ebooks/20892",
+      "morning and evening": "www.gutenberg.org/ebooks/20707",
+      "the rare jewel of christian contentment": "www.gutenberg.org/ebooks/22706",
+      "the bruised reed": "www.gutenberg.org/ebooks/50821",
+      "communion with god": "www.gutenberg.org/ebooks/45706",
+      "the mortification of sin": "www.gutenberg.org/ebooks/45699",
+      "as a man thinketh": "www.gutenberg.org/ebooks/4507",
+      "self-control, its kingship and majesty": "www.gutenberg.org/ebooks/18691",
+      "the power of concentration": "www.gutenberg.org/ebooks/48141",
+      "meditations": "www.gutenberg.org/ebooks/2680",
+      "enchiridion": "www.gutenberg.org/ebooks/45109",
+      "the autobiography of benjamin franklin": "www.gutenberg.org/ebooks/20203",
+      "self-help": "www.gutenberg.org/ebooks/935",
+      "acres of diamonds": "www.gutenberg.org/ebooks/368",
+      "discourses on a sober and temperate life": "www.gutenberg.org/ebooks/16779",
+      "keeping fit all the way": "www.gutenberg.org/ebooks/33841",
+      "strength and how to obtain it": "www.gutenberg.org/ebooks/42506",
+      "massage and exercises combined": "www.gutenberg.org/ebooks/36148",
+      "eat and grow thin": "www.gutenberg.org/ebooks/24844",
+      "health and happiness": "www.gutenberg.org/ebooks/51519"
+    };
+    if (map[key]) return { url: HTTPS + map[key], label: 'Read Free Book' };
     const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
     const cat = (b.Category || '').trim().toLowerCase();
-    if (u.indexOf('http') === 0) return { url: u, label: 'Read Free Book' };
     if (cat === 'spirit') return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
     return { url: HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + encodeURIComponent(clean), label: 'Read Free Classic' };
   }
-  function rBooks() {
-    const f = (S.bkf || 'all').trim().toLowerCase();
-    const list = S.bk.filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
-    document.getElementById('bkCount').textContent = list.length;
-    document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
       const link = smartBookLink(b);
       return '<div class="card bk-card">'
         + makeBookCover(b.Title, b.Author)
