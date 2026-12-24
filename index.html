@@ -584,7 +584,6 @@ applyFont();
     if (site === 'monergism') return p + 'https://monergism.com' + q + '&format=All';
     if (site === 'desiringgod') return p + 'www.desiringgod.org/books?q=' + q;
     if (site === 'chapel') return p + 'www.chapellibrary.org/literature?search=' + q;
-    if (site === 'ninemarks') return p + 'www.9marks.org/?s=' + q;
     return p + 'archive.org/details/texts?query=' + q;
   }
   function extLib(site) {
@@ -621,7 +620,6 @@ applyFont();
     const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
     const q = (clean + ' ' + (b.Author || '')).trim();
     const cat = (b.Category || '').toLowerCase();
-    const isModern = u.includes('desiringgod') || u.includes('chapellibrary') || u.includes('9marks');
     const isDirectSafe = u.startsWith('http') && (
       u.endsWith('.pdf') ||
       u.includes('desiringgod.org/books/') ||
@@ -631,8 +629,7 @@ applyFont();
     if (isDirectSafe) return { url: u, label: 'Read Free Book' };
     if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', q), label: 'Open on Desiring God' };
     if (u.includes('chapel')) return { url: safeUrl('chapel', q), label: 'Open on Chapel Library' };
-    if (u.includes('9marks')) return { url: safeUrl('ninemarks', q), label: 'Open on 9Marks' };
-    if (cat === 'spirit' || isModern) return { url: safeUrl('monergism', q), label: 'Find Free eBook' };
+    if (cat === 'spirit') return { url: safeUrl('monergism', q), label: 'Find Free eBook' };
     return { url: safeUrl('archive', q), label: 'Find Free Edition' };
   }
   function rBooks() {
@@ -659,17 +656,9 @@ applyFont();
     if (!q) { out.innerHTML = ''; return; }
     const ql = q.toLowerCase();
     const hits = S.bk.filter(b => (b.Title + ' ' + b.Author + ' ' + (b.Summary || '')).toLowerCase().includes(ql));
-    const chips = [
-      ['Monergism (Classics & Modern)', safeUrl('monergism', q), 'btn-n'],
-      ['Desiring God (Modern PDFs)', safeUrl('desiringgod', q), 'btn-g'],
-      ['Chapel Library (Free PDFs)', safeUrl('chapel', q), 'btn-o'],
-      ['9Marks (Modern Church)', safeUrl('ninemarks', q), 'btn-o'],
-      ['Internet Archive (All Eras)', safeUrl('archive', q), 'btn-o']
-    ].map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener" class="btn ' + x[2] + ' btn-sm">' + x[0] + '</a>').join('');
-    let html = '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:10px 0 6px">Search "' + escXml(q) + '" across Free Classic & Modern Libraries:</div>'
-      + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' + chips + '</div>';
+    let html = '';
     if (hits.length) {
-      html += '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:6px">Church Curated Matches (' + hits.length + '):</div>'
+      html += '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:10px 0 6px">Church Curated Matches (' + hits.length + '):</div>'
         + hits.map(b => {
           const link = smartBookLink(b);
           return '<div class="card" style="padding:12px;margin-bottom:8px">'
@@ -686,10 +675,10 @@ applyFont();
     if (!q) return;
     liveFilterLib();
     const live = document.getElementById('gutLive');
-    live.innerHTML = '<div class="c-b" style="padding:8px 0">Searching Internet Archive free texts...</div>';
+    live.innerHTML = '<div class="c-b" style="padding:8px 0">Searching free full-text archive...</div>';
     try {
       const p = location.protocol + '//';
-      const api = p + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=6&page=1&output=json';
+      const api = p + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&rows=5&page=1&output=json';
       const d = await (await fetch(api)).json();
       const docs = (d && d.response && d.response.docs) || [];
       live.innerHTML = docs.length
@@ -703,9 +692,9 @@ applyFont();
               + '<a href="' + url + '" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="margin-top:6px">Read Free Text</a>'
               + '</div>';
           }).join('')
-        : '<div class="c-b">Use the 5 free library buttons above for direct results.</div>';
+        : '<div class="c-b" style="margin-top:6px">Tap Monergism, Desiring God, Chapel Library, or Archive.org above for direct matches.</div>';
     } catch {
-      live.innerHTML = '<div class="c-b">Tap any of the 5 free library buttons above to open direct results.</div>';
+      live.innerHTML = '<div class="c-b" style="margin-top:6px">Tap any library button above to open direct results.</div>';
     }
   }
 
