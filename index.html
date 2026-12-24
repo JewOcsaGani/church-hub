@@ -580,13 +580,13 @@ applyFont();
 };
   const HTTPS = String.fromCharCode(104, 116, 116, 112, 115, 58, 47, 47);
   function safeUrl(site, query) {
-    const q = encodeURIComponent((query || '').trim());
-    if (site === 'desiringgod') return HTTPS + 'www.' + 'desiringgod' + '.org/books?q=' + q;
-    if (site === 'chapel') return HTTPS + 'www.' + 'chapellibrary' + '.org/literature?search=' + q;
-    if (site === 'ninemarks') return HTTPS + 'www.' + '9marks' + '.org/?s=' + q;
-    if (site === 'gutenberg') return HTTPS + 'www.' + 'gutenberg' + '.org/ebooks/search/?query=' + q;
-    if (site === 'fadedpage') return HTTPS + 'www.' + 'fadedpage' + '.com/csearch.php?title=' + q;
-    return HTTPS + 'www.' + 'monergism' + '.com/search?keywords=' + q + '&format=All';
+    const q = (query || '').trim();
+    const g = HTTPS + 'www.' + 'google' + '.com/search?q=';
+    if (site === 'desiringgod') return g + encodeURIComponent('site:desiringgod.org/books ' + q);
+    if (site === 'chapel') return g + encodeURIComponent('site:chapellibrary.org ' + q + ' pdf');
+    if (site === 'ninemarks') return g + encodeURIComponent('site:9marks.org ' + q);
+    if (site === 'gutenberg') return g + encodeURIComponent('site:gutenberg.org/ebooks ' + q);
+    return g + encodeURIComponent('site:monergism.com ' + q + ' ebook');
   }
   function extLib(site) {
     const q = document.getElementById('gutQ').value.trim();
@@ -608,56 +608,15 @@ applyFont();
   function smartBookLink(b) {
     const u = (b.Read_URL || '').trim();
     const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
+    const q = (clean + ' ' + (b.Author || '')).trim();
     const cat = (b.Category || '').trim().toLowerCase();
-    const isDirectSafe = u.startsWith(HTTPS) && (
-      u.endsWith('.pdf') ||
-      u.includes('desiringgod' + '.org/books/') ||
-      u.includes('chapellibrary' + '.org/book/') ||
-      u.includes('monergism' + '.com/') ||
-      u.includes('9marks' + '.org/')
-    );
-    if (isDirectSafe) return { url: u, label: 'Read Free Book' };
-    if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', clean), label: 'Open on Desiring God' };
-    if (u.includes('chapel')) return { url: safeUrl('chapel', clean), label: 'Open on Chapel Library' };
-    if (u.includes('9marks')) return { url: safeUrl('ninemarks', clean), label: 'Open on 9Marks' };
-    if (clean.toLowerCase().includes('mere christianity')) return { url: safeUrl('fadedpage', 'Mere Christianity'), label: 'Read Free Classic' };
-    if (cat === 'spirit') return { url: safeUrl('monergism', clean), label: 'Find Free eBook' };
-    return { url: safeUrl('gutenberg', clean), label: 'Read Free Classic' };
-  }
-  function rBooks() {
-    const f = (S.bkf || 'all').trim().toLowerCase();
-    const list = S.bk.filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
-    document.getElementById('bkCount').textContent = list.length;
-    document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
-      const link = smartBookLink(b);
-      return '<div class="card bk-card">'
-        + makeBookCover(b.Title, b.Author)
-        + '<div class="bk-info">'
-        + '<span class="kicker">' + escXml(b.Category || 'Book') + '</span>'
-        + '<div class="c-t">' + escXml(b.Title) + '</div>'
-        + '<div class="c-sub">' + escXml(b.Author) + '</div>'
-        + '<div class="c-b">' + escXml(b.Summary || '') + '</div>'
-        + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">' + link.label + '</a></div>'
-        + '</div></div>';
-    }).join('') : '<div class="card"><div class="c-b">No books in this category yet.</div></div>';
-  }
-  function liveFilterLib() {
-    const q = document.getElementById('gutQ').value.trim();
-    const out = document.getElementById('gutRes');
-    if (!q) { out.innerHTML = ''; return; }
-    const ql = q.toLowerCase();
-    const hits = S.bk.filter(b => (b.Title + ' ' + b.Author + ' ' + (b.Summary || '')).toLowerCase().includes(ql));
-    out.innerHTML = hits.length
-      ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:10px 0 6px">Church Curated Matches (' + hits.length + '):</div>'
-        + hits.map(b => {
-          const link = smartBookLink(b);
-          return '<div class="card" style="padding:12px;margin-bottom:8px">'
-            + '<div class="c-t" style="font-size:1rem">' + escXml(b.Title) + '</div>'
-            + '<div class="c-sub">' + escXml(b.Author) + '</div>'
-            + '<a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-n btn-sm" style="margin-top:6px">' + link.label + '</a>'
-            + '</div>';
-        }).join('')
-      : '<div class="c-b" style="margin-top:8px">No curated match—tap Monergism, Desiring God, Chapel Library, or 9Marks above to search free full-text books!</div>';
+    if (u.startsWith(HTTPS) && u.length > 26) return { url: u, label: 'Read Free Book' };
+    if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', q), label: 'Get Free PDF' };
+    if (u.includes('chapel')) return { url: safeUrl('chapel', q), label: 'Get Free PDF' };
+    if (u.includes('9marks')) return { url: safeUrl('ninemarks', q), label: 'Read on 9Marks' };
+    if (u.includes('gutenberg')) return { url: safeUrl('gutenberg', q), label: 'Read Free Classic' };
+    if (cat === 'spirit') return { url: safeUrl('monergism', q), label: 'Get Free eBook' };
+    return { url: safeUrl('gutenberg', q), label: 'Read Free Classic' };
   }
 
   // Giving
