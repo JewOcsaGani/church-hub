@@ -597,12 +597,10 @@ function smartBookLink(b) {
   const raw = vals.find(v => /^(https?:\/\/|www\.|[a-z0-9-]+\.(org|com|net|edu|io)\/)/i.test(v)) || '';
   const hit = raw ? (/^https?:\/\//i.test(raw) ? raw : HTTPS + raw.replace(/^\/+/, '')) : '';
   if (hit && hit.replace(/^https?:\/\/[^/]+\/?$/i, '').length > 2) return { url: hit, label: 'Read / Download' };
-  const cleanT = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
-  const lastA = (b.Author || '').trim().split(/\s+/).pop() || '';
-  const q = (cleanT + ' ' + lastA).trim();
-  const host = (hit + ' ' + Object.values(b || {}).join(' ')).toLowerCase();
+  const mainTitle = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
+  const host = (hit + ' ' + vals.join(' ')).toLowerCase();
   const site = host.includes('desiring') ? 'dg' : host.includes('chapel') ? 'chapel' : (host.includes('9marks') || host.includes('ninemarks')) ? '9marks' : 'monergism';
-  return { url: safeUrl(site, q), label: 'Find Free Copy' };
+  return { url: safeUrl(site, mainTitle), label: 'Find Free Copy' };
 }
 function escXml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -637,6 +635,11 @@ function makeBookCover(title, author) {
   }).join('') : '<div class="card"><div class="c-b">No curated match—tap a library button above to search free books.</div></div>';
 }
 let libTimer = null;
+function copyBookRow(cat, title, author, url) {
+  const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
+  const row = Array.of(clean(cat || 'Spirit'), clean(title), clean(author), '', clean(url)).join('\t');
+  copyTxt(row, 'Sheet row copied!');
+}
 function liveFilterLib() {
   const q = document.getElementById('gutQ').value.trim();
   rBooks();
@@ -648,7 +651,12 @@ function liveFilterLib() {
     try {
       const r = await fetch(HTTPS + 'openlibrary' + '.org/search.json?limit=8&q=' + encodeURIComponent(q));
       const docs = (await r.json()).docs || [];
-      out.innerHTML = docs.length ? docs.map(d => '<div class="card" style="padding:10px;margin-top:8px"><div class="c-t">' + escXml(d.title) + '</div><div class="c-sub">' + escXml((d.author_name || []).join(', ')) + '</div><a href="' + HTTPS + 'openlibrary' + '.org' + d.key + '" target="_blank" rel="noopener" class="btn btn-n btn-sm" style="margin-top:6px">Read / Preview Free</a></div>').join('') : '<div class="c-b" style="margin-top:8px">No Open Library matches—tap Monergism, Desiring God, Chapel Library, or 9Marks above.</div>';
+      const cat = (S.bkf && S.bkf !== 'all') ? S.bkf.charAt(0).toUpperCase() + S.bkf.slice(1) : 'Spirit';
+      out.innerHTML = docs.length ? docs.map(d => {
+        const u = HTTPS + 'openlibrary' + '.org' + d.key;
+        const au = (d.author_name || Array.of()).join(', ');
+        return '<div class="card" style="padding:10px;margin-top:8px"><div class="c-t">' + escXml(d.title) + '</div><div class="c-sub">' + escXml(au) + '</div><div class="bk-act"><a href="' + u + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">Read / Preview Free</a><button type="button" class="btn btn-g btn-sm" onclick="copyBookRow(\'' + escXml(cat) + '\',\'' + escXml(d.title).replace(/'/g, '') + '\',\'' + escXml(au).replace(/'/g, '') + '\',\'' + u + '\')">Copy Sheet Row</button></div></div>';
+      }).join('') : '<div class="c-b" style="margin-top:8px">No Open Library matches—tap Monergism, Desiring God, Chapel Library, or 9Marks above.</div>';
     } catch { out.innerHTML = ''; }
   }, 450);
 }
