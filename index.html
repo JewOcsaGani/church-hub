@@ -578,112 +578,133 @@ applyFont();
   S.bkf = (btn.dataset.f || 'all').trim().toLowerCase();
   rBooks();
 };
+    function safeUrl(site, query) {
+    const q = encodeURIComponent((query || '').trim());
+    if (site === 'monergism') return 'https://' + 'https://monergism.com' + q + '&format=All';
+    if (site === 'desiringgod') return 'https://' + 'www.desiringgod.org/books?q=' + q;
+    if (site === 'chapel') return 'https://' + 'www.chapellibrary.org/literature?search=' + q;
+    if (site === 'ninemarks') return 'https://' + 'www.9marks.org/?s=' + q;
+    return 'https://' + 'archive.org/details/texts?query=' + q;
+  }
   function extLib(site) {
-  const q = encodeURIComponent(document.getElementById('gutQ').value.trim());
-  const map = {
-    monergism: q ? 'https://www.monergism.com' + '/search?keywords=' + q + '&format=All' : 'https://www.monergism.com' + '/topics/free-ebooks',
-    desiringgod: q ? 'https://www.desiringgod.org' + '/search/results?q=' + q + '#gsc.tab=0&gsc.q=' + q : 'https://www.desiringgod.org' + '/books/all',
-    chapel: q ? 'https://www.chapellibrary.org' + '/books?search=' + q : 'https://www.chapellibrary.org' + '/books',
-    archive: q ? 'https://archive.org' + '/details/texts?query=' + q + '+AND+loans__status__status%3A%22-1%22' : 'https://archive.org' + '/details/texts?query=christian+theology+AND+loans__status__status%3A%22-1%22'
-  };
-  window.open(map[site], '_blank');
-}
+    const q = document.getElementById('gutQ').value.trim();
+    window.open(safeUrl(site, q), '_blank', 'noopener');
+  }
   function makeSvgCover(title, author) {
-    const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim().slice(0, 34);
-    const cleanA = (author || '').trim().slice(0, 24);
+    const cleanT = (title || 'Book').replace(/\(.*?\)/g, '').trim();
+    const cleanA = (author || '').trim();
     const words = cleanT.split(/\s+/);
-    const l1 = words.slice(0, 2).join(' '), l2 = words.slice(2, 4).join(' '), l3 = words.slice(4, 6).join(' ');
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="140" height="200" viewBox="0 0 140 200">
-      <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#0f294a"/><stop offset="100%" stop-color="#1e497d"/></linearGradient></defs>
-      <rect width="140" height="200" rx="8" fill="url(#g)"/>
-      <rect x="8" y="8" width="124" height="184" rx="5" fill="none" stroke="#c89d54" stroke-width="1.5" stroke-opacity="0.7"/>
-      <text x="70" y="58" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">${l1}</text>
-      <text x="70" y="76" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">${l2}</text>
-      <text x="70" y="94" fill="#ffffff" font-family="sans-serif" font-size="13" font-weight="800" text-anchor="middle">${l3}</text>
-      <line x1="40" y1="115" x2="100" y2="115" stroke="#c89d54" stroke-width="1.5"/>
-      <text x="70" y="142" fill="#e0f2fe" font-family="sans-serif" font-size="10" font-weight="600" text-anchor="middle">${cleanA}</text>
-    </svg>`;
+    const l1 = words.slice(0, 2).join(' ');
+    const l2 = words.slice(2, 4).join(' ');
+    const l3 = words.slice(4, 6).join(' ');
+    const svg = '<svg xmlns="http://w3.org" viewBox="0 0 140 200">'
+      + '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+      + '<stop offset="0%" stop-color="#173a67"/><stop offset="100%" stop-color="#0b1f3a"/>'
+      + '</linearGradient></defs>'
+      + '<rect width="140" height="200" rx="8" fill="url(#g)"/>'
+      + '<rect x="8" y="8" width="124" height="184" rx="5" fill="none" stroke="#c89d54" stroke-width="1.5"/>'
+      + '<text x="70" y="58" fill="#ffffff" font-family="Georgia,serif" font-size="13" font-weight="bold" text-anchor="middle">' + escXml(l1) + '</text>'
+      + '<text x="70" y="76" fill="#ffffff" font-family="Georgia,serif" font-size="13" font-weight="bold" text-anchor="middle">' + escXml(l2) + '</text>'
+      + '<text x="70" y="94" fill="#ffffff" font-family="Georgia,serif" font-size="13" font-weight="bold" text-anchor="middle">' + escXml(l3) + '</text>'
+      + '<line x1="40" y1="115" x2="100" y2="115" stroke="#c89d54" stroke-width="1.2"/>'
+      + '<text x="70" y="142" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="10" text-anchor="middle">' + escXml(cleanA.slice(0, 22)) + '</text>'
+      + '</svg>';
     return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
   }
-async function hydrateCovers() {
-  Object.keys(localStorage).filter(k => k.startsWith('jsbc_cov')).forEach(k => localStorage.removeItem(k));
-}
-function smartBookLink(b) {
-  const u = (b.Read_URL || '').trim();
-  const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
-  const q = encodeURIComponent(clean + ' ' + (b.Author || ''));
-  if (!u.startsWith('http')) return null;
-    if (u.includes('gutenberg.org/ebooks/') || u.includes('/authorsspeakers/') || u.includes('crucial-questions-booklets')) {
-    const isSpirit = (b.Category || '').trim().toLowerCase() === 'spirit';
-    const base = u.includes('ligonier') ? 'https://' + 'www.ligonier' + '.org/search?q=' : (isSpirit ? 'https://' + 'www.monergism' + '.com/search?keywords=' : 'https://' + 'archive.org' + '/search?query=');
-    return { url: base + encodeURIComponent(clean), label: 'Search Free Copy Online' };
+  function escXml(s) {
+    return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   }
-  if (u.endsWith('.pdf')) return { url: u, label: 'Download Free PDF' };
-  return { url: u, label: 'Open Free eBook Page' };
-}
-function rBooks() {
+  function smartBookLink(b) {
+    const u = (b.Read_URL || '').trim();
+    const clean = (b.Title || '').replace(/\(.*?\)/g, '').trim();
+    const q = (clean + ' ' + (b.Author || '')).trim();
+    const cat = (b.Category || '').toLowerCase();
+    const isModern = u.includes('desiringgod') || u.includes('chapellibrary') || u.includes('9marks');
+    const isDirectSafe = u.startsWith('http') && (
+      u.endsWith('.pdf') ||
+      u.includes('desiringgod.org/books/') ||
+      u.includes('chapellibrary.org/book/') ||
+      u.includes('https://monergism.com')
+    );
+    if (isDirectSafe) return { url: u, label: 'Read Free Book' };
+    if (u.includes('desiringgod')) return { url: safeUrl('desiringgod', q), label: 'Open on Desiring God' };
+    if (u.includes('chapel')) return { url: safeUrl('chapel', q), label: 'Open on Chapel Library' };
+    if (u.includes('9marks')) return { url: safeUrl('ninemarks', q), label: 'Open on 9Marks' };
+    if (cat === 'spirit' || isModern) return { url: safeUrl('monergism', q), label: 'Find Free eBook' };
+    return { url: safeUrl('archive', q), label: 'Find Free Edition' };
+  }
+  function rBooks() {
     const f = (S.bkf || 'all').trim().toLowerCase();
-  const list = S.bk.map((b, idx) => ({ ...b, _idx: idx }))
-    .filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
-  document.getElementById('bkCount').textContent = list.length;
-  document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
-    const coverSrc = makeSvgCover(b.Title, b.Author);
-    const link = smartBookLink(b);
-    return `<div class="card bk-card">
-      <img src="${coverSrc}" alt="${b.Title}" class="bk-cov" />
-      <div class="bk-info">
-        <span class="kicker">${b.Category || 'Book'}</span><div class="c-t">${b.Title || ''}</div><div class="bk-auth">${b.Author || ''}</div>
-        <div class="c-b">${b.Summary || ''}</div>
-        ${link ? `<div class="bk-act"><a href="${link.url}" target="_blank" rel="noopener" class="btn btn-p btn-sm">${link.label}</a></div>` : ''}
-      </div></div>`;
-  }).join('') : `<div class="card"><div class="c-b">No books in this category.</div></div>`;
-  hydrateCovers();
-}
-    function liveFilterLib() {
-  const q = document.getElementById('gutQ').value.trim().toLowerCase();
-  const out = document.getElementById('gutRes');
-  if (!q) { out.innerHTML = ''; return; }
-  const enc = encodeURIComponent(q);
-  const hits = S.bk.filter(b => (b.Title + b.Author + b.Summary).toLowerCase().includes(q));
-  const uMon = 'https://www.monergism.com' + '/search?keywords=' + enc + '&format=All';
-  const uDg = 'https://www.desiringgod.org' + '/search/results?q=' + enc;
-  const uCh = 'https://www.chapellibrary.org' + '/books?search=' + enc;
-  const uAr = 'https://archive.org' + '/details/texts?query=' + enc + '+AND+loans__status__status%3A%22-1%22';
-  let html = `<div style="font-size:.85rem;font-weight:800;color:var(--navy);margin:6px 0;">Search "${q}" in Free Public-Domain &amp; Reformed Libraries:</div>
-  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">
-    <a href="${uMon}" target="_blank" rel="noopener" class="btn btn-n btn-sm">Monergism Free eBooks</a>
-    <a href="${uDg}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Desiring God Free Books</a>
-    <a href="${uCh}" target="_blank" rel="noopener" class="btn btn-g btn-sm">Chapel Library</a>
-    <a href="${uAr}" target="_blank" rel="noopener" class="btn btn-o btn-sm">Archive Public Domain Only</a>
-  </div>`;
-  if (hits.length) {
-    html += `<div style="font-size:.85rem;font-weight:800;color:var(--sky-d);margin-bottom:6px;">Matching Church Curated Books (${hits.length}):</div>` +
-      hits.map(b => `<div class="card" style="padding:10px;margin-bottom:7px;"><div class="c-t" style="font-size:.95rem;">${b.Title}</div><div class="bk-auth">${b.Author}</div><a href="${b.Read_URL}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Open Free Book</a></div>`).join('');
+    const list = S.bk.filter(b => f === 'all' || (b.Category || '').trim().toLowerCase() === f);
+    document.getElementById('bkCount').textContent = list.length;
+    document.getElementById('bkList').innerHTML = list.length ? list.map(b => {
+      const coverSrc = makeSvgCover(b.Title, b.Author);
+      const link = smartBookLink(b);
+      return '<div class="card bk-card">'
+        + '<img src="' + coverSrc + '" alt="' + escXml(b.Title) + '" class="bk-cov">'
+        + '<div class="bk-info">'
+        + '<span class="kicker">' + escXml(b.Category || 'Book') + '</span>'
+        + '<div class="c-t">' + escXml(b.Title) + '</div>'
+        + '<div class="c-sub">' + escXml(b.Author) + '</div>'
+        + '<div class="c-b">' + escXml(b.Summary || '') + '</div>'
+        + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-b btn-sm">' + link.label + '</a></div>'
+        + '</div></div>';
+    }).join('') : '<div class="card"><div class="c-b">No books in this category yet.</div></div>';
   }
-  out.innerHTML = html + `<div id="gutLive" style="font-size:.85rem;color:var(--muted);">Tap "Search Classics" to search 70,000+ pre-1929 public-domain books.</div>`;
-}
-async function searchGut() {
-  const q = document.getElementById('gutQ').value.trim(); if (!q) return;
-  liveFilterLib();
-  const enc = encodeURIComponent(q), live = document.getElementById('gutLive');
-  live.textContent = 'Searching 70,000+ pre-1929 public-domain classics...';
-  try {
-    const d = await (await fetch('https://gutendex.com' + '/books/?search=' + enc, { signal: AbortSignal.timeout(6000) })).json();
-    const bks = (d.results || []).slice(0, 6), gBase = 'https://gutenberg.org';
-    live.innerHTML = bks.length ? bks.map(b => {
-      const auth = b.authors?.[0]?.name || 'Public Domain';
-      const cov = b.formats['image/jpeg'] || `${gBase}/cache/epub/${b.id}/pg${b.id}.cover.medium.jpg`;
-      const rd = b.formats['text/html'] || `${gBase}/ebooks/${b.id}.html.images`;
-      const ep = b.formats['application/epub+zip'] || `${gBase}/ebooks/${b.id}.epub3.images`;
-      const row = `${b.title} (${auth})\nFree public-domain ebook via Project Gutenberg:\n${cov}\n${rd}`;
-      return `<div class="card bk-card" style="margin-top:8px;"><img src="${cov}" class="bk-cov" /><div class="bk-info">
-        <div class="c-t" style="font-size:.92rem;">${b.title}</div><div class="bk-auth">${auth}</div>
-        <div class="bk-act"><a href="${rd}" target="_blank" rel="noopener" class="btn btn-p btn-sm">Read Online</a>
-        <a href="${ep}" target="_blank" rel="noopener" class="btn btn-o btn-sm">EPUB</a>
-        <button class="btn btn-g btn-sm" onclick='copyTxt(${JSON.stringify(row)}, "Row copied!")'>Copy Row</button></div></div></div>`;
-    }).join('') : `<div style="font-size:.85rem;color:var(--muted);">No pre-1929 Gutenberg match—try the 4 free library buttons above.</div>`;
-  } catch { live.innerHTML = `<div style="font-size:.85rem;color:var(--muted);">Gutenberg busy—try the 4 free library buttons above.</div>`; }
-}
+  function liveFilterLib() {
+    const q = document.getElementById('gutQ').value.trim();
+    const out = document.getElementById('gutOut');
+    if (!q) { out.innerHTML = ''; return; }
+    const ql = q.toLowerCase();
+    const hits = S.bk.filter(b => (b.Title + ' ' + b.Author + ' ' + (b.Summary || '')).toLowerCase().includes(ql));
+    const chips = [
+      ['Monergism (Classics & Modern)', safeUrl('monergism', q), 'btn-n'],
+      ['Desiring God (Modern PDFs)', safeUrl('desiringgod', q), 'btn-b'],
+      ['Chapel Library (Free PDFs)', safeUrl('chapel', q), 'btn-o'],
+      ['9Marks (Modern Church)', safeUrl('ninemarks', q), 'btn-o'],
+      ['Internet Archive (All Eras)', safeUrl('archive', q), 'btn-o']
+    ].map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener" class="btn ' + x[2] + ' btn-sm">' + x[0] + '</a>').join('');
+    let html = '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:10px 0 6px">Search "' + escXml(q) + '" across Free Classic & Modern Libraries:</div>'
+      + '<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">' + chips + '</div>';
+    if (hits.length) {
+      html += '<div style="font-size:.85rem;font-weight:700;color:var(--b);margin-bottom:6px">Church Curated Matches (' + hits.length + '):</div>'
+        + hits.map(b => {
+          const link = smartBookLink(b);
+          return '<div class="card" style="padding:12px;margin-bottom:8px">'
+            + '<div class="c-t" style="font-size:1rem">' + escXml(b.Title) + '</div>'
+            + '<div class="c-sub">' + escXml(b.Author) + '</div>'
+            + '<a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-b btn-sm" style="margin-top:6px">' + link.label + '</a>'
+            + '</div>';
+        }).join('');
+    }
+    out.innerHTML = html + '<div id="gutLive"></div>';
+  }
+  async function searchGut() {
+    const q = document.getElementById('gutQ').value.trim();
+    if (!q) return;
+    liveFilterLib();
+    const live = document.getElementById('gutLive');
+    live.innerHTML = '<div class="c-b" style="padding:8px 0">Searching Internet Archive free texts...</div>';
+    try {
+      const api = 'https://' + 'archive.org/advancedsearch.php?q=' + encodeURIComponent(q + ' AND mediatype:texts') + '&fl[]=identifier,title,creator,year&rows=6&page=1&output=json';
+      const d = await (await fetch(api)).json();
+      const docs = (d && d.response && d.response.docs) || [];
+      live.innerHTML = docs.length
+        ? '<div style="font-size:.85rem;font-weight:700;color:var(--navy);margin:8px 0 6px">Free Full-Text Archive Matches:</div>'
+          + docs.map(doc => {
+            const url = 'https://' + 'archive.org/details/' + encodeURIComponent(doc.identifier);
+            const auth = Array.isArray(doc.creator) ? doc.creator[0] : (doc.creator || 'Classic / Modern Text');
+            return '<div class="card" style="padding:12px;margin-bottom:8px">'
+              + '<div class="c-t" style="font-size:.98rem">' + escXml(doc.title) + (doc.year ? ' (' + escXml(doc.year) + ')' : '') + '</div>'
+              + '<div class="c-sub">' + escXml(auth) + '</div>'
+              + '<a href="' + url + '" target="_blank" rel="noopener" class="btn btn-g btn-sm" style="margin-top:6px">Read Free Text</a>'
+              + '</div>';
+          }).join('')
+        : '<div class="c-b">Use the 5 free library buttons above for direct results.</div>';
+    } catch {
+      live.innerHTML = '<div class="c-b">Tap any of the 5 free library buttons above to open direct results.</div>';
+    }
+  }
   // Giving
   function rGiv() {
     document.getElementById('givList').innerHTML = S.giv.length ? S.giv.map(g => {
