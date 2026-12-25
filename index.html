@@ -851,16 +851,21 @@ function extLib(site) {
   window.location.href = safeUrl(site, q);
 }
 function smartBookLink(b) {
-  const raw = String(b.Read_URL || b.URL || '').trim();
+  const raw = String(b.Read_URL || b.URL || b.Link || '').trim();
   const reProto = new RegExp('^https?:\\/\\/', 'i');
-  const reRoot = new RegExp('^https?:\\/\\/[^/]+\\/?$', 'i');
-  const hit = raw ? (reProto.test(raw) ? raw : HTTPS + raw.replace(/^\/+/, '')) : '';
+  const reRoot = new RegExp('^https?:\\/\\/[^\\/]+\\/?$', 'i');
+  const hit = raw ? (reProto.test(raw) ? raw : HTTPS + raw) : '';
   const hay = (hit + ' ' + Object.values(b || {}).join(' ')).toLowerCase();
-  const isFree = hay.includes('gutenberg') || hay.includes('ccel') || hay.includes('desiringgod') || hay.includes('chapellibrary') || hay.includes('9marks') || hay.includes('monergism') || hay.includes('.pdf');
-  if (hit && hit.replace(reRoot, '').length > 2) return { url: hit, label: isFree ? 'Download / Read Free' : 'Preview Only (Not Free)' };
-  const mainTitle = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
-  const site = hay.includes('desiring') ? 'dg' : hay.includes('chapel') ? 'chapel' : (hay.includes('9marks') || hay.includes('ninemarks')) ? '9marks' : hay.includes('gutenberg') ? 'gutenberg' : hay.includes('ccel') ? 'ccel' : hay.includes('openlibrary') ? 'openlibrary' : 'monergism';
-  return { url: safeUrl(site, mainTitle), label: isFree ? 'Find Free Ebook' : 'Preview Only (Not Free)' };
+  const qFull = ((b.Title || '') + ' ' + (b.Author || '')).trim();
+  if (hit && !reRoot.test(hit)) {
+    return { url: hit, label: 'Read / Download Free', free: true };
+  }
+  const isFree = hay.includes('monergism') || hay.includes('ccel') || hay.includes('chapel') || hay.includes('desiring') || hay.includes('9marks') || hay.includes('gutenberg') || hay.includes('free pdf');
+  if (isFree) {
+    const site = hay.includes('desiring') ? 'dg' : hay.includes('chapel') ? 'chapel' : hay.includes('9marks') ? '9marks' : hay.includes('ccel') ? 'ccel' : hay.includes('gutenberg') ? 'gutenberg' : 'monergism';
+    return { url: safeUrl(site, qFull), label: 'Read / Download Free', free: true };
+  }
+  return { url: safeUrl('openlibrary', qFull), label: 'Preview Book', free: false };
 }
 function escXml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -884,21 +889,21 @@ function makeBookCover(title, author) {
     const hay = Object.values(b || {}).join(' ').toLowerCase();
     return okCat && words.every(w => hay.includes(w));
   });
-  document.getElementById('bkCount').textContent = hits.length;
-      const covApi = HTTPS + 'covers.' + 'openlibrary' + '.' + 'org/b/title/';
+    document.getElementById('bkCount').textContent = hits.length + ' book' + (hits.length === 1 ? '' : 's');
   document.getElementById('bkList').innerHTML = hits.length ? hits.map(b => {
     const link = smartBookLink(b);
     const rawC = String(b.Cover_URL || '').trim();
     const isImg = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(rawC);
-    const mainT = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
-    const cu = isImg ? rawC : covApi + encodeURIComponent(mainT) + '-M.jpg?default=false';
-    const cov = '<img src="' + escXml(cu) + '" alt="" class="bk-cov" loading="lazy" onerror="this.outerHTML=makeBookCover(this.dataset.t,this.dataset.a)" data-t="' + escXml(b.Title) + '" data-a="' + escXml(b.Author) + '">';
+    const cov = isImg ? '<img src="' + escXml(rawC) + '" class="bk-cov" loading="lazy" alt="">' : makeBookCover(b.Title, b.Author);
+    const badge = link.free ? '<span class="kicker gold" style="margin:0 0 4px;">Free Ebook / PDF</span>' : '<span class="kicker" style="margin:0 0 4px;">Preview Only</span>';
+    const btnCls = link.free ? 'btn btn-n btn-sm' : 'btn btn-o btn-sm';
     return '<div class="card bk-card">' + cov
-      + '<div class="bk-info"><span class="kicker">' + escXml(b.Category || 'Book') + '</span>'
-      + '<div class="c-t">' + escXml(b.Title) + '</div><div class="c-sub">' + escXml(b.Author) + '</div>'
+      + '<div class="bk-info">' + badge
+      + '<div class="c-t">' + escXml(b.Title || 'Untitled') + '</div>'
+      + (b.Author ? '<div style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px;">By ' + escXml(b.Author) + '</div>' : '')
       + '<div class="c-b">' + escXml(b.Summary || '') + '</div>'
-      + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">' + link.label + '</a></div></div></div>';
-  }).join('') : '<div class="card"><div class="c-b">No curated match—tap a library button above to search free books.</div></div>';
+      + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="' + btnCls + '">' + link.label + '</a></div></div></div>';
+  }).join('') : '<div class="card"><div class="c-b">No matching books in our curated list—see live Free Ebooks &amp; PDFs below.</div></div>';
 }
 let libTimer = null;
 function copyBookRow(cat, title, author, cov, url) {
