@@ -585,6 +585,9 @@ function safeUrl(site, q) {
   if (s.includes('dg') || s.includes('desiring')) return HTTPS + 'www.' + 'desiringgod.' + 'org/' + (t ? 'search/results?utf8=%E2%9C%93&q=' + t : 'books');
   if (s.includes('chapel')) return HTTPS + 'www.' + 'chapellibrary.' + 'org/' + (t ? 'book/search?search=' + t : 'literature');
   if (s.includes('9marks') || s.includes('ninemarks')) return HTTPS + 'www.' + '9marks.' + 'org/' + (t ? '?s=' + t : 'books/');
+  if (s.includes('gutenberg')) return HTTPS + 'www.' + 'gutenberg.' + 'org/' + (t ? 'ebooks/search/?query=' + t : '');
+  if (s.includes('ccel')) return HTTPS + 'www.' + 'ccel.' + 'org/' + (t ? 'search?q=' + t : '');
+  if (s.includes('openlibrary')) return HTTPS + 'openlibrary.' + 'org/' + (t ? 'search?q=' + t : '');
   return HTTPS + 'www.' + 'monergism.' + 'com/' + (t ? 'search?keywords=' + t : '');
 }
 function extLib(site) {
@@ -597,11 +600,12 @@ function smartBookLink(b) {
   const reProto = new RegExp('^https?:\\/\\/', 'i');
   const reRoot = new RegExp('^https?:\\/\\/[^/]+\\/?$', 'i');
   const hit = raw ? (reProto.test(raw) ? raw : HTTPS + raw.replace(/^\/+/, '')) : '';
-  if (hit && hit.replace(reRoot, '').length > 2) return { url: hit, label: 'Read / Download' };
+  const hay = (hit + ' ' + Object.values(b || {}).join(' ')).toLowerCase();
+  const isFree = hay.includes('gutenberg') || hay.includes('ccel') || hay.includes('desiringgod') || hay.includes('chapellibrary') || hay.includes('9marks') || hay.includes('monergism') || hay.includes('.pdf');
+  if (hit && hit.replace(reRoot, '').length > 2) return { url: hit, label: isFree ? 'Download / Read Free' : 'Preview Only (Not Free)' };
   const mainTitle = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
-  const host = (hit + ' ' + Object.values(b || {}).join(' ')).toLowerCase();
-  const site = host.includes('desiring') ? 'dg' : host.includes('chapel') ? 'chapel' : (host.includes('9marks') || host.includes('ninemarks')) ? '9marks' : 'monergism';
-  return { url: safeUrl(site, mainTitle), label: 'Search / Preview Book' };
+  const site = hay.includes('desiring') ? 'dg' : hay.includes('chapel') ? 'chapel' : (hay.includes('9marks') || hay.includes('ninemarks')) ? '9marks' : hay.includes('gutenberg') ? 'gutenberg' : hay.includes('ccel') ? 'ccel' : hay.includes('openlibrary') ? 'openlibrary' : 'monergism';
+  return { url: safeUrl(site, mainTitle), label: isFree ? 'Find Free Ebook' : 'Preview Only (Not Free)' };
 }
 function escXml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
