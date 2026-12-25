@@ -626,9 +626,11 @@ function makeBookCover(title, author) {
     return okCat && words.every(w => hay.includes(w));
   });
   document.getElementById('bkCount').textContent = hits.length;
-  document.getElementById('bkList').innerHTML = hits.length ? hits.map(b => {
+    document.getElementById('bkList').innerHTML = hits.length ? hits.map(b => {
     const link = smartBookLink(b);
-    return '<div class="card bk-card">' + makeBookCover(b.Title, b.Author)
+    const cu = String(b.Cover_URL || '').trim();
+    const cov = cu ? '<img src="' + escXml(cu) + '" alt="" class="bk-cov" loading="lazy" onerror="this.outerHTML=makeBookCover(this.dataset.t,this.dataset.a)" data-t="' + escXml(b.Title) + '" data-a="' + escXml(b.Author) + '">' : makeBookCover(b.Title, b.Author);
+    return '<div class="card bk-card">' + cov
       + '<div class="bk-info"><span class="kicker">' + escXml(b.Category || 'Book') + '</span>'
       + '<div class="c-t">' + escXml(b.Title) + '</div><div class="c-sub">' + escXml(b.Author) + '</div>'
       + '<div class="c-b">' + escXml(b.Summary || '') + '</div>'
@@ -650,13 +652,22 @@ function liveFilterLib() {
   out.innerHTML = '<div class="c-b" style="margin-top:8px">Searching free books...</div>';
   libTimer = setTimeout(async () => {
     try {
-      const r = await fetch(HTTPS + 'openlibrary' + '.org/search.json?limit=8&q=' + encodeURIComponent(q));
-      const docs = (await r.json()).docs || [];
+      const api = HTTPS + 'openlibrary' + '.' + 'org/search.json?limit=12&fields=key,title,author_name,cover_i,ebook_access,ia&q=' + encodeURIComponent(q);
+      const r = await fetch(api);
+      const raw = (await r.json()).docs || Array.of();
+      const isFree = d => d.ebook_access === 'public' || d.ebook_access === 'borrowable' || Boolean(d.ia && d.ia.length);
+      const docs = raw.slice().sort((a, b) => Number(isFree(b)) - Number(isFree(a))).slice(0, 8);
       const cat = (S.bkf && S.bkf !== 'all') ? S.bkf.charAt(0).toUpperCase() + S.bkf.slice(1) : 'Spirit';
+      const covHost = HTTPS + 'covers.' + 'openlibrary' + '.' + 'org/b/id/';
       out.innerHTML = docs.length ? docs.map(d => {
-        const u = HTTPS + 'openlibrary' + '.org' + d.key;
+        const free = isFree(d);
+        const u = HTTPS + 'openlibrary' + '.' + 'org' + d.key;
         const au = (d.author_name || Array.of()).join(', ');
-        return '<div class="card" style="padding:10px;margin-top:8px"><div class="c-t">' + escXml(d.title) + '</div><div class="c-sub">' + escXml(au) + '</div><div class="bk-act"><a href="' + u + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">Read / Preview Free</a><button type="button" class="btn btn-g btn-sm" onclick="copyBookRow(\'' + escXml(cat) + '\',\'' + escXml(d.title).replace(/'/g, '') + '\',\'' + escXml(au).replace(/'/g, '') + '\',\'' + u + '\')">Copy Sheet Row</button></div></div>';
+        const cu = d.cover_i ? covHost + d.cover_i + '-M.jpg' : '';
+        const cov = cu ? '<img src="' + cu + '" alt="" class="bk-cov" loading="lazy" onerror="this.outerHTML=makeBookCover(this.dataset.t,this.dataset.a)" data-t="' + escXml(d.title) + '" data-a="' + escXml(au) + '">' : makeBookCover(d.title, au);
+        const tag = free ? '<span class="kicker gold">Free Full-Text / Download</span>' : '<span class="kicker" style="background:#fee2e2;color:#991b1b">Preview Only (Not Free / No Download)</span>';
+        const btnLbl = free ? 'Read / Download Free' : 'Preview Book Page';
+        return '<div class="card bk-card" style="padding:10px;margin-top:8px">' + cov + '<div class="bk-info">' + tag + '<div class="c-t">' + escXml(d.title) + '</div><div class="c-sub">' + escXml(au) + '</div><div class="bk-act"><a href="' + u + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">' + btnLbl + '</a><button type="button" class="btn btn-g btn-sm" onclick="copyBookRow(\'' + escXml(cat) + '\',\'' + escXml(d.title).replace(/'/g, '') + '\',\'' + escXml(au).replace(/'/g, '') + '\',\'' + cu + '\',\'' + u + '\')">Copy Sheet Row</button></div></div></div>';
       }).join('') : '<div class="c-b" style="margin-top:8px">No Open Library matches—tap Monergism, Desiring God, Chapel Library, or 9Marks above.</div>';
     } catch { out.innerHTML = ''; }
   }, 450);
