@@ -101,7 +101,7 @@
   .n-btn svg { width: 20px; height: 20px; stroke-width: 2.1; }
   .n-btn.active { background: var(--navy); color: #fff; border-top: 3px solid var(--gold); }
   .n-btn.active svg { stroke: var(--gold); }
-    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.62); z-index: 60; align-items: center; justify-content: center; padding: 16px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.68); z-index: 9999; align-items: center; justify-content: center; padding: 16px; }
     .modal.open { display: flex; }
     .m-box { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
     .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: .84rem; font-weight: 700; z-index: 70; opacity: 0; pointer-events: none; transition: opacity .2s; }
@@ -611,14 +611,17 @@ const COMM_MIN = [
 
 S.pickedMin = new Set();
 function toggleMinPick(name, leader) {
+  const sy = window.scrollY;
   if (S.pickedMin.has(name)) {
     S.pickedMin.delete(name);
     rMin();
+    window.scrollTo(0, sy);
     toast('Removed from your list');
     return;
   }
   S.pickedMin.add(name);
   rMin();
+  window.scrollTo(0, sy);
   document.getElementById('mmTitle').textContent = name;
   document.getElementById('mmGuide').textContent = leader
     ? 'Next step: Pray over this burden and talk with ' + leader + ', or submit your interest via our Gifts Form below.'
