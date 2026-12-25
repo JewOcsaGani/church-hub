@@ -233,21 +233,7 @@
   <div class="sec-h"><h2 class="sec-t">Ministries &amp; Community Action</h2><span class="badge" id="minCount">0</span></div>
   <div id="minList"></div>
 
-    <!-- Ministry Commitment Modal -->
-  <div class="modal" id="minModal" onclick="if(event.target===this)this.classList.remove('open')">
-    <div class="m-box">
-      <span class="kicker gold">Prayer &amp; Service Commitment</span>
-      <div class="c-t" id="mmTitle">Where Is God Calling You to Serve?</div>
-      <p class="c-b" id="mmGuide" style="margin:6px 0 10px;color:var(--text);font-size:.9rem;"></p>
-      <div id="minPicked" style="background:var(--gold-s);border:1px solid #e8d9b5;border-radius:10px;padding:10px 12px;font-size:.86rem;font-weight:700;color:var(--navy);margin-bottom:12px;"></div>
-      <div style="display:grid;gap:8px;margin-bottom:10px;">
-        <button type="button" class="btn btn-n" onclick="copyAndOpenForm()">Copy List &amp; Open Gifts Form</button>
-        <button type="button" class="btn btn-g" onclick="copyMinSlip()">Copy List to Message a Leader</button>
-      </div>
-      <button type="button" class="btn btn-o" style="width:100%;" onclick="document.getElementById('minModal').classList.remove('open')">Keep Exploring Ministries</button>
-    </div>
-  </div>
-</section>
+      </section>
 
   <!-- WORD & SONG -->
   <section id="tab-word" class="tab">
@@ -342,7 +328,22 @@
   <button class="n-btn" data-t="connect" onclick="goTab('connect')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg><span>Connect</span></button>
 </nav>
 
-<!-- Verse of the Day Modal -->
+  <!-- Ministry Commitment Modal -->
+  <div class="modal" id="minModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="m-box">
+      <span class="kicker gold">Prayer &amp; Service Commitment</span>
+      <div class="c-t" id="mmTitle">Where Is God Calling You to Serve?</div>
+      <p class="c-b" id="mmGuide" style="margin:6px 0 10px;color:var(--text);font-size:.9rem;"></p>
+      <div id="minPicked" style="background:var(--gold-s);border:1px solid #e8d9b5;border-radius:10px;padding:10px 12px;font-size:.86rem;font-weight:700;color:var(--navy);margin-bottom:12px;">No ministries selected yet.</div>
+      <div style="display:grid;gap:8px;margin-bottom:10px;">
+        <button type="button" class="btn btn-n" onclick="copyAndOpenForm()">Copy List &amp; Open Gifts Form</button>
+        <button type="button" class="btn btn-g" onclick="copyMinSlip()">Copy List to Message a Leader</button>
+      </div>
+      <button type="button" class="btn btn-o" style="width:100%;" onclick="document.getElementById('minModal').classList.remove('open')">Keep Exploring Ministries</button>
+    </div>
+  </div>
+
+  <!-- Verse of the Day Modal -->
 <div class="modal" id="votdM" onclick="if(event.target===this)this.classList.remove('open')">
   <div class="m-box">
     <span class="kicker gold">Verse of the Day</span>
