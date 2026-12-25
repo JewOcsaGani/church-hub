@@ -917,28 +917,26 @@ function liveFilterLib() {
   clearTimeout(libTimer);
   const out = document.getElementById('gutRes');
   if (!q) { out.innerHTML = ''; return; }
-  out.innerHTML = '<div class="c-b" style="margin-top:8px">Searching free books...</div>';
+  out.innerHTML = '<div class="c-b" style="margin:8px 0;">Searching all free ebooks &amp; PDFs...</div>';
   libTimer = setTimeout(async () => {
     try {
-      const api = HTTPS + 'openlibrary' + '.' + 'org/search.json?limit=12&fields=key,title,author_name,cover_i,ebook_access,ia&q=' + encodeURIComponent(q);
+      const api = HTTPS + 'openlibrary.' + 'org/search.json?q=' + encodeURIComponent(q) + '&has_fulltext=true&limit=18';
       const r = await fetch(api);
-      const raw = (await r.json()).docs || Array.of();
-      const isFree = d => d.ebook_access === 'public' || d.ebook_access === 'borrowable' || Boolean(d.ia && d.ia.length);
-      const docs = raw.slice().sort((a, b) => Number(isFree(b)) - Number(isFree(a))).slice(0, 8);
-      const cat = (S.bkf && S.bkf !== 'all') ? S.bkf.charAt(0).toUpperCase() + S.bkf.slice(1) : 'Spirit';
-      const covHost = HTTPS + 'covers.' + 'openlibrary' + '.' + 'org/b/id/';
-      out.innerHTML = docs.length ? docs.map(d => {
-        const free = isFree(d);
-        const u = HTTPS + 'openlibrary' + '.' + 'org' + d.key;
-        const au = (d.author_name || Array.of()).join(', ');
-        const cu = d.cover_i ? covHost + d.cover_i + '-M.jpg' : '';
-        const cov = cu ? '<img src="' + cu + '" alt="" class="bk-cov" loading="lazy" onerror="this.outerHTML=makeBookCover(this.dataset.t,this.dataset.a)" data-t="' + escXml(d.title) + '" data-a="' + escXml(au) + '">' : makeBookCover(d.title, au);
-        const tag = free ? '<span class="kicker gold">Free Full-Text / Download</span>' : '<span class="kicker" style="background:#fee2e2;color:#991b1b">Preview Only (Not Free / No Download)</span>';
-        const btnLbl = free ? 'Read / Download Free' : 'Preview Book Page';
-        return '<div class="card bk-card" style="padding:10px;margin-top:8px">' + cov + '<div class="bk-info">' + tag + '<div class="c-t">' + escXml(d.title) + '</div><div class="c-sub">' + escXml(au) + '</div><div class="bk-act"><a href="' + u + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">' + btnLbl + '</a><button type="button" class="btn btn-g btn-sm" onclick="copyBookRow(\'' + escXml(cat) + '\',\'' + escXml(d.title).replace(/'/g, '') + '\',\'' + escXml(au).replace(/'/g, '') + '\',\'' + cu + '\',\'' + u + '\')">Copy Sheet Row</button></div></div></div>';
-      }).join('') : '<div class="c-b" style="margin-top:8px">No Open Library matches—tap Monergism, Desiring God, Chapel Library, or 9Marks above.</div>';
+      const raw = (await r.json()).docs || [];
+      const docs = raw.filter(d => d.ebook_access === 'public').slice(0, 10);
+      const covHost = HTTPS + 'covers.' + 'openlibrary.org/b/id/';
+      out.innerHTML = docs.length ? '<div class="sec-h" style="margin-top:14px;"><div class="sec-t">All Free Ebooks &amp; PDFs (' + docs.length + ')</div></div>' + docs.map(d => {
+        const u = HTTPS + 'openlibrary.' + 'org' + (d.key || '/search') + '?mode=ebooks';
+        const au = Array.isArray(d.author_name) ? d.author_name[0] : (d.author_name || '');
+        const cov = d.cover_i ? '<img src="' + covHost + d.cover_i + '-M.jpg" class="bk-cov" loading="lazy" alt="">' : makeBookCover(d.title, au);
+        return '<div class="card bk-card">' + cov
+          + '<div class="bk-info"><span class="kicker gold" style="margin:0 0 4px;">Free Ebook / PDF</span>'
+          + '<div class="c-t">' + escXml(d.title || 'Untitled') + '</div>'
+          + (au ? '<div style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px;">By ' + escXml(au) + '</div>' : '')
+          + '<div class="bk-act"><a href="' + u + '" target="_blank" rel="noopener" class="btn btn-n btn-sm">Read / Download Free PDF</a></div></div></div>';
+      }).join('') : '<div class="card"><div class="c-b">No free public-domain PDFs found for "' + escXml(q) + '". Try searching Monergism or CCEL below.</div></div>';
     } catch { out.innerHTML = ''; }
-  }, 450);
+  }, 420);
 }
 
   // Giving
