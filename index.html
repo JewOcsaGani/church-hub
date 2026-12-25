@@ -162,17 +162,56 @@
     <div id="schedList"></div>
   </section>
 
-  <!-- MINISTRIES -->
-  <section id="tab-ministries" class="tab">
-    <div class="chips" id="minChips">
-      <button class="chip active" data-f="All">All Pillars</button>
-      <button class="chip" data-f="Establishing">Establishing</button>
-      <button class="chip" data-f="Entrusting">Entrusting</button>
-      <button class="chip" data-f="Expanding">Expanding</button>
+<!-- MINISTRIES -->
+<section id="tab-ministries" class="tab">
+  <div class="card theme">
+    <div class="theme-lbl">Our Biblical Pattern &amp; Community Action</div>
+    <div class="theme-txt">Establishing &bull; Entrusting &bull; Expanding</div>
+    <div style="font-size:.82rem;color:#e0f2fe;display:grid;gap:4px;margin:6px 0 9px;">
+      <div><strong style="color:var(--gold);">Establishing:</strong> Hebrews 6:1&ndash;3 &amp; Acts 2:42&ndash;47</div>
+      <div><strong style="color:var(--gold);">Entrusting:</strong> 1 &amp; 2 Timothy and Titus</div>
+      <div><strong style="color:var(--gold);">Expanding:</strong> Matthew 28:18&ndash;20</div>
     </div>
-    <div class="sec-h"><h2 class="sec-t">Ministries &amp; Small Groups</h2><span class="badge" id="minCount">0</span></div>
-    <div id="minList"></div>
-  </section>
+    <details style="background:rgba(255,255,255,0.1);border-radius:10px;padding:9px 11px;">
+      <summary style="font-size:.82rem;font-weight:800;color:var(--gold);cursor:pointer;">How Every Member Serves &amp; Envisions &#9662;</summary>
+      <div style="font-size:.84rem;color:#f1f5f9;margin-top:8px;display:grid;gap:7px;">
+        <div><strong>1. Inventory Your God-Given Tools:</strong> Every member&mdash;nurse, farmer, driver, officer, teacher, or clerk&mdash;is equipped for ministry.</div>
+        <div><strong>2. Serve Consistently Without Strings:</strong> Partner humbly with local barangay leaders, TESDA, and focal persons to meet real needs.</div>
+        <div><strong>3. Highlight Jesus Only:</strong> Point all gratitude to Christ so the teaching about God our Savior is made attractive.</div>
+      </div>
+    </details>
+  </div>
+
+  <div class="card" style="background:var(--gold-s);border-color:#e8d9b5;">
+    <div class="c-t" style="font-size:.98rem;">Find Where Your Gifts &amp; Profession Fit</div>
+    <p style="font-size:.84rem;color:var(--muted);margin:3px 0 8px;">Search by profession, skill, or burden (e.g. <em>nurse, driver, teacher, youth, farmer, lawyer, cook</em>):</p>
+    <input id="minQ" class="inp" placeholder="Type your skill, job, or burden..." oninput="rMin()" />
+  </div>
+
+  <div class="chips" id="minChips">
+    <button class="chip active" data-f="All">All Ministries</button>
+    <button class="chip" data-f="Establishing">Establishing</button>
+    <button class="chip" data-f="Entrusting">Entrusting</button>
+    <button class="chip" data-f="Expanding">Expanding</button>
+    <button class="chip" data-f="Community">Community Action (12)</button>
+  </div>
+
+  <div id="pillarBanner"></div>
+
+  <div class="sec-h"><h2 class="sec-t">Ministries &amp; Community Action</h2><span class="badge" id="minCount">0</span></div>
+  <div id="minList"></div>
+
+  <div class="card" id="minSlip" style="border:2px solid var(--gold);background:#fffdf7;margin-top:16px;">
+    <span class="kicker gold">Prayer &amp; Action Commitment</span>
+    <div class="c-t">Where Is God Calling You to Serve?</div>
+    <p class="c-b" style="font-size:.86rem;margin-bottom:10px;">Tap <strong>&ldquo;+ Commit / Pray&rdquo;</strong> on any ministry above to build your personal serving list, then share it with our church leaders.</p>
+    <div id="minPicked" style="font-size:.86rem;font-weight:700;color:var(--navy);margin-bottom:10px;">No ministries selected yet.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <button type="button" class="btn btn-g btn-sm" onclick="copyMinSlip()">Copy My Slip</button>
+      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-n btn-sm">Open Gifts Form</a>
+    </div>
+  </div>
+</section>
 
   <!-- WORD & SONG -->
   <section id="tab-word" class="tab">
@@ -450,22 +489,119 @@ applyFont();
         </div>
       </div>`).join('') : `<div class="card"><div class="c-b">No events scheduled for this date.</div></div>`;
   }
-  // Ministries
-  document.getElementById('minChips').onclick = e => {
-    if (!e.target.classList.contains('chip')) return;
-    document.querySelectorAll('#minChips .chip').forEach(c => c.classList.remove('active'));
-    e.target.classList.add('active'); S.minF = e.target.dataset.f; rMin();
-  };
-  function rMin() {
-    const f = S.minF.toLowerCase();
-    const list = S.min.filter(m => f === 'all' || (m.Movement || '').toLowerCase().includes(f));
-    document.getElementById('minCount').textContent = list.length;
-    document.getElementById('minList').innerHTML = list.length ? list.map(m => {
-      const l = m.Leader && m.Leader !== '-' ? m.Leader : '', c = m.Contact && m.Contact !== '-' ? m.Contact : '';
-      return `<div class="card"><span class="kicker gold">${m.Movement || 'Ministry'}</span><div class="c-t">${m.Ministry || ''}</div><div class="c-b">${m.Description || ''}</div>
-        ${(l||c) ? `<div class="s-meta" style="margin-top:9px;">${l?`<span class="s-chip s-venue">Leader: ${l}</span>`:''}${c?`<span class="s-chip s-preach">${c}</span>`:''}</div>` : ''}</div>`;
-    }).join('') : `<div class="card"><div class="c-b">No ministries under this pillar.</div></div>`;
+// Ministries
+const PILLAR_INFO = {
+  establishing: {
+    title: 'Establishing — Grounded in Christ & Apostolic Doctrine',
+    verse: 'Hebrews 6:1–3 & Acts 2:42–47',
+    desc: 'Rooting every believer in Scripture, prayer, fellowship, and the breaking of bread—moving beyond elementary teachings toward maturity in Christ.'
+  },
+  entrusting: {
+    title: 'Entrusting — Equipping Faithful Shepherds & Servants',
+    verse: '1 & 2 Timothy and Titus',
+    desc: 'Passing sound doctrine to faithful men and women who will teach others also, adorning the gospel through godly character and practical service.'
+  },
+  expanding: {
+    title: 'Expanding — Making Disciples of All Nations',
+    verse: 'Matthew 28:18–20',
+    desc: 'Going in the authority of the risen Christ to preach the gospel, baptize new believers, and teach them to obey everything Jesus commanded.'
+  },
+  community: {
+    title: 'Adorning the Gospel in Our Community (12 Action Areas)',
+    verse: 'Titus 2:10–11, 14 & Matthew 5:16',
+    desc: 'Every profession and skill is a frontline ministry—serving neighbors consistently without strings so all credit points straight to Jesus.'
   }
+};
+
+const COMM_MIN = [
+  { Movement: 'Community Action • Restoring Integrity & Life', Ministry: '1. Values & Anti-Corruption Training', Verse: 'Proverbs 11:1; Romans 13:1–7', Who: 'Civil Servants, Barangay Staff, Teachers, Pastors', Description: 'Teach biblical honesty and stewardship in local offices and schools.' },
+  { Movement: 'Community Action • Restoring Integrity & Life', Ministry: '2. Drug & Alcohol Recovery', Verse: '1 Corinthians 6:9–11; Galatians 6:1–2', Who: 'Nurses, Counselors, Recovering Mentors, Youth Workers', Description: 'Partner with barangay rehab programs for weekly accountability and Bible study.' },
+  { Movement: 'Community Action • Restoring Integrity & Life', Ministry: '3. Crime Prevention & Peacekeeping', Verse: 'Jeremiah 29:7; Romans 12:18', Who: 'Police Officers, Tanods, Youth Leaders, Mentors', Description: 'Mentor at-risk youth and host neighborhood peace & safety walks.' },
+  { Movement: 'Community Action • Compassion & Healing', Ministry: '4. Health, Nutrition & Mental Wellness', Verse: 'Luke 10:9; 3 John 1:2; Matthew 11:28', Who: 'Doctors, Nurses, Midwives, Nutritionists, Listeners', Description: 'Run free blood pressure checks, child feeding, and confidential prayer care.' },
+  { Movement: 'Community Action • Compassion & Healing', Ministry: '5. Street & Homeless Care', Verse: 'Matthew 25:35–40; Proverbs 19:17', Who: 'Drivers, Cooks, Social Workers, Compassionate Families', Description: 'Bring hot meals, hygiene kits, and shelter referrals with dignity.' },
+  { Movement: 'Community Action • Compassion & Healing', Ministry: '6. Anti-Gambling & Debt Freedom', Verse: '1 Timothy 6:9–10; Proverbs 22:7', Who: 'Accountants, Bookkeepers, Counselors, Small Group Leaders', Description: 'Coach families out of online/street gambling and predatory loans.' },
+  { Movement: 'Community Action • Livelihood & Stewardship', Ministry: '7. Skills Training & Jobs', Verse: '2 Thessalonians 3:10–12; Ephesians 4:28', Who: 'Mechanics, Bakers, Electricians, IT & Craft Trainers', Description: 'Teach practical trades and link graduates to honest local employers.' },
+  { Movement: 'Community Action • Livelihood & Stewardship', Ministry: '8. Farming & Food Security', Verse: 'Genesis 2:15; Proverbs 27:23–27', Who: 'Farmers, Agriculturists, Gardeners, Market Vendors', Description: 'Launch backyard/container gardens and seed-sharing for hungry households.' },
+  { Movement: 'Community Action • Livelihood & Stewardship', Ministry: '9. Clean Water & Sanitation', Verse: 'Matthew 10:42; Deuteronomy 23:12–14', Who: 'Plumbers, Engineers, Barangay Health Workers, Volunteers', Description: 'Help install simple water filters and organize community cleanups.' },
+  { Movement: 'Community Action • Civic & Livelihood Care', Ministry: '10. Legal Aid & Gov’t Document Help', Verse: 'Proverbs 31:8–9; Isaiah 1:17', Who: 'Lawyers, Paralegals, Clerks, Administrative Staff', Description: 'Guide poor families through birth certificates, PhilHealth, and legal questions.' },
+  { Movement: 'Community Action • Civic & Livelihood Care', Ministry: '11. Youth & Out-of-School Education', Verse: 'Proverbs 22:6; 1 Timothy 4:12', Who: 'Teachers, Tutors, Students, Coaches, Musicians', Description: 'Offer free reading/math tutoring, ALS support, and sports clinics.' },
+  { Movement: 'Community Action • Civic & Livelihood Care', Ministry: '12. Disaster Relief & Preparedness', Verse: 'Galatians 6:10; Acts 11:28–30', Who: 'First Aiders, Drivers, Boat/Truck Owners, Organizers', Description: 'Pre-pack emergency kits and mobilize rapid relief during typhoons and fires.' }
+];
+
+S.pickedMin = new Set();
+function toggleMinPick(name) {
+  if (S.pickedMin.has(name)) S.pickedMin.delete(name);
+  else S.pickedMin.add(name);
+  rMin();
+}
+function copyMinSlip() {
+  if (!S.pickedMin.size) { toast('Tap "+ Commit / Pray" on a ministry first'); return; }
+  const txt = 'JSBC Ministry & Service Commitment:\n• ' + Array.from(S.pickedMin).join('\n• ');
+  copyTxt(txt, 'Commitment slip copied!');
+}
+
+document.getElementById('minChips').onclick = e => {
+  const btn = e.target.closest('.chip');
+  if (!btn) return;
+  document.querySelectorAll('#minChips .chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  S.minF = btn.dataset.f;
+  rMin();
+};
+
+function rMin() {
+  const f = (S.minF || 'All').toLowerCase();
+  const q = (document.getElementById('minQ')?.value || '').trim().toLowerCase();
+  const words = q ? q.split(/\s+/) : [];
+
+  const pBox = document.getElementById('pillarBanner');
+  if (pBox) {
+    const p = PILLAR_INFO[f];
+    pBox.innerHTML = p ? `<div class="card" style="background:var(--ice);border-left:4px solid var(--navy);">
+      <span class="kicker">${p.verse}</span>
+      <div class="c-t">${p.title}</div>
+      <div class="c-b" style="color:var(--text);">${p.desc}</div>
+    </div>` : '';
+  }
+
+  const sheetItems = S.min.map(m => ({ ...m, _src: 'sheet' }));
+  const all = [...sheetItems, ...COMM_MIN];
+  const list = all.filter(m => {
+    const mv = (m.Movement || '').toLowerCase();
+    const okCat = f === 'all' || (f === 'community' ? mv.includes('community') : mv.includes(f));
+    const hay = [m.Movement, m.Ministry, m.Description, m.Who, m.Verse, m.Leader].join(' ').toLowerCase();
+    return okCat && words.every(w => hay.includes(w));
+  });
+
+  document.getElementById('minCount').textContent = list.length;
+  document.getElementById('minList').innerHTML = list.length ? list.map(m => {
+    const title = m.Ministry || 'Ministry';
+    const picked = S.pickedMin.has(title);
+    const l = m.Leader && m.Leader !== '-' ? m.Leader : '';
+    const c = m.Contact && m.Contact !== '-' ? m.Contact : '';
+    const safeTitle = title.replace(/'/g, "\\'");
+    return `<div class="card" style="${picked ? 'border:2px solid var(--gold);background:#fffdf7;' : ''}">
+      <span class="kicker gold">${m.Movement || 'Ministry'}</span>
+      <div class="c-t">${title}</div>
+      ${m.Verse ? `<div style="font-size:.82rem;font-weight:700;color:var(--sky-d);margin-bottom:5px;">Scripture: ${m.Verse}</div>` : ''}
+      <div class="c-b">${m.Description || ''}</div>
+      ${m.Who ? `<div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--bg);border-left:3px solid var(--gold);font-size:.83rem;"><strong>Who Acts:</strong> ${m.Who}</div>` : ''}
+      ${(l || c) ? `<div class="s-meta" style="margin-top:8px;">${l ? `<span class="s-chip s-venue">Talk to: ${l}</span>` : ''}${c ? `<span class="s-chip s-preach">${c}</span>` : ''}</div>` : ''}
+      <div style="display:flex;gap:8px;margin-top:10px;">
+        <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="flex:1;" onclick="toggleMinPick('${safeTitle}')">${picked ? '&#10003; Added to My Slip' : '+ Commit / Pray'}</button>
+        <button type="button" class="btn btn-n btn-sm" onclick="goTab('connect')">Talk / Connect</button>
+      </div>
+    </div>`;
+  }).join('') : `<div class="card"><div class="c-b">No matching ministries—try another skill or tap "All Ministries".</div></div>`;
+
+  const pkBox = document.getElementById('minPicked');
+  if (pkBox) {
+    pkBox.innerHTML = S.pickedMin.size
+      ? Array.from(S.pickedMin).map(x => `<div style="padding:3px 0;">&#10003; ${x}</div>`).join('')
+      : 'No ministries selected yet.';
+  }
+}
+
   // Bible & Songs
   const BOOKS = [
     ['Genesis',50,'gen'],['Exodus',40,'exo'],['Leviticus',27,'lev'],['Numbers',36,'num'],['Deuteronomy',34,'deu'],
