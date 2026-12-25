@@ -453,7 +453,7 @@ function rHome() {
       <div class="c-b" style="color:var(--text);">${a.d}</div>
       <div style="display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);">
         <button type="button" class="btn btn-o btn-sm" style="flex:1;" onclick="shareAnn('${safeT}','${safeDt}','${safeD}')">&#128228; Copy to Share</button>
-        ${a.nd ? `<button type="button" class="btn btn-n btn-sm" onclick="goTab('schedule')">Schedule &rarr;</button>` : ''}
+         ${a.nd ? `<button type="button" class="btn btn-n btn-sm" onclick="jumpSched('${a.nd}')">Schedule &rarr;</button>` : ''}
       </div>
     </div>`;
   }).join('') : `<div class="card"><div class="c-b">No active announcements right now.</div></div>`;
@@ -494,25 +494,45 @@ function rHome() {
     }
     document.getElementById('calGrid').innerHTML = h;
   }
-  function selCal(ds, dow) { S.selDate = ds; document.getElementById('dateLbl').textContent = `Filtered: ${ds}`; rCal(); rSched(dow); }
-  function rSched(dow = null) {
-    const wds = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
-    const list = S.sched.filter(e => !S.selDate || normDate(e.Date) === S.selDate || (dow !== null && (e.Date||'').toLowerCase().includes(wds[dow])));
-    document.getElementById('schedCount').textContent = list.length;
-    document.getElementById('schedList').innerHTML = list.length ? list.map(e => `
-      <div class="card">
-        <span class="kicker">${e.Date || ''} ${e.Time ? '&bull; ' + e.Time : ''}</span>
-        <div class="c-t">${e.Event || e.Title || 'Gathering'}</div>
-        <div class="sched-grid">
-          ${e.Topic ? `<div class="s-row s-topic"><span class="s-tag">Topic</span><span>${e.Topic}</span></div>` : ''}
-          ${e.Verse ? `<div class="s-row s-verse"><span class="s-tag">Scripture</span><span>${e.Verse}</span></div>` : ''}
-          <div class="s-meta">
-            ${e.Venue ? `<span class="s-chip s-venue">&#128205; ${e.Venue}</span>` : ''}
-            ${e.Preacher ? `<span class="s-chip s-preach">&#127897; ${e.Preacher}</span>` : ''}
-          </div>
+  function jumpSched(ds) {
+  const [y, m, d] = ds.split('-').map(Number);
+  const dt = new Date(y, m - 1, d);
+  S.cal = new Date(y, m - 1, 1);
+  S.selDate = ds;
+  goTab('schedule');
+  document.getElementById('dateLbl').textContent = `Selected: ${ds}`;
+  rCal();
+  rSched(dt.getDay());
+  setTimeout(() => {
+    const hit = document.querySelector('#schedList .card');
+    if (hit) hit.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }, 120);
+}
+function selCal(ds, dow) { S.selDate = ds; document.getElementById('dateLbl').textContent = `Filtered: ${ds}`; rCal(); rSched(dow); }
+function rSched(dow = null) {
+  const wds = ['sunday','monday','tuesday','wednesday','thursday','friday','saturday'];
+  const list = S.sched.filter(e => !S.selDate || normDate(e.Date) === S.selDate || (dow !== null && (e.Date||'').toLowerCase().includes(wds[dow])));
+  document.getElementById('schedCount').textContent = list.length;
+  document.getElementById('schedList').innerHTML = list.length ? list.map(e => {
+    const isHit = S.selDate && normDate(e.Date) === S.selDate;
+    return `<div class="card" style="${isHit ? 'border:2px solid var(--gold);background:linear-gradient(to bottom right,#fffdf7,#fff);box-shadow:0 6px 18px rgba(200,157,84,.22);' : ''}">
+      <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px;">
+        <span class="kicker" style="margin:0;">${e.Date || ''} ${e.Time ? '&bull; ' + e.Time : ''}</span>
+        ${isHit ? `<span class="kicker gold" style="margin:0;">&#128205; Selected Date</span>` : ''}
+      </div>
+      <div class="c-t">${e.Event || e.Title || 'Gathering'}</div>
+      <div class="sched-grid">
+        ${e.Topic ? `<div class="s-row s-topic"><span class="s-tag">Topic</span><span>${e.Topic}</span></div>` : ''}
+        ${e.Verse ? `<div class="s-row s-verse"><span class="s-tag">Scripture</span><span>${e.Verse}</span></div>` : ''}
+        <div class="s-meta">
+          ${e.Venue ? `<span class="s-chip s-venue">&#128205; ${e.Venue}</span>` : ''}
+          ${e.Preacher ? `<span class="s-chip s-preach">&#127897; ${e.Preacher}</span>` : ''}
         </div>
-      </div>`).join('') : `<div class="card"><div class="c-b">No events scheduled for this date.</div></div>`;
-  }
+      </div>
+    </div>`;
+  }).join('') : `<div class="card"><div class="c-b">No events scheduled for this date.</div></div>`;
+}
+
 // Ministries
 const PILLAR_INFO = {
   establishing: {
