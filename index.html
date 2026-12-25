@@ -882,28 +882,69 @@ function makeBookCover(title, author) {
 }
   function rBooks() {
   const cat = (S.bkf || 'all').trim().toLowerCase();
-  const q = (document.getElementById('gutQ')?.value || '').trim().toLowerCase();
+  const q = (document.getElementById('gutQ').value || '').trim().toLowerCase();
   const words = q ? q.split(/\s+/) : [];
   const hits = S.bk.filter(b => {
     const okCat = cat === 'all' || (b.Category || '').trim().toLowerCase() === cat;
     const hay = Object.values(b || {}).join(' ').toLowerCase();
     return okCat && words.every(w => hay.includes(w));
   });
-    document.getElementById('bkCount').textContent = hits.length + ' book' + (hits.length === 1 ? '' : 's');
-  document.getElementById('bkList').innerHTML = hits.length ? hits.map(b => {
+  document.getElementById('bkCount').textContent = hits.length + ' book' + (hits.length === 1 ? '' : 's');
+  document.getElementById('bkList').innerHTML = hits.length ? hits.map((b, idx) => {
     const link = smartBookLink(b);
     const rawC = String(b.Cover_URL || '').trim();
-    const isImg = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(rawC);
-    const cov = isImg ? '<img src="' + escXml(rawC) + '" class="bk-cov" loading="lazy" alt="">' : makeBookCover(b.Title, b.Author);
+    const cached = localStorage.getItem('jsbc_cov_' + (b.Title || '') + '_' + (b.Author || '')) || '';
+    const imgSrc = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(rawC) ? rawC : cached;
     const badge = link.free ? '<span class="kicker gold" style="margin:0 0 4px;">Free Ebook / PDF</span>' : '<span class="kicker" style="margin:0 0 4px;">Preview Only</span>';
     const btnCls = link.free ? 'btn btn-n btn-sm' : 'btn btn-o btn-sm';
-    return '<div class="card bk-card">' + cov
+    return '<div class="card bk-card">'
+      + '<img id="bkCov_' + idx + '" src="' + escXml(imgSrc) + '" class="bk-cov" style="' + (imgSrc ? '' : 'display:none;') + '" loading="lazy" alt="" onerror="this.style.display=\'none\'">'
       + '<div class="bk-info">' + badge
       + '<div class="c-t">' + escXml(b.Title || 'Untitled') + '</div>'
       + (b.Author ? '<div style="font-size:.8rem;font-weight:700;color:var(--muted);margin-bottom:4px;">By ' + escXml(b.Author) + '</div>' : '')
       + '<div class="c-b">' + escXml(b.Summary || '') + '</div>'
       + '<div class="bk-act"><a href="' + link.url + '" target="_blank" rel="noopener" class="' + btnCls + '">' + link.label + '</a></div></div></div>';
   }).join('') : '<div class="card"><div class="c-b">No matching books in our curated list—see live Free Ebooks &amp; PDFs below.</div></div>';
+  hydrateBookCovers(hits);
+}
+async function hydrateBookCovers(hits) {
+  const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+  for (let i = 0; i < hits.length; i++) {
+    const b = hits[i];
+    const el = document.getElementById('bkCov_' + i);
+    if (!el || (el.src && el.style.display !== 'none')) continue;
+    const t = (b.Title || '').split(':')[0].trim();
+    const a = (b.Author || '').trim();
+    const aLast = norm(a).split(/\s+/).pop() || '';
+    const tKey = norm(t).split(/\s+/).slice(0, 3).join(' ');
+    const cKey = 'jsbc_cov_' + (b.Title || '') + '_' + a;
+    try {
+      const gb = HTTPS + 'www.' + 'https://googleapis.com' + encodeURIComponent('intitle:' + t + (a ? '+inauthor:' + a : '')) + '&maxResults=5';
+      const r = await fetch(gb);
+      const items = (await r.json()).items || [];
+      const match = items.find(v => {
+        const inf = v.volumeInfo || {};
+        const okT = tKey && norm(inf.title).includes(tKey);
+        const okA = !aLast || norm((inf.authors || []).join(' ')).includes(aLast);
+        return okT && okA && inf.imageLinks && (inf.imageLinks.thumbnail || inf.imageLinks.smallThumbnail);
+      });
+      if (match) {
+        const u = String(match.volumeInfo.imageLinks.thumbnail || match.volumeInfo.imageLinks.smallThumbnail).replace(/^http:/i, 'https:');
+        localStorage.setItem(cKey, u);
+        el.src = u; el.style.display = 'block';
+        continue;
+      }
+      const ol = HTTPS + 'openlibrary.' + 'org/search.json?title=' + encodeURIComponent(t) + (a ? '&author=' + encodeURIComponent(a) : '') + '&limit=5';
+      const r2 = await fetch(ol);
+      const docs = (await r2.json()).docs || [];
+      const m2 = docs.find(d => d.cover_i && (!aLast || norm((d.author_name || []).join(' ')).includes(aLast)));
+      if (m2) {
+        const u2 = HTTPS + 'covers.' + 'openlibrary.org/b/id/' + m2.cover_i + '-M.jpg';
+        localStorage.setItem(cKey, u2);
+        el.src = u2; el.style.display = 'block';
+      }
+    } catch {}
+  }
 }
 let libTimer = null;
 function copyBookRow(cat, title, author, cov, url) {
