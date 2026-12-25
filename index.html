@@ -626,10 +626,14 @@ function makeBookCover(title, author) {
     return okCat && words.every(w => hay.includes(w));
   });
   document.getElementById('bkCount').textContent = hits.length;
-    document.getElementById('bkList').innerHTML = hits.length ? hits.map(b => {
+      const covApi = HTTPS + 'covers.' + 'openlibrary' + '.' + 'org/b/title/';
+  document.getElementById('bkList').innerHTML = hits.length ? hits.map(b => {
     const link = smartBookLink(b);
-    const cu = String(b.Cover_URL || '').trim();
-    const cov = cu ? '<img src="' + escXml(cu) + '" alt="" class="bk-cov" loading="lazy" onerror="this.outerHTML=makeBookCover(this.dataset.t,this.dataset.a)" data-t="' + escXml(b.Title) + '" data-a="' + escXml(b.Author) + '">' : makeBookCover(b.Title, b.Author);
+    const rawC = String(b.Cover_URL || '').trim();
+    const isImg = /\.(jpg|jpeg|png|webp)(\?|$)/i.test(rawC);
+    const mainT = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
+    const cu = isImg ? rawC : covApi + encodeURIComponent(mainT) + '-M.jpg?default=false';
+    const cov = '<img src="' + escXml(cu) + '" alt="" class="bk-cov" loading="lazy" onerror="this.outerHTML=makeBookCover(this.dataset.t,this.dataset.a)" data-t="' + escXml(b.Title) + '" data-a="' + escXml(b.Author) + '">';
     return '<div class="card bk-card">' + cov
       + '<div class="bk-info"><span class="kicker">' + escXml(b.Category || 'Book') + '</span>'
       + '<div class="c-t">' + escXml(b.Title) + '</div><div class="c-sub">' + escXml(b.Author) + '</div>'
