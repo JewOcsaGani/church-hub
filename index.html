@@ -857,11 +857,10 @@ function smartBookLink(b) {
   const k = (b.Title || '') + '_' + (b.Author || '');
   const freeU = localStorage.getItem('jsbc_free_' + k) || '';
   const prevU = localStorage.getItem('jsbc_prev_' + k) || '';
-  const qFull = ((b.Title || '').split(':')[0] + ' ' + (b.Author || '')).trim();
   if (hit && !isRoot) return { url: hit, label: 'Read / Download Free PDF', free: true };
   if (freeU) return { url: freeU, label: 'Read / Download Free PDF', free: true };
-  const fallbackPrev = prevU || (HTTPS + Array.of('books', 'google', 'com').join('.') + '/books?q=' + encodeURIComponent(qFull));
-  return { url: fallbackPrev, label: 'Preview Book', free: false };
+  if (prevU) return { url: prevU, label: 'Preview Book', free: false };
+  return { url: '#bk-wait', label: 'Loading Book...', free: false };
 }
 function escXml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -905,12 +904,13 @@ function makeBookCover(title, author) {
 }
 async function hydrateBookCovers(hits) {
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
-  const setFree = (btn, bdg, k, u) => {
-    localStorage.setItem('jsbc_free_' + k, u);
-    if (btn) { btn.href = u; btn.textContent = 'Read / Download Free PDF'; btn.className = 'btn btn-n btn-sm'; }
-    if (bdg) { bdg.textContent = 'Free Ebook / PDF'; bdg.className = 'kicker gold'; }
+  const setLink = (btn, bdg, k, u, isFree) => {
+    localStorage.setItem((isFree ? 'jsbc_free_' : 'jsbc_prev_') + k, u);
+    if (btn) { btn.href = u; btn.textContent = isFree ? 'Read / Download Free PDF' : 'Preview Book'; btn.className = isFree ? 'btn btn-n btn-sm' : 'btn btn-o btn-sm'; }
+    if (bdg) { bdg.textContent = isFree ? 'Free Ebook / PDF' : 'Preview Only'; bdg.className = isFree ? 'kicker gold' : 'kicker'; }
   };
   const gHost = HTTPS + Array.of('www', 'googleapis', 'com').join('.') + '/books/v1/volumes?q=';
+  const gBook = HTTPS + Array.of('books', 'google', 'com').join('.') + '/books?id=';
   const olHost = HTTPS + Array.of('openlibrary', 'org').join('.');
   const gdHost = HTTPS + Array.of('gutendex', 'com').join('.') + '/books?search=';
   const fetchCov = async (b, i) => {
@@ -923,23 +923,28 @@ async function hydrateBookCovers(hits) {
     try {
       const qStr = encodeURIComponent('intitle:' + t + (a ? ' inauthor:' + a : ''));
       const items = ((await (await fetch(gHost + qStr + '&maxResults=5')).json()).items) || [];
-      const m = items.find(v => tKey && norm((v.volumeInfo || {}).title).includes(tKey) && (!aLast || norm(((v.volumeInfo || {}).authors || []).join(' ')).includes(aLast)));
-      if (m && m.volumeInfo) {
-        const inf = m.volumeInfo, th = inf.imageLinks && (inf.imageLinks.thumbnail || inf.imageLinks.smallThumbnail);
+      const m = items.find(v => tKey && norm((v.volumeInfo || {}).title).includes(tKey) && (!aLast || norm(((v.volumeInfo || {}).authors || []).join(' ')).includes(aLast))) || items[0];
+      let prevUrl = '';
+      if (m && m.id) {
+        const inf = m.volumeInfo || {}, acc = m.accessInfo || {};
+        const th = inf.imageLinks && (inf.imageLinks.thumbnail || inf.imageLinks.smallThumbnail);
         if (el && th) { const u = String(th).replace(/^http:/i, 'https:'); localStorage.setItem('jsbc_cov_' + k, u); el.src = u; el.style.display = 'block'; }
-        const prev = String(inf.previewLink || inf.infoLink || '').replace(/^http:/i, 'https:');
-        if (btn && isRoot && prev) { localStorage.setItem('jsbc_prev_' + k, prev); if (!localStorage.getItem('jsbc_free_' + k)) btn.href = prev; }
+        const pubFree = acc.accessViewStatus === 'FULL_PUBLIC_DOMAIN' || (acc.pdf && acc.pdf.isAvailable && acc.pdf.downloadLink) || (acc.epub && acc.epub.isAvailable && acc.epub.downloadLink);
+        prevUrl = gBook + encodeURIComponent(m.id) + '&printsec=frontcover';
+        if (isRoot && pubFree) { setLink(btn, bdg, k, acc.webReaderLink || prevUrl, true); return; }
       }
       const docs = ((await (await fetch(olHost + '/search.json?title=' + encodeURIComponent(t) + (a ? '&author=' + encodeURIComponent(a) : '') + '&limit=5')).json()).docs) || [];
-      const m2 = docs.find(d => !aLast || norm((d.author_name || []).join(' ')).includes(aLast));
+      const m2 = docs.find(d => !aLast || norm((d.author_name || []).join(' ')).includes(aLast)) || docs[0];
       if (m2) {
         if (el && (!el.src || el.style.display === 'none') && m2.cover_i) { const u2 = HTTPS + Array.of('covers', 'openlibrary', 'org').join('.') + '/b/id/' + m2.cover_i + '-M.jpg'; localStorage.setItem('jsbc_cov_' + k, u2); el.src = u2; el.style.display = 'block'; }
-        if (isRoot && m2.ebook_access === 'public' && m2.key) { setFree(btn, bdg, k, olHost + m2.key + '?mode=ebooks'); return; }
+        if (isRoot && m2.ebook_access === 'public' && m2.key) { setLink(btn, bdg, k, olHost + m2.key + '?mode=ebooks', true); return; }
+        if (!prevUrl && m2.key) prevUrl = olHost + m2.key;
       }
-      if (isRoot && !localStorage.getItem('jsbc_free_' + k)) {
+      if (isRoot) {
         const gRes = ((await (await fetch(gdHost + encodeURIComponent(t + ' ' + aLast))).json()).results) || [];
         const gHit = gRes.find(g => tKey && norm(g.title).includes(tKey) && (!aLast || norm((g.authors || []).map(x => x.name).join(' ')).includes(aLast)));
-        if (gHit && gHit.id) setFree(btn, bdg, k, HTTPS + Array.of('www', 'gutenberg', 'org').join('.') + '/ebooks/' + gHit.id);
+        if (gHit && gHit.id) { setLink(btn, bdg, k, HTTPS + Array.of('www', 'gutenberg', 'org').join('.') + '/ebooks/' + gHit.id, true); return; }
+        if (prevUrl) setLink(btn, bdg, k, prevUrl, false);
       }
     } catch {}
   };
