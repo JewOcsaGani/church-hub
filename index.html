@@ -601,7 +601,7 @@ function smartBookLink(b) {
   const mainTitle = (b.Title || '').split(':')[0].replace(/\(.*?\)/g, '').trim();
   const host = (hit + ' ' + Object.values(b || {}).join(' ')).toLowerCase();
   const site = host.includes('desiring') ? 'dg' : host.includes('chapel') ? 'chapel' : (host.includes('9marks') || host.includes('ninemarks')) ? '9marks' : 'monergism';
-  return { url: safeUrl(site, mainTitle), label: 'Find Free Copy' };
+  return { url: safeUrl(site, mainTitle), label: 'Search / Preview Book' };
 }
 function escXml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
