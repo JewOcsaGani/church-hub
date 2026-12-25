@@ -599,6 +599,7 @@ function rMin() {
     const l = m.Leader && m.Leader !== '-' ? m.Leader : '';
     const c = m.Contact && m.Contact !== '-' ? m.Contact : '';
     const safeTitle = title.replace(/'/g, "\\'");
+    const whoReach = (l + (c ? ' (' + c + ')' : '')).replace(/'/g, "\\'");
     return `<div class="card" style="${picked ? 'border:2px solid var(--gold);background:#fffdf7;' : ''}">
       <span class="kicker gold">${m.Movement || 'Ministry'}</span>
       <div class="c-t">${title}</div>
@@ -607,10 +608,11 @@ function rMin() {
       ${m.Who ? `<div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--bg);border-left:3px solid var(--gold);font-size:.83rem;"><strong>Who Acts:</strong> ${m.Who}</div>` : ''}
       ${(l || c) ? `<div class="s-meta" style="margin-top:8px;">${l ? `<span class="s-chip s-venue">Talk to: ${l}</span>` : ''}${c ? `<span class="s-chip s-preach">${c}</span>` : ''}</div>` : ''}
       <div style="display:flex;gap:8px;margin-top:10px;">
-        <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="flex:1;" onclick="toggleMinPick('${safeTitle}','${l.replace(/'/g, "\\'")}')">${picked ? '&#10003; Committed' : '+ Commit / Pray'}</button>
+        <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="flex:1;" onclick="toggleMinPick('${safeTitle}','${whoReach}')">${picked ? '&#10003; Committed' : '+ Commit / Pray'}</button>
         <button type="button" class="btn btn-n btn-sm" onclick="goTab('connect')">Talk / Connect</button>
       </div>
     </div>`;
+
   }).join('') : `<div class="card"><div class="c-b">No matching ministries—try another skill or tap "All Ministries".</div></div>`;
 
   const pkBox = document.getElementById('minPicked');
