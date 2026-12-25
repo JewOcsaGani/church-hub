@@ -556,7 +556,8 @@ function copyAndOpenForm() {
   const txt = 'JSBC Ministry & Service Commitment:\n• ' + Array.from(S.pickedMin).join('\n• ');
   if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
   toast('Copied! Opening Gifts Form...');
-  window.open('https://forms.gle', '_blank', 'noopener');
+  const formUrl = HTTPS + 'forms.gle/' + 'rAZqGvnL2b7CFiQW9';
+  window.open(formUrl, '_blank', 'noopener');
 }
 
 document.getElementById('minChips').onclick = e => {
