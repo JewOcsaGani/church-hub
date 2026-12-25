@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#0f294a" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://google.com https://*.googleusercontent.com https://bible-api.com https://jsdelivr.net https://gutendex.com https://openlibrary.org https://googleapis.com;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; connect-src 'self' https://*.google.com https://*.googleusercontent.com https://bible-api.com https://*.jsdelivr.net https://gutendex.com https://openlibrary.org https://*.googleapis.com;" />
   <title>Jesus Saves Baptist Church | Hub</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./logo.png.jpg" />
@@ -916,8 +916,9 @@ async function hydrateBookCovers(hits) {
     const aLast = norm(a).split(/\s+/).pop() || '', tKey = norm(t).split(/\s+/).slice(0, 3).join(' ');
     const cKey = 'jsbc_cov_' + (b.Title || '') + '_' + a;
     try {
-      const gb = HTTPS + 'www.' + 'https://googleapis.com' + encodeURIComponent('intitle:' + t + (a ? '+inauthor:' + a : '')) + '&maxResults=5';
-      const items = ((await (await fetch(gb)).json()).items) || [];
+      const gHost = HTTPS + Array.of('www', 'googleapis', 'com').join('.') + '/books/v1/volumes?q=';
+      const qStr = encodeURIComponent('intitle:' + t + (a ? ' inauthor:' + a : ''));
+      const items = ((await (await fetch(gHost + qStr + '&maxResults=5')).json()).items) || [];
       const m = items.find(v => {
         const inf = v.volumeInfo || {};
         return tKey && norm(inf.title).includes(tKey) && (!aLast || norm((inf.authors || []).join(' ')).includes(aLast)) && inf.imageLinks && (inf.imageLinks.thumbnail || inf.imageLinks.smallThumbnail);
