@@ -856,16 +856,16 @@ function smartBookLink(b) {
   const reRoot = new RegExp('^https?:\\/\\/[^\\/]+\\/?$', 'i');
   const hit = raw ? (reProto.test(raw) ? raw : HTTPS + raw) : '';
   const hay = (hit + ' ' + Object.values(b || {}).join(' ')).toLowerCase();
-  const qFull = ((b.Title || '') + ' ' + (b.Author || '')).trim();
-  if (hit && !reRoot.test(hit)) {
-    return { url: hit, label: 'Read / Download Free', free: true };
-  }
-  const isFree = hay.includes('monergism') || hay.includes('ccel') || hay.includes('chapel') || hay.includes('desiring') || hay.includes('9marks') || hay.includes('gutenberg') || hay.includes('free pdf');
-  if (isFree) {
-    const site = hay.includes('desiring') ? 'dg' : hay.includes('chapel') ? 'chapel' : hay.includes('9marks') ? '9marks' : hay.includes('ccel') ? 'ccel' : hay.includes('gutenberg') ? 'gutenberg' : 'monergism';
-    return { url: safeUrl(site, qFull), label: 'Read / Download Free', free: true };
-  }
-  return { url: safeUrl('openlibrary', qFull), label: 'Preview Book', free: false };
+  const qTitle = (b.Title || '').split(':')[0].trim();
+  const qFull = (qTitle + ' ' + (b.Author || '')).trim();
+  if (hit && !reRoot.test(hit)) return { url: hit, label: 'Read / Download Free PDF', free: true };
+  if (hay.includes('desiring')) return { url: safeUrl('dg', qTitle), label: 'Read / Download Free PDF', free: true };
+  if (hay.includes('chapel')) return { url: safeUrl('chapel', qTitle), label: 'Read / Download Free PDF', free: true };
+  if (hay.includes('9marks')) return { url: safeUrl('9marks', qTitle), label: 'Read / Download Free PDF', free: true };
+  if (hay.includes('monergism')) return { url: safeUrl('monergism', qFull), label: 'Read / Download Free PDF', free: true };
+  if (hay.includes('ccel')) return { url: safeUrl('ccel', qTitle), label: 'Read / Download Free PDF', free: true };
+  if (hay.includes('gutenberg')) return { url: safeUrl('gutenberg', qTitle), label: 'Read / Download Free PDF', free: true };
+  return { url: HTTPS + 'www.' + 'https://google.com' + encodeURIComponent(qFull), label: 'Preview Book', free: false };
 }
 function escXml(s) {
   return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
