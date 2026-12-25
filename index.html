@@ -635,9 +635,9 @@ function makeBookCover(title, author) {
   }).join('') : '<div class="card"><div class="c-b">No curated match—tap a library button above to search free books.</div></div>';
 }
 let libTimer = null;
-function copyBookRow(cat, title, author, url) {
+function copyBookRow(cat, title, author, cov, url) {
   const clean = s => String(s || '').replace(/\s+/g, ' ').trim();
-  const row = Array.of(clean(cat || 'Spirit'), clean(title), clean(author), '', clean(url)).join('\t');
+  const row = Array.of(clean(cat || 'Spirit'), clean(title), clean(author), '', clean(cov), clean(url)).join('\t');
   copyTxt(row, 'Sheet row copied!');
 }
 function liveFilterLib() {
