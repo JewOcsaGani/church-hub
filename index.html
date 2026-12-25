@@ -105,7 +105,39 @@
     .modal.open { display: flex; }
     .m-box { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 20px; box-shadow: 0 12px 30px rgba(0,0,0,.25); }
     .toast { position: fixed; bottom: 82px; left: 50%; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 9px 16px; border-radius: 999px; font-size: .84rem; font-weight: 700; z-index: 70; opacity: 0; pointer-events: none; transition: opacity .2s; }
-    .toast.show { opacity: 1; }
+       .toast.show { opacity: 1; }
+    /* Spring Physics, Breathing Room & Progressive Disclosure */
+    @keyframes tabSpring {
+      0% { opacity: 0; transform: translateY(10px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes modalSpring {
+      0% { opacity: 0; transform: translateY(18px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .tab.active { animation: tabSpring 0.36s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .modal.open .m-box { animation: modalSpring 0.34s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .card, .btn, .n-btn, .f-btn, .day {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+    }
+    .btn:active, .n-btn:active, .f-btn:active, .day:active { transform: scale(0.95); }
+    .card { padding: 16px; margin-bottom: 14px; }
+    .acc-btn {
+      display: inline-flex; align-items: center; gap: 5px; background: var(--ice);
+      color: var(--navy); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 11px; font-size: 0.8rem; font-weight: 700; cursor: pointer; margin-top: 8px;
+    }
+    .acc-btn .chev { display: inline-block; transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1); }
+    .acc-btn.open .chev { transform: rotate(180deg); }
+    .acc-body { display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+    .acc-body.open { display: block; animation: tabSpring 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @media (max-width: 600px) {
+      header { padding: 8px 12px !important; }
+      .logo { width: 38px !important; height: 38px !important; }
+      .c-title { font-size: 1.02rem !important; }
+      .slogan { display: none !important; }
+      main { padding-top: 12px !important; }
+    }
   </style>
 </head>
 <body>
