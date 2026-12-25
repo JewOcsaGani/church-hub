@@ -201,14 +201,18 @@
   <div class="sec-h"><h2 class="sec-t">Ministries &amp; Community Action</h2><span class="badge" id="minCount">0</span></div>
   <div id="minList"></div>
 
-  <div class="card" id="minSlip" style="border:2px solid var(--gold);background:#fffdf7;margin-top:16px;">
-    <span class="kicker gold">Prayer &amp; Action Commitment</span>
-    <div class="c-t">Where Is God Calling You to Serve?</div>
-    <p class="c-b" style="font-size:.86rem;margin-bottom:10px;">Tap <strong>&ldquo;+ Commit / Pray&rdquo;</strong> on any ministry above to build your personal serving list, then share it with our church leaders.</p>
-    <div id="minPicked" style="font-size:.86rem;font-weight:700;color:var(--navy);margin-bottom:10px;">No ministries selected yet.</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
-      <button type="button" class="btn btn-g btn-sm" onclick="copyMinSlip()">Copy My Slip</button>
-      <a href="https://forms.gle" target="_blank" rel="noopener" class="btn btn-n btn-sm">Open Gifts Form</a>
+    <!-- Ministry Commitment Modal -->
+  <div class="modal" id="minModal" onclick="if(event.target===this)this.classList.remove('open')">
+    <div class="m-box">
+      <span class="kicker gold">Prayer &amp; Service Commitment</span>
+      <div class="c-t" id="mmTitle">Where Is God Calling You to Serve?</div>
+      <p class="c-b" id="mmGuide" style="margin:6px 0 10px;color:var(--text);font-size:.9rem;"></p>
+      <div id="minPicked" style="background:var(--gold-s);border:1px solid #e8d9b5;border-radius:10px;padding:10px 12px;font-size:.86rem;font-weight:700;color:var(--navy);margin-bottom:12px;"></div>
+      <div style="display:grid;gap:8px;margin-bottom:10px;">
+        <button type="button" class="btn btn-n" onclick="copyAndOpenForm()">Copy List &amp; Open Gifts Form</button>
+        <button type="button" class="btn btn-g" onclick="copyMinSlip()">Copy List to Message a Leader</button>
+      </div>
+      <button type="button" class="btn btn-o" style="width:100%;" onclick="document.getElementById('minModal').classList.remove('open')">Keep Exploring Ministries</button>
     </div>
   </div>
 </section>
