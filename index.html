@@ -472,20 +472,26 @@ function rHome() {
   });
   reg.sort((a, b) => Number(b.pin) - Number(a.pin));
   document.getElementById('annCount').textContent = reg.length;
-  document.getElementById('annList').innerHTML = reg.length ? reg.map(a => {
+    document.getElementById('annList').innerHTML = reg.length ? reg.map(a => {
     const safeT = a.t.replace(/'/g, "\\'");
     const safeDt = a.dt.replace(/'/g, "\\'");
     const safeD = a.d.replace(/'/g, "\\'").replace(/\r?\n/g, ' ');
+    const isLong = (a.d || '').length > 140;
+    const shortD = isLong ? a.d.slice(0, 135).trim() + '...' : (a.d || '');
     return `<div class="card" style="border-left:5px solid ${a.pin ? 'var(--gold)' : 'var(--navy)'};${a.pin ? 'background:linear-gradient(to bottom right,#fffdf7,#fff);' : ''}">
       <div style="display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:7px;">
-        ${a.pin ? `<span class="kicker gold" style="margin:0;">&#128204; Featured</span>` : `<span class="kicker" style="margin:0;">&#128227; Notice</span>`}
-        ${a.dt ? `<span style="font-size:.76rem;font-weight:800;color:var(--navy);background:var(--bg);border:1px solid var(--border);padding:2px 8px;border-radius:6px;">&#128197; ${a.dt}</span>` : `<span style="font-size:.74rem;font-weight:700;color:var(--muted);">Ongoing</span>`}
+        ${a.pin ? '<span class="kicker gold" style="margin:0;">&#128204; Featured</span>' : '<span class="kicker" style="margin:0;">&#128227; Notice</span>'}
+        ${a.dt ? `<span style="font-size:.76rem;font-weight:800;color:var(--navy);background:var(--bg);border:1px solid var(--border);padding:2px 8px;border-radius:99px;">${a.dt}</span>` : ''}
       </div>
       <div class="c-t" style="font-size:1.1rem;">${a.t}</div>
-      <div class="c-b" style="color:var(--text);">${a.d}</div>
+      ${isLong
+        ? `<div class="c-b" style="color:var(--text);">${shortD}</div>
+           <button type="button" class="acc-btn" onclick="this.classList.toggle('open');this.previousElementSibling.style.display=this.classList.contains('open')?'none':'block';this.nextElementSibling.classList.toggle('open')">Read Full Notice <span class="chev">&#9662;</span></button>
+           <div class="acc-body"><div class="c-b" style="color:var(--text);">${a.d}</div></div>`
+        : `<div class="c-b" style="color:var(--text);">${a.d}</div>`}
       <div style="display:flex;gap:8px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--border);">
         <button type="button" class="btn btn-o btn-sm" style="flex:1;" onclick="shareAnn('${safeT}','${safeDt}','${safeD}')">&#128228; Copy to Share</button>
-         ${a.nd ? `<button type="button" class="btn btn-n btn-sm" onclick="jumpSched('${a.nd}')">Schedule &rarr;</button>` : ''}
+        ${a.nd ? `<button type="button" class="btn btn-n btn-sm" onclick="jumpSched('${a.nd}')">Schedule &rarr;</button>` : ''}
       </div>
     </div>`;
   }).join('') : `<div class="card"><div class="c-b">No active announcements right now.</div></div>`;
