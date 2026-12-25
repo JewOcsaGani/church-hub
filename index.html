@@ -671,26 +671,29 @@ function rMin() {
   });
 
   document.getElementById('minCount').textContent = list.length;
-  document.getElementById('minList').innerHTML = list.length ? list.map(m => {
+    document.getElementById('minList').innerHTML = list.length ? list.map(m => {
     const title = m.Ministry || 'Ministry';
     const picked = S.pickedMin.has(title);
     const l = m.Leader && m.Leader !== '-' ? m.Leader : '';
     const c = m.Contact && m.Contact !== '-' ? m.Contact : '';
     const safeTitle = title.replace(/'/g, "\\'");
     const whoReach = (l + (c ? ' (' + c + ')' : '')).replace(/'/g, "\\'");
+    const hasDetails = Boolean(m.Description || m.Who);
     return `<div class="card" style="${picked ? 'border:2px solid var(--gold);background:#fffdf7;' : ''}">
       <span class="kicker gold">${m.Movement || 'Ministry'}</span>
       <div class="c-t">${title}</div>
       ${m.Verse ? `<div style="font-size:.82rem;font-weight:700;color:var(--sky-d);margin-bottom:5px;">Scripture: ${m.Verse}</div>` : ''}
-      <div class="c-b">${m.Description || ''}</div>
-      ${m.Who ? `<div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--bg);border-left:3px solid var(--gold);font-size:.83rem;"><strong>Who Acts:</strong> ${m.Who}</div>` : ''}
+      ${hasDetails ? `<button type="button" class="acc-btn" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">View Action Steps &amp; Details <span class="chev">&#9662;</span></button>
+      <div class="acc-body">
+        ${m.Description ? `<div class="c-b">${m.Description}</div>` : ''}
+        ${m.Who ? `<div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--bg);border-left:3px solid var(--gold);font-size:.83rem;">${m.Who}</div>` : ''}
+      </div>` : ''}
       ${(l || c) ? `<div class="s-meta" style="margin-top:8px;">${l ? `<span class="s-chip s-venue">Talk to: ${l}</span>` : ''}${c ? `<span class="s-chip s-preach">${c}</span>` : ''}</div>` : ''}
       <div style="display:flex;gap:8px;margin-top:10px;">
         <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="flex:1;" onclick="toggleMinPick('${safeTitle}','${whoReach}')">${picked ? '&#10003; Committed' : '+ Commit / Pray'}</button>
         <button type="button" class="btn btn-n btn-sm" onclick="goTab('connect')">Talk / Connect</button>
       </div>
     </div>`;
-
   }).join('') : `<div class="card"><div class="c-b">No matching ministries—try another skill or tap "All Ministries".</div></div>`;
 
   const pkBox = document.getElementById('minPicked');
