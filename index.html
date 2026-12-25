@@ -533,15 +533,30 @@ const COMM_MIN = [
 ];
 
 S.pickedMin = new Set();
-function toggleMinPick(name) {
-  if (S.pickedMin.has(name)) S.pickedMin.delete(name);
-  else S.pickedMin.add(name);
+function toggleMinPick(name, leader) {
+  if (S.pickedMin.has(name)) {
+    S.pickedMin.delete(name);
+    rMin();
+    toast('Removed from your list');
+    return;
+  }
+  S.pickedMin.add(name);
   rMin();
+  document.getElementById('mmTitle').textContent = name;
+  document.getElementById('mmGuide').textContent = leader
+    ? 'Next step: Pray over this burden and talk with ' + leader + ', or submit your interest via our Gifts Form below.'
+    : 'Next step: Pray over this burden and talk with our Pastors or Ministry Leaders after service, or submit your interest below.';
+  document.getElementById('minModal').classList.add('open');
 }
 function copyMinSlip() {
-  if (!S.pickedMin.size) { toast('Tap "+ Commit / Pray" on a ministry first'); return; }
   const txt = 'JSBC Ministry & Service Commitment:\n• ' + Array.from(S.pickedMin).join('\n• ');
-  copyTxt(txt, 'Commitment slip copied!');
+  copyTxt(txt, 'Copied! Paste in Messenger or SMS');
+}
+function copyAndOpenForm() {
+  const txt = 'JSBC Ministry & Service Commitment:\n• ' + Array.from(S.pickedMin).join('\n• ');
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(() => {});
+  toast('Copied! Opening Gifts Form...');
+  window.open('https://forms.gle', '_blank', 'noopener');
 }
 
 document.getElementById('minChips').onclick = e => {
@@ -592,7 +607,7 @@ function rMin() {
       ${m.Who ? `<div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--bg);border-left:3px solid var(--gold);font-size:.83rem;"><strong>Who Acts:</strong> ${m.Who}</div>` : ''}
       ${(l || c) ? `<div class="s-meta" style="margin-top:8px;">${l ? `<span class="s-chip s-venue">Talk to: ${l}</span>` : ''}${c ? `<span class="s-chip s-preach">${c}</span>` : ''}</div>` : ''}
       <div style="display:flex;gap:8px;margin-top:10px;">
-        <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="flex:1;" onclick="toggleMinPick('${safeTitle}')">${picked ? '&#10003; Added to My Slip' : '+ Commit / Pray'}</button>
+        <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="flex:1;" onclick="toggleMinPick('${safeTitle}','${l.replace(/'/g, "\\'")}')">${picked ? '&#10003; Committed' : '+ Commit / Pray'}</button>
         <button type="button" class="btn btn-n btn-sm" onclick="goTab('connect')">Talk / Connect</button>
       </div>
     </div>`;
