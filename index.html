@@ -905,30 +905,41 @@ function makeBookCover(title, author) {
 }
 async function hydrateBookCovers(hits) {
   const norm = s => String(s || '').toLowerCase().replace(/[^a-z0-9\s]/g, '').trim();
+  const setFree = (btn, bdg, k, u) => {
+    localStorage.setItem('jsbc_free_' + k, u);
+    if (btn) { btn.href = u; btn.textContent = 'Read / Download Free PDF'; btn.className = 'btn btn-n btn-sm'; }
+    if (bdg) { bdg.textContent = 'Free Ebook / PDF'; bdg.className = 'kicker gold'; }
+  };
+  const gHost = HTTPS + Array.of('www', 'googleapis', 'com').join('.') + '/books/v1/volumes?q=';
+  const olHost = HTTPS + Array.of('openlibrary', 'org').join('.');
+  const gdHost = HTTPS + Array.of('gutendex', 'com').join('.') + '/books?search=';
   const fetchCov = async (b, i) => {
-    const el = document.getElementById('bkCov_' + i);
-    if (!el || (el.src && el.style.display !== 'none')) return;
+    const el = document.getElementById('bkCov_' + i), btn = document.getElementById('bkBtn_' + i), bdg = document.getElementById('bkBadge_' + i);
     const t = (b.Title || '').split(':')[0].trim(), a = (b.Author || '').trim();
     const aLast = norm(a).split(/\s+/).pop() || '', tKey = norm(t).split(/\s+/).slice(0, 3).join(' ');
-    const cKey = 'jsbc_cov_' + (b.Title || '') + '_' + a;
+    const k = (b.Title || '') + '_' + a;
+    const raw = String(b.Read_URL || b.URL || b.Link || '').trim();
+    const isRoot = !raw || /^https?:\/\/[^\/]+\/?$/i.test(raw);
     try {
-      const gHost = HTTPS + Array.of('www', 'googleapis', 'com').join('.') + '/books/v1/volumes?q=';
       const qStr = encodeURIComponent('intitle:' + t + (a ? ' inauthor:' + a : ''));
       const items = ((await (await fetch(gHost + qStr + '&maxResults=5')).json()).items) || [];
-      const m = items.find(v => {
-        const inf = v.volumeInfo || {};
-        return tKey && norm(inf.title).includes(tKey) && (!aLast || norm((inf.authors || []).join(' ')).includes(aLast)) && inf.imageLinks && (inf.imageLinks.thumbnail || inf.imageLinks.smallThumbnail);
-      });
-      if (m) {
-        const u = String(m.volumeInfo.imageLinks.thumbnail || m.volumeInfo.imageLinks.smallThumbnail).replace(/^http:/i, 'https:');
-        localStorage.setItem(cKey, u); el.src = u; el.style.display = 'block'; return;
+      const m = items.find(v => tKey && norm((v.volumeInfo || {}).title).includes(tKey) && (!aLast || norm(((v.volumeInfo || {}).authors || []).join(' ')).includes(aLast)));
+      if (m && m.volumeInfo) {
+        const inf = m.volumeInfo, th = inf.imageLinks && (inf.imageLinks.thumbnail || inf.imageLinks.smallThumbnail);
+        if (el && th) { const u = String(th).replace(/^http:/i, 'https:'); localStorage.setItem('jsbc_cov_' + k, u); el.src = u; el.style.display = 'block'; }
+        const prev = String(inf.previewLink || inf.infoLink || '').replace(/^http:/i, 'https:');
+        if (btn && isRoot && prev) { localStorage.setItem('jsbc_prev_' + k, prev); if (!localStorage.getItem('jsbc_free_' + k)) btn.href = prev; }
       }
-      const ol = HTTPS + 'openlibrary.' + 'org/search.json?title=' + encodeURIComponent(t) + (a ? '&author=' + encodeURIComponent(a) : '') + '&limit=5';
-      const docs = ((await (await fetch(ol)).json()).docs) || [];
-      const m2 = docs.find(d => d.cover_i && (!aLast || norm((d.author_name || []).join(' ')).includes(aLast)));
+      const docs = ((await (await fetch(olHost + '/search.json?title=' + encodeURIComponent(t) + (a ? '&author=' + encodeURIComponent(a) : '') + '&limit=5')).json()).docs) || [];
+      const m2 = docs.find(d => !aLast || norm((d.author_name || []).join(' ')).includes(aLast));
       if (m2) {
-        const u2 = HTTPS + 'covers.' + 'openlibrary.org/b/id/' + m2.cover_i + '-M.jpg';
-        localStorage.setItem(cKey, u2); el.src = u2; el.style.display = 'block';
+        if (el && (!el.src || el.style.display === 'none') && m2.cover_i) { const u2 = HTTPS + Array.of('covers', 'openlibrary', 'org').join('.') + '/b/id/' + m2.cover_i + '-M.jpg'; localStorage.setItem('jsbc_cov_' + k, u2); el.src = u2; el.style.display = 'block'; }
+        if (isRoot && m2.ebook_access === 'public' && m2.key) { setFree(btn, bdg, k, olHost + m2.key + '?mode=ebooks'); return; }
+      }
+      if (isRoot && !localStorage.getItem('jsbc_free_' + k)) {
+        const gRes = ((await (await fetch(gdHost + encodeURIComponent(t + ' ' + aLast))).json()).results) || [];
+        const gHit = gRes.find(g => tKey && norm(g.title).includes(tKey) && (!aLast || norm((g.authors || []).map(x => x.name).join(' ')).includes(aLast)));
+        if (gHit && gHit.id) setFree(btn, bdg, k, HTTPS + Array.of('www', 'gutenberg', 'org').join('.') + '/ebooks/' + gHit.id);
       }
     } catch {}
   };
