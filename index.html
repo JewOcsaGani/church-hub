@@ -1020,6 +1020,12 @@ function renderMinGroup(grp, items) {
   const pk = document.getElementById('minPicked'); if (pk) pk.innerHTML = S.pickedMin.size ? Array.from(S.pickedMin).map(x => `<div style="padding:3px 0">&#10003; ${x}</div>`).join('') : 'No ministries selected yet.';
 };
 rMin();
+  /* iPhone 60fps GPU Smoothness Patch */
+(function(){
+  const s=document.createElement('style');
+  s.textContent='.card,.nav-pill,.m-box,.btn{-webkit-transform:translateZ(0);transform:translateZ(0);backface-visibility:hidden}.card{will-change:auto!important;transform:none!important}';
+  document.head.appendChild(s);
+})();
 </script>
 </body>
 </html>
