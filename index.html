@@ -965,6 +965,23 @@ function liveFilterLib() {
   renderAll(); initBible(); sync();
 const syncHdr = () => { const h = document.querySelector('header'); if (h) document.documentElement.style.setProperty('--hdr-h', Math.floor(h.getBoundingClientRect().height) + 'px'); };
 syncHdr(); new ResizeObserver(syncHdr).observe(document.querySelector('header'));
+  /* 10 High-Craft Micro-Interactions: Part 1 */
+(function(){
+  const nav=document.querySelector('.b-nav'),pill=document.createElement('div');
+  if(nav){pill.className='nav-pill';nav.prepend(pill);}
+  const movePill=()=>{const a=document.querySelector('.n-btn.active');if(a&&pill){pill.style.width=a.offsetWidth+'px';pill.style.transform='translateX('+a.offsetLeft+'px)';}};
+  movePill();window.addEventListener('resize',movePill);
+  const origGoTab=window.goTab;
+  window.goTab=function(id){origGoTab(id);movePill();};
+  document.addEventListener('pointerdown',e=>{
+    const r=e.target.getBoundingClientRect?e.target.getBoundingClientRect():null;
+    if(r){document.documentElement.style.setProperty('--ox',(r.left+r.width/2)+'px');document.documentElement.style.setProperty('--oy',(r.top+r.height/2)+'px');}
+    const b=e.target.closest('.btn,.n-btn');
+    if(b&&(b.textContent.includes('Commit')||b.textContent.includes('Pray')||b.dataset.t==='connect')){const s=b.querySelector('svg')||b;s.classList.remove('heart-pop');void s.offsetWidth;s.classList.add('heart-pop');}
+  },true);
+  if(!S.ann.length)document.getElementById('annList').innerHTML='<div class="skel"></div><div class="skel"></div>';
+  if(!S.sched.length)document.getElementById('schedList').innerHTML='<div class="skel"></div><div class="skel"></div>';
+})();
 </script>
 </body>
 </html>
