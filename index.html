@@ -982,6 +982,29 @@ syncHdr(); new ResizeObserver(syncHdr).observe(document.querySelector('header'))
   if(!S.ann.length)document.getElementById('annList').innerHTML='<div class="skel"></div><div class="skel"></div>';
   if(!S.sched.length)document.getElementById('schedList').innerHTML='<div class="skel"></div><div class="skel"></div>';
 })();
+  /* 10 High-Craft Micro-Interactions: Part 2 */
+(function(){
+  let lastY=window.scrollY,tiltT;
+  window.addEventListener('scroll',()=>{
+    const dy=Math.max(-6,Math.min(6,(window.scrollY-lastY)*0.22));lastY=window.scrollY;
+    document.querySelectorAll('.tab.active .card').forEach(c=>c.style.transform=`perspective(900px) rotateX(${-dy}deg)`);
+    clearTimeout(tiltT);tiltT=setTimeout(()=>document.querySelectorAll('.card').forEach(c=>c.style.transform=''),140);
+  },{passive:true});
+  document.addEventListener('pointermove',e=>{
+    const b=e.target.closest('.btn-n,.btn-p,.btn-g');if(!b)return;
+    const r=b.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*0.12,dy=(e.clientY-r.top-r.height/2)*0.12;
+    b.style.transform=`translate(${dx}px,${dy}px)`;
+  });
+  document.addEventListener('pointerout',e=>{const b=e.target.closest('.btn-n,.btn-p,.btn-g');if(b)b.style.transform='';});
+  const origCopy=window.copyTxt;
+  window.copyTxt=function(t,m){origCopy(t,m);const b=document.activeElement;if(b&&b.classList.contains('btn')){const old=b.innerHTML;b.innerHTML='&#10003; Done';setTimeout(()=>b.innerHTML=old,1200);}};
+  let holdT;
+  document.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('.btn');
+    if(b&&b.textContent.includes('Committed')){b.classList.add('hold-btn','holding');holdT=setTimeout(()=>{b.classList.remove('holding');b.click();},1100);}
+  });
+  ['pointerup','pointerleave','pointercancel'].forEach(ev=>document.addEventListener(ev,()=>{clearTimeout(holdT);document.querySelectorAll('.holding').forEach(b=>b.classList.remove('holding'));}));
+})();
 </script>
 </body>
 </html>
