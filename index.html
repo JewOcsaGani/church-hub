@@ -990,24 +990,24 @@ syncHdr(); new ResizeObserver(syncHdr).observe(document.querySelector('header'))
 })();
   /* Grouped Ministries Renderer (Minimal Palette) */
 function renderMinGroup(grp, items) {
-  const st = grp.includes('Establishing') ? 'background:var(--navy);color:#fff;border-left:5px solid var(--gold)'
-    : grp.includes('Entrusting') ? 'background:var(--ice);color:var(--navy);border-left:5px solid var(--sky)'
-    : grp.includes('Expanding') ? 'background:var(--gold-s);color:var(--navy);border-left:5px solid var(--gold)'
-    : 'background:#fff;color:var(--navy);border:1px solid var(--border);border-left:5px solid var(--navy)';
-  return `<div style="${st};padding:11px 14px;border-radius:11px;margin:18px 0 9px;display:flex;justify-content:space-between;align-items:center"><strong style="font-size:.96rem">${grp}</strong><span class="badge">${items.length}</span></div>`
+  const g = grp.toLowerCase();
+  const st = (g.includes('establishing') || g.includes('integrity')) ? 'background:var(--navy);color:#fff;border-left:5px solid var(--gold)'
+    : (g.includes('entrusting') || g.includes('compassion')) ? 'background:var(--ice);color:var(--navy);border:1px solid #bae6fd;border-left:5px solid var(--sky)'
+    : (g.includes('expanding') || g.includes('stewardship')) ? 'background:var(--gold-s);color:var(--navy);border:1px solid #e8d9b5;border-left:5px solid var(--gold)'
+    : 'background:#f1f5f9;color:var(--navy);border:1px solid var(--border);border-left:5px solid var(--navy)';
+  return `<div style="${st};padding:12px 14px;border-radius:11px;margin:20px 0 10px;display:flex;justify-content:space-between;align-items:center;gap:8px"><strong style="font-size:.96rem;line-height:1.3">${grp}</strong><span class="badge">${items.length}</span></div>`
     + items.map(m => renderMinCard(m)).join('');
 }
   function renderMinCard(m) {
-  const title = m.Ministry || 'Ministry', picked = S.pickedMin.has(title);
+  const t = m.Ministry || 'Ministry', pk = S.pickedMin.has(t);
   const l = m.Leader && m.Leader !== '-' ? m.Leader : '', c = m.Contact && m.Contact !== '-' ? m.Contact : '';
-  const safeT = title.replace(/'/g, "\\'"), whoR = (l + (c ? ' (' + c + ')' : '')).replace(/'/g, "\\'");
-  return `<div class="card" style="padding:13px 14px;margin-bottom:9px;${picked ? 'border:2px solid var(--gold);background:var(--gold-s)' : ''}">
-    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
-      <div class="c-t" style="margin:0;font-size:.98rem">${title}</div>
-      <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="min-height:36px;padding:4px 10px;font-size:.78rem;flex-shrink:0" onclick="toggleMinPick('${safeT}','${whoR}')">${picked ? '&#10003; Committed' : '+ Commit'}</button>
-    </div>
-    ${m.Who ? `<div style="font-size:.8rem;color:var(--sky-d);font-weight:700;margin-top:4px">Fit: ${m.Who}</div>` : ''}
-    ${(m.Description || m.Verse) ? `<button type="button" class="acc-btn" style="margin-top:6px;padding:4px 9px;font-size:.76rem" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">Scripture &amp; Action Steps <span class="chev">&#9662;</span></button><div class="acc-body">${m.Verse ? `<div style="font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:5px">${m.Verse}</div>` : ''}<div class="c-b" style="font-size:.86rem">${m.Description || ''}</div></div>` : ''}
+  const st = t.replace(/'/g, "\\'"), wr = (l + (c ? ' (' + c + ')' : '')).replace(/'/g, "\\'");
+  return `<div class="card" style="padding:14px;margin-bottom:10px;${pk ? 'border:2px solid var(--gold);background:var(--gold-s)' : ''}">
+    <div class="c-t" style="font-size:1rem">${t}</div>
+    ${m.Verse ? `<div style="font-size:.8rem;font-weight:700;color:var(--sky-d);margin:3px 0 6px">Scripture: ${m.Verse}</div>` : ''}
+    ${(m.Description || m.Who) ? `<button type="button" class="acc-btn" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">Action Steps &amp; Who Fits <span class="chev">&#9662;</span></button><div class="acc-body">${m.Description ? `<div class="c-b">${m.Description}</div>` : ''}${m.Who ? `<div style="margin-top:8px;padding:7px 9px;border-radius:8px;background:var(--bg);border-left:3px solid var(--gold);font-size:.82rem"><strong>Fit:</strong> ${m.Who}</div>` : ''}</div>` : ''}
+    ${(l || c) ? `<div class="s-meta" style="margin-top:8px">${l ? `<span class="s-chip s-venue">Talk to: ${l}</span>` : ''}${c ? `<span class="s-chip s-preach">${c}</span>` : ''}</div>` : ''}
+    <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn ${pk ? 'btn-g' : 'btn-o'} btn-sm" style="flex:1" onclick="toggleMinPick('${st}','${wr}')">${pk ? '&#10003; Committed' : '+ Commit / Pray'}</button><button type="button" class="btn btn-n btn-sm" onclick="goTab('connect')">Talk / Connect</button></div>
   </div>`;
 }
   window.rMin = function() {
