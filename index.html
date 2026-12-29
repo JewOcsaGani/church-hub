@@ -988,6 +988,38 @@ syncHdr(); new ResizeObserver(syncHdr).observe(document.querySelector('header'))
   document.addEventListener('pointermove',e=>{const b=e.target.closest('.btn-n,.btn-p,.btn-g');if(!b)return;const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*0.18}px,${(e.clientY-r.top-r.height/2)*0.18}px)`;});
   document.addEventListener('pointerout',e=>{const b=e.target.closest('.btn-n,.btn-p,.btn-g');if(b)b.style.transform='';});
 })();
+  /* Grouped Ministries Renderer (Minimal Palette) */
+function renderMinGroup(grp, items) {
+  const st = grp.includes('Establishing') ? 'background:var(--navy);color:#fff;border-left:5px solid var(--gold)'
+    : grp.includes('Entrusting') ? 'background:var(--ice);color:var(--navy);border-left:5px solid var(--sky)'
+    : grp.includes('Expanding') ? 'background:var(--gold-s);color:var(--navy);border-left:5px solid var(--gold)'
+    : 'background:#fff;color:var(--navy);border:1px solid var(--border);border-left:5px solid var(--navy)';
+  return `<div style="${st};padding:11px 14px;border-radius:11px;margin:18px 0 9px;display:flex;justify-content:space-between;align-items:center"><strong style="font-size:.96rem">${grp}</strong><span class="badge">${items.length}</span></div>`
+    + items.map(m => renderMinCard(m)).join('');
+}
+  function renderMinCard(m) {
+  const title = m.Ministry || 'Ministry', picked = S.pickedMin.has(title);
+  const l = m.Leader && m.Leader !== '-' ? m.Leader : '', c = m.Contact && m.Contact !== '-' ? m.Contact : '';
+  const safeT = title.replace(/'/g, "\\'"), whoR = (l + (c ? ' (' + c + ')' : '')).replace(/'/g, "\\'");
+  return `<div class="card" style="padding:13px 14px;margin-bottom:9px;${picked ? 'border:2px solid var(--gold);background:var(--gold-s)' : ''}">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+      <div class="c-t" style="margin:0;font-size:.98rem">${title}</div>
+      <button type="button" class="btn ${picked ? 'btn-g' : 'btn-o'} btn-sm" style="min-height:36px;padding:4px 10px;font-size:.78rem;flex-shrink:0" onclick="toggleMinPick('${safeT}','${whoR}')">${picked ? '&#10003; Committed' : '+ Commit'}</button>
+    </div>
+    ${m.Who ? `<div style="font-size:.8rem;color:var(--sky-d);font-weight:700;margin-top:4px">Fit: ${m.Who}</div>` : ''}
+    ${(m.Description || m.Verse) ? `<button type="button" class="acc-btn" style="margin-top:6px;padding:4px 9px;font-size:.76rem" onclick="this.classList.toggle('open');this.nextElementSibling.classList.toggle('open')">Scripture &amp; Action Steps <span class="chev">&#9662;</span></button><div class="acc-body">${m.Verse ? `<div style="font-size:.8rem;font-weight:700;color:var(--navy);margin-bottom:5px">${m.Verse}</div>` : ''}<div class="c-b" style="font-size:.86rem">${m.Description || ''}</div></div>` : ''}
+  </div>`;
+}
+  window.rMin = function() {
+  const f = (S.minF || 'All').toLowerCase(), q = (document.getElementById('minQ')?.value || '').trim().toLowerCase(), words = q ? q.split(/\s+/) : [];
+  const p = PILLAR_INFO[f]; if (document.getElementById('pillarBanner')) document.getElementById('pillarBanner').innerHTML = p ? `<div class="card" style="background:var(--ice);border-left:4px solid var(--navy)"><span class="kicker">${p.verse}</span><div class="c-t">${p.title}</div><div class="c-b" style="color:var(--text)">${p.desc}</div></div>` : '';
+  const list = [...S.min, ...COMM_MIN].filter(m => { const mv = (m.Movement || '').toLowerCase(); return (f === 'all' || (f === 'community' ? mv.includes('community') : mv.includes(f))) && words.every(w => [m.Movement, m.Ministry, m.Description, m.Who, m.Verse, m.Leader].join(' ').toLowerCase().includes(w)); });
+  document.getElementById('minCount').textContent = list.length;
+  const groups = {}; list.forEach(m => { const k = (m.Movement || 'General Ministries').trim(); (groups[k] = groups[k] || []).push(m); });
+  document.getElementById('minList').innerHTML = list.length ? Object.entries(groups).map(([g, items]) => renderMinGroup(g, items)).join('') : '<div class="card"><div class="c-b">No matching ministries—try another skill or tap "All Ministries".</div></div>';
+  const pk = document.getElementById('minPicked'); if (pk) pk.innerHTML = S.pickedMin.size ? Array.from(S.pickedMin).map(x => `<div style="padding:3px 0">&#10003; ${x}</div>`).join('') : 'No ministries selected yet.';
+};
+rMin();
 </script>
 </body>
 </html>
