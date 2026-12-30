@@ -415,6 +415,7 @@ function applyFont() {
   document.documentElement.style.fontSize = FONT_STEPS[fontIdx] + 'px';
   localStorage.setItem('jsbc_font', FONT_STEPS[fontIdx]);
 }
+  document.getElementById('syncStatus').textContent = 'v54 Active';
 function stepFont(dir) {
   fontIdx = Math.min(FONT_STEPS.length - 1, Math.max(0, fontIdx + dir));
   applyFont();
