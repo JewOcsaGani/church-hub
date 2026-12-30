@@ -1026,6 +1026,18 @@ rMin();
   s.textContent='.card,.nav-pill,.m-box,.btn{-webkit-transform:translateZ(0);transform:translateZ(0);backface-visibility:hidden}.card{will-change:auto!important;transform:none!important}';
   document.head.appendChild(s);
 })();
+  /* 12 Native App UI Animations: Part 1 (CSS) */
+(function(){
+  const s=document.createElement('style');
+  s.textContent=`@keyframes tabIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}.tab.active{animation:tabIn .26s cubic-bezier(.22,1,.36,1)}@keyframes numPop{0%{transform:scale(.7)}65%{transform:scale(1.18)}100%{transform:scale(1)}}.num-pop{animation:numPop .3s cubic-bezier(.22,1,.36,1)}.theme{box-shadow:0 8px 24px rgba(200,157,84,.18),0 2px 6px rgba(15,41,74,.08)!important}.theme .kicker{background:linear-gradient(90deg,var(--gold),#f3d59b,var(--gold));background-size:200% auto;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:shimmer 3s linear infinite}#tab-min .card{box-shadow:0 2px 0 #e2e8f0,0 5px 0 -2px #f1f5f9,0 8px 16px rgba(15,41,74,.06);transition:transform .2s,box-shadow .2s}#tab-min .card:active{transform:translateY(2px)!important;box-shadow:0 1px 4px rgba(15,41,74,.1)}.acc-body{transition:opacity .25s ease,transform .25s ease}.btn-n:active,.btn-g:active{letter-spacing:.2px}`;
+  document.head.appendChild(s);
+})();
+  /* 12 Native App UI Animations: Part 2 (JS) */
+(function(){
+  ['annCount','schedCount','minCount','bkCount'].forEach(id=>{const el=document.getElementById(id);if(!el)return;new MutationObserver(()=>{el.classList.remove('num-pop');void el.offsetWidth;el.classList.add('num-pop');}).observe(el,{childList:true});});
+  ['versesList','votdBody'].forEach(id=>{const el=document.getElementById(id);if(!el)return;new MutationObserver(()=>{el.style.opacity='0';requestAnimationFrame(()=>{el.style.transition='opacity .24s ease';el.style.opacity='1';});}).observe(el,{childList:true});});
+  ['minQ','gutQ'].forEach(id=>{const q=document.getElementById(id);if(!q)return;q.addEventListener('keydown',e=>{if(e.key==='Escape'&&q.value){q.style.opacity='.2';setTimeout(()=>{q.value='';q.dispatchEvent(new Event('input'));q.style.opacity='1';},140);}});});
+})();
 </script>
 </body>
 </html>
