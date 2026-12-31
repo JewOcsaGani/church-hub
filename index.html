@@ -284,6 +284,11 @@ html.dark #nav { background: rgba(17,34,58,.96); border-top-color: var(--border)
           <button class="btn btn-p" style="flex:1;" onclick="loadChap()">Read Chapter</button>
           <button class="btn btn-o" onclick="saveBook()">Save Book Offline</button>
         </div>
+        <div style="display:flex;gap:6px;margin-top:8px;">
+  <input id="chQ" class="inp" placeholder="Search word in chapter..." oninput="findInCh()" />
+  <button type="button" class="btn btn-o" style="width:auto;padding:8px 12px;" onclick="jumpHit(-1)">▲</button>
+  <button type="button" class="btn btn-o" style="width:auto;padding:8px 12px;" onclick="jumpHit(1)">▼</button>
+</div>
       </div>
         </div>
       <div id="versesList"></div>
