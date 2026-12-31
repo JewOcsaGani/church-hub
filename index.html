@@ -890,13 +890,20 @@ function paintVNotes() {
       const b = document.getElementById('listenBtn'), els = [...document.querySelectorAll('#versesList .v-en')];
       if (!els.length || idx >= els.length) { _spk = false; if (b) b.textContent = '🔊 Listen'; return; }
       speechSynthesis.cancel(); _spk = true; if (b) b.textContent = '⏹ Stop';
-      const u = new SpeechSynthesisUtterance(els[idx].textContent), vs = _vs.length ? _vs : speechSynthesis.getVoices();
+      const bk = (document.getElementById('bBook') || {}).value || '';
+      const isPoet = /^(Job|Psalms|Proverbs|Ecclesiastes|Song of Solomon|Lamentations)$/i.test(bk);
+      const isProp = /^(Isaiah|Jeremiah|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Revelation)$/i.test(bk);
+      const isEpis = /^(Romans|1 Corinthians|2 Corinthians|Galatians|Ephesians|Philippians|Colossians|1 Thessalonians|2 Thessalonians|1 Timothy|2 Timothy|Titus|Philemon|Hebrews|James|1 Peter|2 Peter|1 John|2 John|3 John|Jude)$/i.test(bk);
+      const raw = els[idx].textContent.replace(/^[\d\s]+/, '');
+      const txt = isPoet ? raw.replace(/([;:])\s*/g, '$1 ... ') : isProp ? raw.replace(/([!?;])\s*/g, '$1 .. ') : raw.replace(/([""])\s*/g, ' $1 ');
+      const u = new SpeechSynthesisUtterance(txt), vs = _vs.length ? _vs : speechSynthesis.getVoices();
       u.voice = vs.find(v => /Daniel \(Enhanced\)|Arthur \(Enhanced\)|Oliver \(Enhanced\)/i.test(v.name)) || vs.find(v => /Daniel|Arthur|Oliver|Gordon|Aaron|Alex/i.test(v.name) && /en/i.test(v.lang)) || vs.find(v => /en-GB|en-US/i.test(v.lang));
-      u.pitch = 0.92; u.rate = 0.94;
+      u.pitch = isPoet ? 0.88 : isProp ? 0.86 : isEpis ? 0.93 : 0.95;
+      u.rate = isPoet ? 0.86 : isProp ? 0.90 : isEpis ? 0.95 : 0.97;
       u.onend = () => { if (_spk) readFrom(idx + 1); };
       speechSynthesis.speak(u);
     }
-    function toggleSpeak() {
+      function toggleSpeak() {
       const b = document.getElementById('listenBtn');
       if (_spk || speechSynthesis.speaking) { _spk = false; speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
       readFrom(0);
