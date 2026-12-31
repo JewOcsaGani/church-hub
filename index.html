@@ -881,6 +881,9 @@ function paintVNotes() {
   const txt = [...document.querySelectorAll('#versesList .v-en')].map(e => e.textContent).join(' ');
   if (!txt) return;
   const u = new SpeechSynthesisUtterance(txt);
+  const vs = speechSynthesis.getVoices();
+  u.voice = vs.find(v => /Daniel|Arthur|Oliver|Gordon|Aaron|Alex/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || null;
+  u.pitch = 0.9; u.rate = 0.96;
   u.onend = () => b.textContent = '🔊 Listen';
   b.textContent = '⏹ Stop'; speechSynthesis.speak(u);
 }
@@ -895,19 +898,22 @@ function shareVerseCard() {
 }
   let chHits = [], chIdx = -1;
 function findInCh() {
-  const q = (document.getElementById('chQ').value || '').trim().toLowerCase();
+  const q = (document.getElementById('chQ').value || '').trim();
   chHits = []; chIdx = -1;
-  document.querySelectorAll('#versesList .v-card').forEach(el => {
-    const m = q && el.textContent.toLowerCase().includes(q);
-    el.style.outline = m ? '2px solid var(--sky)' : '';
-    if (m) chHits.push(el);
+  document.querySelectorAll('#versesList .v-en, #versesList .v-tl').forEach(el => {
+    el.innerHTML = el.textContent;
+    if (!q) return;
+    const rx = new RegExp('(' + q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+    el.innerHTML = el.textContent.replace(rx, '<mark class="v-hl">$1</mark>');
   });
+  chHits = [...document.querySelectorAll('#versesList mark.v-hl')];
   if (chHits.length) jumpHit(1);
 }
 function jumpHit(d) {
   if (!chHits.length) return;
+  chHits.forEach(m => m.style.outline = '');
   chIdx = (chIdx + d + chHits.length) % chHits.length;
-  chHits[chIdx].style.scrollMarginTop = '240px';
+  chHits[chIdx].style.outline = '2px solid var(--sky)';
   chHits[chIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
   async function saveBook() {
