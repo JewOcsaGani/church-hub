@@ -279,6 +279,8 @@ html.dark #nav { background: rgba(17,34,58,.96); border-top-color: var(--border)
       <div class="card" style="margin-bottom:0;box-shadow:0 4px 12px rgba(15,41,74,0.12)">
         <div class="b-ctrl"><select id="bBook"></select><select id="bChap"></select></div>
         <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-o" style="width:auto;padding:10px 14px;" onclick="stepChap(-1)" aria-label="Prev">&lt;</button>
+<button type="button" class="btn btn-o" style="width:auto;padding:10px 14px;" onclick="stepChap(1)" aria-label="Next">&gt;</button>
           <button class="btn btn-p" style="flex:1;" onclick="loadChap()">Read Chapter</button>
           <button class="btn btn-o" onclick="saveBook()">Save Book Offline</button>
         </div>
