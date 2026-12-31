@@ -188,6 +188,7 @@
     html.dark .btn-g, html.dark #minModal [style*="background"] { background: #fef3c7 !important; color: #0f294a !important; font-weight: 800 !important; }
     .toast, #toast, body > div:not(.modal):not([id]) { white-space: nowrap !important; width: max-content !important; max-width: 92vw !important; padding: 10px 18px !important; font-size: .84rem !important; z-index: 99999 !important; } html.dark .toast, html.dark #toast, html.dark body > div:not(.modal):not([id]) { background: #f8fafc !important; color: #0f294a !important; border: 2px solid #c89d54 !important; font-weight: 700 !important; }
     .h-in { flex-wrap: wrap !important; gap: 8px 10px !important; padding: 8px 14px 10px !important; } .h-act { order: -1 !important; width: 100% !important; display: flex !important; flex-direction: row !important; justify-content: space-between !important; align-items: center !important; padding-bottom: 6px !important; border-bottom: 1px solid rgba(255,255,255,.12) !important; } .h-act > div { display: flex !important; gap: 6px !important; } .f-btn { min-height: 28px !important; height: 28px !important; padding: 0 10px !important; font-size: .75rem !important; border-radius: 7px !important; } .brand { flex: 1 !important; min-width: 0 !important; } .c-title { font-size: 1.04rem !important; white-space: nowrap !important; } .pillars { font-size: .63rem !important; letter-spacing: .04em !important; white-space: nowrap !important; display: block !important; }
+    #versesList.listening .v-top .btn { display: none !important; } #versesList.listening .v-card { cursor: pointer; } #versesList .v-card.reading { border-color: #c89d54 !important; box-shadow: 0 0 0 2px #c89d54 !important; }
   </style>
 </head>
 <body>
@@ -886,10 +887,14 @@ function paintVNotes() {
   });
 }
       let _vs = [], _spk = false; if (window.speechSynthesis) { _vs = speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { _vs = speechSynthesis.getVoices(); }; }
+    function setSpkUI(on, idx) {
+      const box = document.getElementById('versesList'); if (box) box.classList.toggle('listening', on);
+      document.querySelectorAll('#versesList .v-card').forEach((c, i) => c.classList.toggle('reading', on && i === idx));
+    }
     function readFrom(idx) {
       const b = document.getElementById('listenBtn'), els = [...document.querySelectorAll('#versesList .v-en')];
-      if (!els.length || idx >= els.length) { _spk = false; if (b) b.textContent = '🔊 Listen'; return; }
-      speechSynthesis.cancel(); _spk = true; if (b) b.textContent = '⏹ Stop';
+      if (!els.length || idx >= els.length) { _spk = false; setSpkUI(false, -1); if (b) b.textContent = '🔊 Listen'; return; }
+      speechSynthesis.cancel(); _spk = true; setSpkUI(true, idx); if (b) b.textContent = '⏹ Stop';
       const bk = (document.getElementById('bBook') || {}).value || '';
       const isPoet = /^(Job|Psalms|Proverbs|Ecclesiastes|Song of Solomon|Lamentations)$/i.test(bk);
       const isProp = /^(Isaiah|Jeremiah|Ezekiel|Daniel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi|Revelation)$/i.test(bk);
@@ -903,9 +908,9 @@ function paintVNotes() {
       u.onend = () => { if (_spk) readFrom(idx + 1); };
       speechSynthesis.speak(u);
     }
-      function toggleSpeak() {
+    function toggleSpeak() {
       const b = document.getElementById('listenBtn');
-      if (_spk || speechSynthesis.speaking) { _spk = false; speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
+      if (_spk || speechSynthesis.speaking) { _spk = false; setSpkUI(false, -1); speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
       readFrom(0);
     }
     document.addEventListener('click', e => { const c = e.target.closest('#versesList .v-card'); if (c && _spk) { e.stopImmediatePropagation(); readFrom([...document.querySelectorAll('#versesList .v-card')].indexOf(c)); } }, true);
