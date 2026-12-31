@@ -289,7 +289,7 @@
           <button type="button" class="btn btn-o" style="width:auto;padding:10px 14px;" onclick="stepChap(-1)" aria-label="Prev">&lt;</button>
 <button type="button" class="btn btn-o" style="width:auto;padding:10px 14px;" onclick="stepChap(1)" aria-label="Next">&gt;</button>
           <button class="btn btn-p" style="flex:1;" onclick="loadChap()">Read Chapter</button>
-          <button class="btn btn-o" onclick="saveBook()">Save Book Offline</button>
+          <button id="saveBkBtn" class="btn btn-o" onclick="saveBook()">Save Book Offline</button>
         </div>
         <div style="display:flex;gap:6px;margin-top:8px;">
   <input id="chQ" class="inp" placeholder="Search word in chapter..." oninput="findInCh()" />
@@ -925,17 +925,20 @@ function jumpHit(d) {
   chHits[chIdx].style.outline = '2px solid var(--sky)';
   chHits[chIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
-  async function saveBook() {
-    const book = document.getElementById('bBook').value, max = (BOOKS.find(([n]) => n === book) || ['',1])[1];
-    toast(`Saving ${book} (${max} ch)...`);
-    for (let c = 1; c <= max; c++) {
-      try {
-        const [enR, tl] = await Promise.all([fetch(`https://bible-api.com/${encodeURIComponent(book+' '+c)}?translation=web`), getTL(book, c)]);
-        localStorage.setItem(`jsbc_b_${book}_${c}`, JSON.stringify({ en: (await enR.json()).verses || [], tl }));
-      } catch {}
+      async function saveBook() {
+      const book = document.getElementById('bBook').value, max = (BOOKS.find(([n]) => n === book) || ['', 1])[1];
+      const btn = document.getElementById('saveBkBtn'); if (btn) btn.disabled = true;
+      const api = 'https://bible-api.' + 'com/';
+      for (let c = 1; c <= max; c++) {
+        if (btn) btn.textContent = `Saving ${c}/${max}...`;
+        try {
+          const [enR, tl] = await Promise.all([fetch(api + encodeURIComponent(book + ' ' + c) + '?translation=web'), getTL(book, c)]);
+          localStorage.setItem(`jsbc_b_${book}_${c}`, JSON.stringify({ en: (await enR.json()).verses || [], tl }));
+        } catch {}
+      }
+      if (btn) { btn.disabled = false; btn.textContent = `✓ Saved (${max} ch)`; }
+      toast(`${book} (${max} ch) saved offline!`);
     }
-    toast(`${book} saved offline!`);
-  }
     function stepChap(d) {
       const b = document.getElementById('bBook'), c = document.getElementById('bChap');
       if (!b || !c) return;
