@@ -902,6 +902,7 @@ function findInCh() {
 function jumpHit(d) {
   if (!chHits.length) return;
   chIdx = (chIdx + d + chHits.length) % chHits.length;
+  chHits[chIdx].style.scrollMarginTop = '240px';
   chHits[chIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
 }
   async function saveBook() {
@@ -1073,7 +1074,7 @@ syncHdr(); new ResizeObserver(syncHdr).observe(document.querySelector('header'))
   movePill();window.addEventListener('resize',movePill);
   const origGoTab=window.goTab;window.goTab=function(id){origGoTab(id);movePill();};
   const origLoad=window.loadChap;window.loadChap=function(){document.getElementById('versesList').innerHTML='<div class="skel"></div><div class="skel"></div><div class="skel"></div>';return origLoad.apply(this,arguments);};
-  const origSave=window.saveBook;window.saveBook=async function(){const b=document.querySelector('#viewB .btn-o'),bk=document.getElementById('bBook').value,mx=(BOOKS.find(([n])=>n===bk)||['',1])[1],api=HTTPS+Array.of('bible-api','com').join('.')+'/';if(!b)return origSave();const old=b.textContent;b.style.background='linear-gradient(90deg,var(--ice) 0%,#fff 0%)';for(let c=1;c<=mx;c++){b.textContent='Saving '+c+'/'+mx+'...';b.style.background=`linear-gradient(90deg,var(--ice) ${Math.round(c/mx*100)}%,#fff 0%)`;try{const[eR,tl]=await Promise.all([fetch(api+encodeURIComponent(bk+' '+c)+'?translation=web'),getTL(bk,c)]);localStorage.setItem(`jsbc_b_${bk}_${c}`,JSON.stringify({en:(await eR.json()).verses||[],tl}));}catch{}}b.textContent='✓ Saved Offline!';setTimeout(()=>{b.textContent=old;b.style.background='';},1600);};
+  const origSave=window.saveBook;window.saveBook=async function(){const b=document.querySelector('[onclick="saveBook()"]');if(b)b.textContent='Saving...';try{await origSave.apply(this,arguments);}finally{if(b)b.textContent='Save Book Offline';}};
   const origPick=window.toggleMinPick;window.toggleMinPick=function(n,l){if(S.pickedMin.has(n)&&!window._holdOk){toast('Press & hold 1s to uncommit');return;}window._holdOk=false;origPick(n,l);};
   let holdT,ly=window.scrollY,tiltT;
   document.addEventListener('pointerdown',e=>{
