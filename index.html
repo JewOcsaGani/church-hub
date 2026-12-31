@@ -834,6 +834,22 @@ function rMin() {
       </div>`;
     }).join('');
   }
+  let chHits = [], chIdx = -1;
+function findInCh() {
+  const q = (document.getElementById('chQ').value || '').trim().toLowerCase();
+  chHits = []; chIdx = -1;
+  document.querySelectorAll('#versesList .v-card').forEach(el => {
+    const m = q && el.textContent.toLowerCase().includes(q);
+    el.style.outline = m ? '2px solid var(--sky)' : '';
+    if (m) chHits.push(el);
+  });
+  if (chHits.length) jumpHit(1);
+}
+function jumpHit(d) {
+  if (!chHits.length) return;
+  chIdx = (chIdx + d + chHits.length) % chHits.length;
+  chHits[chIdx].scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
   async function saveBook() {
     const book = document.getElementById('bBook').value, max = (BOOKS.find(([n]) => n === book) || ['',1])[1];
     toast(`Saving ${book} (${max} ch)...`);
