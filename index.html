@@ -15,18 +15,17 @@
     --card: #fff; --text: #0f172a; --muted: #475569; --border: #cbd5e1; --ink: #0f172a;
   }
     html.dark {
-  --bg: #091322; --card: #11223a; --text: #f8fafc; --muted: #94a3b8;
-  --border: #1e3a5f; --ice: #163052; --gold-s: rgba(200,157,84,.18);
-}
-html.dark .chip, html.dark .inp, html.dark select { background: var(--card); color: var(--text); border-color: var(--border); }
-html.dark #nav { background: rgba(17,34,58,.96); border-top-color: var(--border); }
-html.dark .m-box, html.dark .cal-d { background: var(--card); color: var(--text); border-color: var(--border); }
-html.dark .b-nav { background: rgba(17,34,58,.96); border-top-color: var(--border); }
-html.dark #calTitle, html.dark .sec-t, html.dark .c-t, html.dark .c-b { color: var(--text); }
-html.dark .v-card, html.dark .m-box, html.dark .day { background: var(--card) !important; color: var(--text) !important; border-color: var(--border) !important; }
-html.dark .v-en, html.dark .day.ev, html.dark .cal-h, html.dark #calMo, html.dark .tbtn { color: var(--text) !important; }
-html.dark nav { background: rgba(17,34,58,.96) !important; border-top-color: var(--border) !important; }
-html.dark .btn-o { background: var(--card) !important; color: var(--text) !important; border-color: var(--border) !important; }
+      --bg: #131c2e; --card: #1b263b; --text: #e2e8f0; --muted: #94a3b8;
+      --border: #2c3e59; --ice: #22324d; --gold: #d4a85a; --sky: #38bdf8;
+    }
+    html.dark #nav, html.dark nav { background: rgba(27,38,59,.96) !important; border-color: var(--border) !important; }
+    html.dark .b-nav { background: rgba(19,28,46,.96) !important; border-color: var(--border) !important; }
+    html.dark .chip, html.dark .inp, html.dark select, html.dark textarea { background: #162033 !important; color: var(--text) !important; border-color: var(--border) !important; }
+    html.dark .m-box, html.dark .cal-d, html.dark .v-card, html.dark .day.ev, html.dark .btn-o { background: var(--card) !important; color: var(--text) !important; border-color: var(--border) !important; }
+    html.dark #calTitle, html.dark .sec-t, html.dark .v-en, html.dark h2, html.dark h3, html.dark strong { color: var(--text) !important; }
+    html.dark [style*="background:#fff"], html.dark [style*="background: #fff"], html.dark [style*="background:white"] { background: var(--card) !important; color: var(--text) !important; }
+    html.dark [style*="color:#0f294a"], html.dark [style*="color: #0f294a"], html.dark [style*="color:var(--navy)"] { color: #e2e8f0 !important; }
+    html.dark [style*="background:#e0f2fe"], html.dark [style*="background: #e0f2fe"] { background: #22324d !important; color: #7dd3fc !important; }
 .b-ctrl { position: static !important; } mark.v-hl { background: #fde047; color: #0f294a; border-radius: 3px; padding: 0 2px; }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html { font-size: 16px; }
@@ -866,36 +865,46 @@ function rMin() {
 }
 function paintVNotes() {
   const vn = JSON.parse(localStorage.getItem('jsbc_vn') || '{}');
-  const b = document.getElementById('selBook').value, c = document.getElementById('selChap').value;
+  const b = document.getElementById('bBook').value, c = document.getElementById('bChap').value;
   document.querySelectorAll('#versesList .v-card').forEach((el, i) => {
     const d = vn[`${b}_${c}_${i + 1}`] || {};
-    el.style.background = d.hl || ''; el.style.color = d.hl ? '#0f294a' : '';
+    if (d.hl) { el.style.setProperty('background', d.hl, 'important'); el.style.setProperty('color', '#0f294a', 'important'); }
+    else { el.style.removeProperty('background'); el.style.removeProperty('color'); }
     let n = el.querySelector('.v-note');
     if (d.note) { if (!n) { n = document.createElement('div'); n.className = 'v-note'; n.style.cssText = 'margin-top:6px;padding:6px 8px;border-left:3px solid var(--gold);font-size:.82rem;opacity:.9;'; el.appendChild(n); } n.textContent = '📝 ' + d.note; }
     else if (n) n.remove();
   });
 }
-  function toggleSpeak() {
-  const b = document.getElementById('listenBtn');
-  if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
-  const txt = [...document.querySelectorAll('#versesList .v-en')].map(e => e.textContent).join(' ');
-  if (!txt) return;
-  const u = new SpeechSynthesisUtterance(txt);
-  const vs = speechSynthesis.getVoices();
-  u.voice = vs.find(v => /Daniel|Arthur|Oliver|Gordon|Aaron|Alex/i.test(v.name)) || vs.find(v => /en-GB/i.test(v.lang)) || null;
-  u.pitch = 0.9; u.rate = 0.96;
-  u.onend = () => b.textContent = '🔊 Listen';
-  b.textContent = '⏹ Stop'; speechSynthesis.speak(u);
-}
-function shareVerseCard() {
-  const ref = document.getElementById('stRef').textContent, txt = document.getElementById('stTxt').textContent;
-  const cv = document.createElement('canvas'); cv.width = 900; cv.height = 900;
-  const g = cv.getContext('2d'); g.fillStyle = '#0f294a'; g.fillRect(0, 0, 900, 900);
-  g.fillStyle = '#c89d54'; g.font = 'bold 34px sans-serif'; g.fillText(ref, 70, 120);
-  g.fillStyle = '#f8fafc'; g.font = '32px Georgia, serif';
-  txt.match(/.{1,42}(\s|$)/g).slice(0, 14).forEach((ln, i) => g.fillText(ln.trim(), 70, 200 + i * 44));
-  cv.toBlob(bl => { const f = new File([bl], 'verse.png', { type: 'image/png' }); if (navigator.share) navigator.share({ files: [f], title: ref }); });
-}
+    let _vs = []; if (window.speechSynthesis) { _vs = speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { _vs = speechSynthesis.getVoices(); }; }
+    function toggleSpeak() {
+      const b = document.getElementById('listenBtn');
+      if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
+      const txt = [...document.querySelectorAll('#versesList .v-en')].map(e => e.textContent).join(' ');
+      if (!txt) return;
+      const u = new SpeechSynthesisUtterance(txt);
+      const vs = _vs.length ? _vs : speechSynthesis.getVoices();
+      u.voice = vs.find(v => /Daniel \(Enhanced\)|Arthur \(Enhanced\)|Oliver \(Enhanced\)/i.test(v.name)) || vs.find(v => /Daniel|Arthur|Oliver|Gordon|Aaron|Alex/i.test(v.name) && /en/i.test(v.lang)) || vs.find(v => /en-GB|en-US/i.test(v.lang));
+      u.pitch = 0.92; u.rate = 0.94;
+      u.onend = () => b.textContent = '🔊 Listen';
+      b.textContent = '⏹ Stop'; speechSynthesis.speak(u);
+    }
+    function shareVerseCard() {
+      const ref = document.getElementById('stRef').textContent, txt = document.getElementById('stTxt').textContent;
+      const cv = document.createElement('canvas'); cv.width = 900; cv.height = 900;
+      const g = cv.getContext('2d'), grd = g.createLinearGradient(0, 0, 900, 900);
+      grd.addColorStop(0, '#0f294a'); grd.addColorStop(1, '#1b263b'); g.fillStyle = grd; g.fillRect(0, 0, 900, 900);
+      g.strokeStyle = '#c89d54'; g.lineWidth = 4; g.strokeRect(42, 42, 816, 816);
+      g.lineWidth = 1.5; g.strokeRect(56, 56, 788, 788);
+      g.textAlign = 'center'; g.fillStyle = '#c89d54'; g.font = 'bold 34px Georgia, serif'; g.fillText(ref.toUpperCase(), 450, 155);
+      g.fillRect(360, 185, 180, 3);
+      const ls = txt.match(/.{1,38}(\s|$)/g).slice(0, 12), sy = Math.max(260, 460 - ls.length * 24);
+      g.fillStyle = '#f8fafc'; g.font = '33px Georgia, serif';
+      ls.forEach((l, i) => g.fillText(l.trim(), 450, sy + i * 48));
+      g.fillStyle = '#c89d54'; g.fillRect(310, 745, 280, 2); g.font = 'bold 22px sans-serif';
+      g.fillText('JESUS SAVES BAPTIST CHURCH', 450, 788); g.fillStyle = '#94a3b8'; g.font = '18px sans-serif';
+      g.fillText('Establishing  •  Entrusting  •  Expanding', 450, 820);
+      cv.toBlob(bl => { const f = new File([bl], 'jsbc-verse.png', { type: 'image/png' }); if (navigator.share) navigator.share({ files: [f], title: ref }); });
+    }
   let chHits = [], chIdx = -1;
 function findInCh() {
   const q = (document.getElementById('chQ').value || '').trim();
@@ -927,13 +936,14 @@ function jumpHit(d) {
     }
     toast(`${book} saved offline!`);
   }
-  function stepChap(d) {
-  const b = document.getElementById('selBook'), c = document.getElementById('selChap');
-  let ni = c.selectedIndex + d;
-  if (ni >= 0 && ni < c.options.length) { c.selectedIndex = ni; loadChap(); return; }
-  const nb = b.selectedIndex + d;
-  if (nb >= 0 && nb < b.options.length) { b.selectedIndex = nb; b.dispatchEvent(new Event('change')); if (d < 0) c.selectedIndex = c.options.length - 1; loadChap(); }
-}
+    function stepChap(d) {
+      const b = document.getElementById('bBook'), c = document.getElementById('bChap');
+      if (!b || !c) return;
+      const ni = c.selectedIndex + d;
+      if (ni >= 0 && ni < c.options.length) { c.selectedIndex = ni; loadChap(); return; }
+      const nb = b.selectedIndex + d;
+      if (nb >= 0 && nb < b.options.length) { b.selectedIndex = nb; updChaps(); c.selectedIndex = d > 0 ? 0 : c.options.length - 1; loadChap(); }
+    }
   function subWord(v) {
     document.getElementById('viewB').style.display = v === 'b' ? 'block' : 'none';
     document.getElementById('viewS').style.display = v === 's' ? 'block' : 'none';
