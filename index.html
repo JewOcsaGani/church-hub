@@ -840,6 +840,13 @@ function rMin() {
     }
     toast(`${book} saved offline!`);
   }
+  function stepChap(d) {
+  const b = document.getElementById('selBook'), c = document.getElementById('selChap');
+  let ni = c.selectedIndex + d;
+  if (ni >= 0 && ni < c.options.length) { c.selectedIndex = ni; loadChap(); return; }
+  const nb = b.selectedIndex + d;
+  if (nb >= 0 && nb < b.options.length) { b.selectedIndex = nb; b.dispatchEvent(new Event('change')); if (d < 0) c.selectedIndex = c.options.length - 1; loadChap(); }
+}
   function subWord(v) {
     document.getElementById('viewB').style.display = v === 'b' ? 'block' : 'none';
     document.getElementById('viewS').style.display = v === 's' ? 'block' : 'none';
