@@ -885,19 +885,23 @@ function paintVNotes() {
     else if (n) n.remove();
   });
 }
-    let _vs = []; if (window.speechSynthesis) { _vs = speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { _vs = speechSynthesis.getVoices(); }; }
-    function toggleSpeak() {
-      const b = document.getElementById('listenBtn');
-      if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
-      const txt = [...document.querySelectorAll('#versesList .v-en')].map(e => e.textContent).join(' ');
-      if (!txt) return;
-      const u = new SpeechSynthesisUtterance(txt);
-      const vs = _vs.length ? _vs : speechSynthesis.getVoices();
+      let _vs = [], _spk = false; if (window.speechSynthesis) { _vs = speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = () => { _vs = speechSynthesis.getVoices(); }; }
+    function readFrom(idx) {
+      const b = document.getElementById('listenBtn'), els = [...document.querySelectorAll('#versesList .v-en')];
+      if (!els.length || idx >= els.length) { _spk = false; if (b) b.textContent = '🔊 Listen'; return; }
+      speechSynthesis.cancel(); _spk = true; if (b) b.textContent = '⏹ Stop';
+      const u = new SpeechSynthesisUtterance(els[idx].textContent), vs = _vs.length ? _vs : speechSynthesis.getVoices();
       u.voice = vs.find(v => /Daniel \(Enhanced\)|Arthur \(Enhanced\)|Oliver \(Enhanced\)/i.test(v.name)) || vs.find(v => /Daniel|Arthur|Oliver|Gordon|Aaron|Alex/i.test(v.name) && /en/i.test(v.lang)) || vs.find(v => /en-GB|en-US/i.test(v.lang));
       u.pitch = 0.92; u.rate = 0.94;
-      u.onend = () => b.textContent = '🔊 Listen';
-      b.textContent = '⏹ Stop'; speechSynthesis.speak(u);
+      u.onend = () => { if (_spk) readFrom(idx + 1); };
+      speechSynthesis.speak(u);
     }
+    function toggleSpeak() {
+      const b = document.getElementById('listenBtn');
+      if (_spk || speechSynthesis.speaking) { _spk = false; speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
+      readFrom(0);
+    }
+    document.addEventListener('click', e => { const c = e.target.closest('#versesList .v-card'); if (c && _spk) { e.stopImmediatePropagation(); readFrom([...document.querySelectorAll('#versesList .v-card')].indexOf(c)); } }, true);
     function shareVerseCard() {
       const ref = document.getElementById('stRef').textContent, txt = document.getElementById('stTxt').textContent;
       const cv = document.createElement('canvas'); cv.width = 900; cv.height = 900;
