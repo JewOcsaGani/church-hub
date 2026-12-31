@@ -185,6 +185,7 @@ html.dark #nav { background: rgba(17,34,58,.96); border-top-color: var(--border)
         <div class="h-act">
       <span class="sync" id="syncStatus">Syncing...</span>
       <div style="display:flex;gap:5px;" aria-label="Text size controls">
+        <button type="button" class="f-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Theme">☾</button>
         <button type="button" class="f-btn" onclick="stepFont(-1)" aria-label="Decrease text size">A-</button>
         <button type="button" class="f-btn" onclick="stepFont(1)" aria-label="Increase text size">A+</button>
       </div>
@@ -427,6 +428,14 @@ function stepFont(dir) {
   applyFont();
 }
 applyFont();
+  function applyTheme(d) {
+  document.documentElement.classList.toggle('dark', d);
+  const b = document.getElementById('themeBtn');
+  if (b) b.textContent = d ? '☀' : '☾';
+  localStorage.setItem('jsbc_dark', d ? '1' : '0');
+}
+function toggleTheme() { applyTheme(!document.documentElement.classList.contains('dark')); }
+applyTheme(localStorage.getItem('jsbc_dark') === '1');
   function toast(m) {
     const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show');
     setTimeout(() => t.classList.remove('show'), 2200);
