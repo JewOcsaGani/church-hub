@@ -288,6 +288,7 @@ html.dark #nav { background: rgba(17,34,58,.96); border-top-color: var(--border)
   <input id="chQ" class="inp" placeholder="Search word in chapter..." oninput="findInCh()" />
   <button type="button" class="btn btn-o" style="width:auto;padding:8px 12px;" onclick="jumpHit(-1)">▲</button>
   <button type="button" class="btn btn-o" style="width:auto;padding:8px 12px;" onclick="jumpHit(1)">▼</button>
+  <button type="button" id="listenBtn" class="btn btn-o" style="width:auto;padding:8px 10px;" onclick="toggleSpeak()">🔊 Listen</button>
 </div>
       </div>
         </div>
@@ -399,6 +400,15 @@ html.dark #nav { background: rgba(17,34,58,.96); border-top-color: var(--border)
     <span class="kicker">Verse Study Tools</span>
     <div class="c-t" id="stRef"></div>
     <p class="c-b" id="stTxt" style="margin:8px 0 14px; color:var(--text); font-size:.92rem;"></p>
+    <div style="display:flex;gap:8px;margin-bottom:8px;">
+  <button type="button" class="chip" style="background:#fef08a;color:#0f294a" onclick="setVNote('hl','#fef08a')">Gold</button>
+  <button type="button" class="chip" style="background:#bae6fd;color:#0f294a" onclick="setVNote('hl','#bae6fd')">Sky</button>
+  <button type="button" class="chip" style="background:#bbf7d0;color:#0f294a" onclick="setVNote('hl','#bbf7d0')">Mint</button>
+  <button type="button" class="chip" onclick="setVNote('hl','')">Clear</button>
+</div>
+<textarea id="stNote" class="inp" rows="2" placeholder="Write personal insight, thought, or prayer..." style="margin-bottom:8px;"></textarea>
+<button type="button" class="btn btn-p" style="margin-bottom:10px;" onclick="setVNote('note',document.getElementById('stNote').value)">Save Note</button>
+  <button type="button" class="btn btn-o" style="width:100%;margin-bottom:10px;" onclick="shareVerseCard()">🖼 Share Verse Picture</button>
     <div style="display:grid; gap:8px; margin-bottom:14px;">
       <a id="stInter" href="#" target="_blank" rel="noopener" class="btn btn-n">BibleHub Hebrew / Greek Interlinear</a>
       <a id="stComm" href="#" target="_blank" rel="noopener" class="btn btn-p">BibleHub Verse Commentaries</a>
@@ -814,6 +824,9 @@ function rMin() {
     }
   }
   function openStudy(book, ch, v, txt) {
+      window._curVK = `${book}_${ch}_${v}`;
+  const vn = JSON.parse(localStorage.getItem('jsbc_vn') || '{}');
+  document.getElementById('stNote').value = (vn[window._curVK] && vn[window._curVK].note) || '';
     const slug = book.toLowerCase().replace(/\s+/g, '_');
     const code = (BOOKS.find(([n]) => n === book) || ['','','act'])[2];
     document.getElementById('stRef').textContent = `${book} ${ch}:${v}`;
@@ -824,6 +837,8 @@ function rMin() {
     document.getElementById('studyM').classList.add('open');
   }
     function rVerses(book, ch, en, tl) {
+        const vnAll = JSON.parse(localStorage.getItem('jsbc_vn') || '{}');
+  setTimeout(paintVNotes, 0);
     document.getElementById('versesList').innerHTML = en.map(v => {
       const t = tl.find(x => x.verse === v.verse);
       return `<div class="v-card">
@@ -834,6 +849,42 @@ function rMin() {
       </div>`;
     }).join('');
   }
+  function setVNote(k, val) {
+  if (!window._curVK) return;
+  const vn = JSON.parse(localStorage.getItem('jsbc_vn') || '{}');
+  vn[window._curVK] = Object.assign(vn[window._curVK] || {}, { [k]: val });
+  localStorage.setItem('jsbc_vn', JSON.stringify(vn));
+  paintVNotes(); toast('Saved!');
+}
+function paintVNotes() {
+  const vn = JSON.parse(localStorage.getItem('jsbc_vn') || '{}');
+  const b = document.getElementById('selBook').value, c = document.getElementById('selChap').value;
+  document.querySelectorAll('#versesList .v-card').forEach((el, i) => {
+    const d = vn[`${b}_${c}_${i + 1}`] || {};
+    el.style.background = d.hl || ''; el.style.color = d.hl ? '#0f294a' : '';
+    let n = el.querySelector('.v-note');
+    if (d.note) { if (!n) { n = document.createElement('div'); n.className = 'v-note'; n.style.cssText = 'margin-top:6px;padding:6px 8px;border-left:3px solid var(--gold);font-size:.82rem;opacity:.9;'; el.appendChild(n); } n.textContent = '📝 ' + d.note; }
+    else if (n) n.remove();
+  });
+}
+  function toggleSpeak() {
+  const b = document.getElementById('listenBtn');
+  if (speechSynthesis.speaking) { speechSynthesis.cancel(); b.textContent = '🔊 Listen'; return; }
+  const txt = [...document.querySelectorAll('#versesList .v-en')].map(e => e.textContent).join(' ');
+  if (!txt) return;
+  const u = new SpeechSynthesisUtterance(txt);
+  u.onend = () => b.textContent = '🔊 Listen';
+  b.textContent = '⏹ Stop'; speechSynthesis.speak(u);
+}
+function shareVerseCard() {
+  const ref = document.getElementById('stRef').textContent, txt = document.getElementById('stTxt').textContent;
+  const cv = document.createElement('canvas'); cv.width = 900; cv.height = 900;
+  const g = cv.getContext('2d'); g.fillStyle = '#0f294a'; g.fillRect(0, 0, 900, 900);
+  g.fillStyle = '#c89d54'; g.font = 'bold 34px sans-serif'; g.fillText(ref, 70, 120);
+  g.fillStyle = '#f8fafc'; g.font = '32px Georgia, serif';
+  txt.match(/.{1,42}(\s|$)/g).slice(0, 14).forEach((ln, i) => g.fillText(ln.trim(), 70, 200 + i * 44));
+  cv.toBlob(bl => { const f = new File([bl], 'verse.png', { type: 'image/png' }); if (navigator.share) navigator.share({ files: [f], title: ref }); });
+}
   let chHits = [], chIdx = -1;
 function findInCh() {
   const q = (document.getElementById('chQ').value || '').trim().toLowerCase();
