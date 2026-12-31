@@ -1,4 +1,4 @@
-const CACHE = 'jsbc-hub-v72';
+const CACHE = 'jsbc-hub-v73';
 self.addEventListener('install', e => {
   self.skipWaiting();
 });
